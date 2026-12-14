@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moondash",
+  "moonbitstack/moondata",
+  "moonbitstack/moonplot",
+}
+
+pkgtype(kind: "executable")

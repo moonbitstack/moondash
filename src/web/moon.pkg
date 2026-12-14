@@ -1,0 +1,8 @@
+supported_targets = "js"
+
+import {
+  "moonbitstack/moondash/spec",
+  "moonbitstack/moondash/viz",
+  "moonbitstack/moonpane/surf" @pane_surf,
+  "moonbitstack/moonsurf/spec" @surf_spec,
+}

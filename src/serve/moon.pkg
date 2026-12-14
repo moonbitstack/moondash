@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonapi",
+  "moonbitstack/moonasgi/spec" @asgi_spec,
+  "moonbitstack/moondash/spec",
+  "moonbitstack/moonpug",
+}

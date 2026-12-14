@@ -1,0 +1,10 @@
+import {
+  "moonbitstack/moondata",
+  "moonbitstack/moondash/spec",
+  "moonbitstack/moonegui/ctx" @egui_ctx,
+  "moonbitstack/moonegui/surf" @egui_surf,
+  "moonbitstack/moonegui/widget" @egui_widget,
+  "moonbitstack/moonplot",
+  "moonbitstack/moonplot/grammar",
+  "moonbitstack/moonsurf/spec" @surf_spec,
+}

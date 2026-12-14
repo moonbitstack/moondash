@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondash/serve"
+
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonapi",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DashApp {
+  title : String
+  layout : Array[@moonbitstack/moondash/spec.Node]
+  graph : @moonbitstack/moondash/spec.CallbackGraph
+  props : Map[String, @json.Json]
+}
+pub fn DashApp::callback(Self, @moonbitstack/moondash/spec.CallbackDef) -> Unit raise @moonbitstack/moondash/spec.Refused
+pub fn DashApp::dispatch_update(Self, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Array[@moonbitstack/moondash/spec.DeltaPatch] raise @moonbitstack/moondash/spec.Refused
+pub fn DashApp::get_prop(Self, @moonbitstack/moondash/spec.PropRef) -> @json.Json
+pub fn DashApp::new(title? : String, layout? : Array[@moonbitstack/moondash/spec.Node]) -> Self
+pub fn DashApp::render_shell(Self) -> String raise @moonbitstack/moondash/spec.Refused
+pub fn DashApp::set_prop(Self, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Unit
+pub fn DashApp::to_api(Self) -> @moonapi.App
+pub fn DashApp::to_asgi(Self) -> async (@moonbitstack/moonasgi/spec.Scope, async () -> @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -> Unit) -> Unit
+
+// Type aliases
+
+// Traits

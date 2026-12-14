@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondash/viz"
+
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonplot/grammar",
+}
+
+// Values
+pub fn dataframe_to_table(String, @col.DataFrame, max_rows? : Int32) -> @moonbitstack/moondash/spec.Node
+
+pub fn plot_to_node(String, @grammar.Plot, width? : Double, height? : Double) -> @moonbitstack/moondash/spec.Node
+
+pub fn render_egui_dashboard(ArrayView[@moonbitstack/moondash/spec.Node], title? : String, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -103,7 +103,7 @@ let shell_html : String =
 
 ///|
 pub fn DashApp::render_shell(self : DashApp) -> String raise @spec.Refused {
-  let layout_json = @json.ToJson::to_json(self.layout).stringify()
+  let layout_json = @moonjson.dumps(@json.ToJson::to_json(self.layout))
   let ctx = @json.Json::object(
     Map([
       ("title", @json.Json::string(self.title)),
@@ -143,7 +143,10 @@ pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
     @moonapi.json(200, @json.Json::array(deps))
   })
   app.post("/_dash-update-component", fn(ctx) {
-    let body_str = @json.parse(ctx.request.body.to_unchecked_string()) catch {
+    let body_str = @moonjson.loads(
+      ctx.request.body.to_unchecked_string(),
+      @moonjson.strict,
+    ) catch {
       _ => return @moonapi.text(400, "invalid json")
     }
     guard body_str is Object(m) else {

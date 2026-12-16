@@ -88,7 +88,7 @@ pub fn render_egui_dashboard(
         draw_dash_node(ui, n)
       }
     },
-    title=Some(title),
+    title~,
   )
   let raw = @surf_spec.RawInput::new(@surf_spec.Viewport::new(width, height))
   @egui_surf.step_for_target(app, raw, @egui_surf.TargetProfile::WebHtml)

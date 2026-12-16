@@ -50,6 +50,10 @@ test "readme quick start" {
 | `CallbackGraph::affected_order` | Python Kahn topological sort | Exact order |
 | `moondata` filter/sum/mean pipeline | Python reference aggregation | `< 1e-9` |
 
+## Conformance
+
+- Streaming dashboard state-store, ring-series retention, and layout/filter laws proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_dash_ref.py`.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

@@ -9,19 +9,29 @@ import {
 }
 
 // Values
+pub fn chat_box(String, ArrayView[@moonbitstack/moondash/spec.ChatMessage]) -> @moonbitstack/moondash/spec.Node
+
 pub fn dataframe_to_table(String, @col.DataFrame, max_rows? : Int32) -> @moonbitstack/moondash/spec.Node
 
 pub fn from_widget(&@moonbitstack/moondash/spec.DashWidget) -> @moonbitstack/moondash/spec.Node
 
+pub fn image_annot(String, String, ArrayView[String]) -> @moonbitstack/moondash/spec.Node
+
 pub fn input(String, String) -> @moonbitstack/moondash/spec.PropRef
+
+pub fn matches_pattern(String, String) -> Bool
 
 pub fn node_schema() -> @moonmodel.Model
 
 pub fn output(String, String) -> @moonbitstack/moondash/spec.PropRef
 
+pub fn pattern_id(String, Int32) -> String
+
 pub fn plot_to_node(String, @grammar.Plot, width? : Double, height? : Double) -> @moonbitstack/moondash/spec.Node
 
 pub fn render_egui_dashboard(ArrayView[@moonbitstack/moondash/spec.Node], title? : String, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+
+pub fn spectrogram_card(String, Int32, ArrayView[Double]) -> @moonbitstack/moondash/spec.Node
 
 pub fn state(String, String) -> @moonbitstack/moondash/spec.PropRef
 
@@ -33,6 +43,8 @@ pub fn state(String, String) -> @moonbitstack/moondash/spec.PropRef
 pub using @moonbitstack/moondash/spec {type CallbackDef}
 
 pub using @moonbitstack/moondash/spec {type CallbackGraph}
+
+pub using @moonbitstack/moondash/spec {type ChatMessage}
 
 pub using @serve {type DashApp}
 

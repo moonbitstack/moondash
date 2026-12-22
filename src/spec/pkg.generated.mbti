@@ -8,13 +8,23 @@ import {
 }
 
 // Values
+pub fn chat_box(String, ArrayView[ChatMessage]) -> Node
+
 pub fn from_widget(&DashWidget) -> Node
 
+pub fn image_annot(String, String, ArrayView[String]) -> Node
+
 pub fn input(String, String) -> PropRef
+
+pub fn matches_pattern(String, String) -> Bool
 
 pub fn node_schema() -> @moonmodel.Model
 
 pub fn output(String, String) -> PropRef
+
+pub fn pattern_id(String, Int32) -> String
+
+pub fn spectrogram_card(String, Int32, ArrayView[Double]) -> Node
 
 pub fn state(String, String) -> PropRef
 
@@ -44,6 +54,12 @@ pub fn CallbackGraph::affected_order(Self, PropRef) -> Array[String] raise Refus
 pub fn CallbackGraph::new() -> Self
 pub fn CallbackGraph::register(Self, CallbackDef) -> Unit raise Refused
 pub fn CallbackGraph::validate_acyclic(Self) -> Unit raise Refused
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ChatMessage {
+  role : String
+  content : String
+}
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum DeltaPatch {

@@ -1,0 +1,67 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moondash/ai"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moondash/spec",
+  "moonbitstack/moonmodel",
+}
+
+// Values
+pub fn append_token_patch(String, String) -> @spec.DeltaPatch
+
+pub fn audio_wave(String, Int32, ArrayView[Double], sel_start_s? : Double, sel_end_s? : Double) -> @spec.Node
+
+pub fn chat_box(String, ArrayView[AgentTurn], streaming? : Bool) -> @spec.Node
+
+pub fn denormalize_bbox(BBox, Int32, Int32) -> PixelBox
+
+pub fn image_canvas(String, String, boxes? : Array[BBox], masks? : Array[Array[(Double, Double)]]) -> @spec.Node
+
+pub fn model_form(String, @moonmodel.Model) -> @spec.Node
+
+pub fn trace_card(String, String, Map[String, Double], tools? : Array[ToolCallCard]) -> @spec.Node
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct AgentTurn {
+  role : String
+  content : String
+  reasoning : String?
+  tools : Array[ToolCallCard]
+}
+pub fn AgentTurn::new(String, String, reasoning? : String, tools? : Array[ToolCallCard]) -> Self
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct BBox {
+  label : String
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  score : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PixelBox {
+  label : String
+  x : Int32
+  y : Int32
+  w : Int32
+  h : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ToolCallCard {
+  name : String
+  args_json : String
+  result_json : String
+  latency_ms : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,62 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moondash/table"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moondash/spec",
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondata/dataset",
+}
+
+// Values
+pub fn edit_cell(@dataset.CowFrame, String, String, Int32, @col.Scalar, offset? : Int32, limit? : Int32) -> (@dataset.CowFrame, @spec.Node) raise @col.Refused
+
+pub fn viewport_bounds(Int32, Int32, Int32) -> (Int32, Int32)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BrushFilter {
+  column : String
+  low : Double
+  high : Double
+}
+pub fn BrushFilter::new(String, Double, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CellRule {
+  column : String
+  min_value : Double
+  style_token : String
+}
+pub fn CellRule::new(String, Double, String) -> Self
+
+pub struct DataTable {
+  frame : @col.DataFrame
+  selected : Array[Int32]
+  rules : Array[CellRule]
+}
+pub fn DataTable::apply_brush(Self, BrushFilter) -> Self raise @col.Refused
+pub fn DataTable::cell_styles(Self, String, Int32) -> Array[String]
+pub fn DataTable::filter_rows(Self, (Int32, @col.DataFrame) -> Bool) -> Self raise @col.Refused
+pub fn DataTable::height(Self) -> Int32
+pub fn DataTable::metadata_json(Self, offset? : Int32, limit? : Int32) -> @json.Json
+pub fn DataTable::new(@col.DataFrame, selected? : Array[Int32], rules? : Array[CellRule]) -> Self
+pub fn DataTable::selected_rows(Self) -> Self
+pub fn DataTable::slice_window(Self, Int32, Int32) -> Self
+pub fn DataTable::sort_rows(Self, ArrayView[SortSpec]) -> Self raise @col.Refused
+pub fn DataTable::to_frame(Self) -> @col.DataFrame
+pub fn DataTable::to_node(Self, String, offset? : Int32, limit? : Int32) -> @spec.Node
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SortSpec {
+  column : String
+  descending : Bool
+}
+pub fn SortSpec::new(String, descending? : Bool) -> Self
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moondash/cmd/dash"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compile_callbacks(String, String) -> Result[Array[CallbackBinding], String]
+
+pub fn emit_callbacks_mbt(String, String) -> Result[String, String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CallbackBinding {
+  id : String
+  func_name : String
+  inputs : Array[(String, String)]
+  outputs : Array[(String, String)]
+  states : Array[(String, String)]
+}
+
+// Type aliases
+
+// Traits

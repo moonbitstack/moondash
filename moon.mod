@@ -1,6 +1,6 @@
 name = "moonbitstack/moondash"
 
-version = "0.2.2"
+version = "0.2.3"
 
 readme = "README.md"
 
@@ -28,17 +28,17 @@ keywords = [
 description = "Declarative reactive callback dashboard framework for MoonBit over moonapi, moonplot, moondata, moonegui, and moonpane."
 
 import {
-  "moonbitstack/moonapi@0.24.1",
-  "moonbitstack/moonasgi@0.15.2",
-  "moonbitstack/moonast@0.4.0",
-  "moonbitstack/moonjson@0.6.1",
-  "moonbitstack/moonmodel@0.4.0",
-  "moonbitstack/moonpug@0.5.1",
-  "moonbitstack/moonplot@0.2.5",
-  "moonbitstack/moondata@0.3.3",
-  "moonbitstack/moonegui@0.6.2",
-  "moonbitstack/moonpane@0.5.2",
-  "moonbitstack/moonsurf@0.2.2",
+  "moonbitstack/moonapi@0.25.1",
+  "moonbitstack/moonasgi@0.15.4",
+  "moonbitstack/moonast@0.5.0",
+  "moonbitstack/moonjson@0.7.0",
+  "moonbitstack/moonmodel@0.4.1",
+  "moonbitstack/moonpug@0.6.1",
+  "moonbitstack/moonplot@0.2.6",
+  "moonbitstack/moondata@0.3.4",
+  "moonbitstack/moonegui@0.6.3",
+  "moonbitstack/moonpane@0.5.3",
+  "moonbitstack/moonsurf@0.2.3",
 }
 
 source = "src"

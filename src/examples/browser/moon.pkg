@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moondash",
+  "moonbitstack/moondata",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonplot",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "foreign_library")

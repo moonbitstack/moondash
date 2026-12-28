@@ -18,12 +18,15 @@ SRC = ROOT / "src"
 OUT = ROOT / "docs" / "api.html"
 
 PACKAGES = [
-    ("moondash", ".", "Root facade re-exporting the commonly used entry points across spec, serve and viz."),
-    ("spec", "spec", "Core contracts: PropRef, Node tree, DashWidget, DeltaPatch and CallbackGraph."),
+    ("moondash", ".", "Root facade re-exporting the commonly used entry points across spec, serve, viz, table and ai."),
+    ("spec", "spec", "Core contracts: PropRef, Node tree, DashWidget, DeltaPatch, CallbackGraph and AI / pattern nodes."),
     ("serve", "serve", "DashApp state store, callback dispatch, moonpug shell and moonapi / moonasgi routes."),
     ("viz", "viz", "moonplot Graph nodes, moondata Table nodes and moonsurf Frame rendering via moonegui."),
+    ("table", "table", "Interactive DataTable: sorting, brush filters, selection, conditional styling, viewport windowing and copy-on-write edits."),
+    ("ai", "ai", "Multimodal AI components: ChatBox, streaming token patches, TraceCard, ImageCanvas, AudioWave and model forms."),
     ("web", "web", "JS-target mount_dashboard presenting nodes to moonpane HTML and Canvas backends."),
     ("laws", "laws", "Formally proved invariants checked with moon prove."),
+    ("cmd/dash", "cmd/dash", "Compile-time #dash.callback annotation compiler and MoonBit registration emitter."),
 ]
 
 KIND_LABELS = {

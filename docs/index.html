@@ -56,7 +56,7 @@
             <a class="btn" href="api.html">API register</a>
           </div>
           <div class="stats">
-            <div><b>6</b><span>packages</span></div>
+            <div><b>9</b><span>packages</span></div>
             <div><b>4</b><span>targets</span></div>
             <div><b>3</b><span>colour DFS</span></div>
             <div><b>0</b><span>hand-written JS</span></div>
@@ -91,7 +91,7 @@
         <article><div class="idx">03 / AUDIT</div><h3>Every output stays auditable</h3><p>Delta patches feed both the browser renderer and POST /_dash-update-component; one pipeline backs the page and the HTTP endpoint.</p></article>
       </section>
 
-      <div class="section-head"><b>What ships in the workbook</b><span>Six packages, one dispatch pipeline</span></div>
+      <div class="section-head"><b>What ships in the workbook</b><span>Nine packages, one dispatch pipeline</span></div>
       <section class="parts-grid">
         <article class="part"><h3><code>spec</code></h3><p>Core contracts: PropRef, Node declaration tree, DashWidget, DeltaPatch, and CallbackGraph with three-colour DFS cycle detection plus Kahn topological propagation.</p></article>
         <article class="part"><h3><code>serve</code></h3><p>DashApp registers callbacks, stores properties and dispatches in topological order; renders the shell through moonpug and exposes moonapi / moonasgi routes.</p></article>
@@ -99,6 +99,9 @@
         <article class="part"><h3><code>web</code></h3><p>JS target: mount_dashboard presents a node tree to both moonpane HTML and Canvas backends.</p></article>
         <article class="part"><h3><code>laws</code></h3><p>Formally proved invariants (moon prove src/laws): topological count, slider clamp, table slice, non-negative patches and DAG depth bounds.</p></article>
         <article class="part"><h3><code>moondash</code></h3><p>The root facade re-exports common entry points so applications can depend on moonbitstack/moondash alone.</p></article>
+        <article class="part"><h3><code>table</code></h3><p>Interactive DataTable over moondata frames: multi-column sorting, brush cross-filtering, selection, conditional cell rules, viewport windowing and copy-on-write edits rendered as declarative Nodes.</p></article>
+        <article class="part"><h3><code>ai</code></h3><p>Multimodal dashboard components: streaming ChatBox turns, token delta patches, TraceCard comparisons, ImageCanvas bounding boxes, AudioWave selections and model-driven parameter forms.</p></article>
+        <article class="part"><h3><code>cmd/dash</code></h3><p>Compile-time annotation compiler that parses <code>#dash.callback</code> bindings and emits MoonBit registration code for DashApp handlers.</p></article>
       </section>
 
       <section class="cta-band">

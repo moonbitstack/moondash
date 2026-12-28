@@ -187,7 +187,7 @@ td code{font-family:var(--font-mono);color:var(--ann-oxblood)}
     <main>
       <section class="opener">
         <div class="opener-main">
-          <div class="issue-line"><span>Annual review / Interactive edition</span><span><b>Moondash</b> callback report</span><span>Six packages in the model</span></div>
+          <div class="issue-line"><span>Annual review / Interactive edition</span><span><b>Moondash</b> callback report</span><span>Nine packages in the model</span></div>
           <h1><span class="roman">The</span> <span>live</span> <span class="italic">annual</span><br><span>report on callbacks.</span></h1>
           <div class="open-cols">
             <p class="dek">A board-level annual report that answers back. Move a reporting lens, drag the reporting horizon or switch a segment, and the exhibit, headline figures and commentary recompute together from one callback graph.</p>
@@ -245,7 +245,7 @@ td code{font-family:var(--font-mono);color:var(--ann-oxblood)}
             <div class="fig-legend"><span><i></i>Dependency edge</span><span><i style="background:var(--ann-oxblood)"></i>Patch boundary</span></div>
           </div>
           <div class="fig-side">
-            <div class="bk"><small>Packages in the model</small><strong>6</strong><em>facade + spec, serve, viz, web, laws</em></div>
+            <div class="bk"><small>Packages in the model</small><strong>9</strong><em>facade + spec, serve, viz, table, ai, web, laws, cmd/dash</em></div>
             <div class="bk accent"><small>Hand-written JavaScript</small><strong>0</strong><em>callbacks, filtering and plotting stay in MoonBit</em></div>
             <div class="bk"><small>Cycle strategy</small><strong style="font-size:27px">3-colour DFS</strong><em>rejected callbacks roll back before dispatch</em></div>
             <p class="pull"><b>Signed, sealed, dispatched.</b> One graph drives the exhibit, the ledger and the HTTP endpoint — use the controls in the live desk to see the same model answer in real time.</p>
@@ -269,7 +269,10 @@ td code{font-family:var(--font-mono);color:var(--ann-oxblood)}
               <tr><td><code>serve</code></td><td>DashApp, moonpug shell, moonapi routes, moonasgi adapter</td><td>moonapi · moonpug · spec</td></tr>
               <tr><td><code>viz</code></td><td>moonplot Graph nodes, moondata Table nodes, moonsurf Frame</td><td>moonplot · moondata · moonegui</td></tr>
               <tr><td><code>web</code></td><td>mount_dashboard on moonpane HTML and Canvas backends</td><td>moonpane · viz</td></tr>
+              <tr><td><code>table</code></td><td>Interactive DataTable with sorting, brush filters, selection and edits</td><td>moondata/col · moondata/dataset · spec</td></tr>
+              <tr><td><code>ai</code></td><td>ChatBox, streaming patches, TraceCard, ImageCanvas, AudioWave, model forms</td><td>moonmodel · spec</td></tr>
               <tr><td><code>laws</code></td><td>Proved invariants for bounds and counts</td><td>moon prove</td></tr>
+              <tr><td><code>cmd/dash</code></td><td>Compile-time #dash.callback annotation compiler</td><td>moonast</td></tr>
               <tr><td><code>moondash</code></td><td>Root facade re-exporting common entry points</td><td>spec · serve · viz</td></tr>
             </tbody>
           </table>

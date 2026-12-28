@@ -70,3 +70,4 @@ test "skill routes" {
 - `CallbackGraph::register` refuses cycles and rolls the callback back; each `dispatch_update` fires a callback at most once.
 - Handlers receive all current input values in declaration order and state values in `states` order.
 - `plot_to_node` and `dataframe_to_table` return `Node` values you can put directly into a `DashApp` layout.
+- For sortable, brush-filtered tables use the `moonbitstack/moondash/table` package; for multimodal chat, image, audio and trace nodes use `moonbitstack/moondash/ai`.

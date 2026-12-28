@@ -51,13 +51,18 @@
       </section>
       <div class="api-toolbar">
         <label class="api-filter"><span>Filter</span><input type="search" data-api-filter placeholder="Search entries by name or documentation" aria-label="Filter API entries"></label>
-        <nav class="api-jump" aria-label="Packages"><a href="#pkg-moondash">moondash <span>16</span></a><a href="#pkg-spec">spec <span>20</span></a><a href="#pkg-serve">serve <span>9</span></a><a href="#pkg-viz">viz <span>3</span></a><a href="#pkg-web">web <span>1</span></a><a href="#pkg-laws">laws <span>5</span></a></nav>
-        <span class="api-count" data-api-showing>Showing 54 / 54 entries</span>
+        <nav class="api-jump" aria-label="Packages"><a href="#pkg-moondash">moondash <span>22</span></a><a href="#pkg-spec">spec <span>26</span></a><a href="#pkg-serve">serve <span>9</span></a><a href="#pkg-viz">viz <span>3</span></a><a href="#pkg-table">table <span>20</span></a><a href="#pkg-ai">ai <span>12</span></a><a href="#pkg-web">web <span>1</span></a><a href="#pkg-laws">laws <span>5</span></a><a href="#pkg-cmd/dash">cmd/dash <span>3</span></a></nav>
+        <span class="api-count" data-api-showing>Showing 101 / 101 entries</span>
       </div>
       <div class="api-empty" data-api-empty>No matching entries.</div>
 <section class="api-pkg" id="pkg-moondash">
-  <div class="api-pkg-head"><h2>moondash <small>moonbitstack/moondash · 16 declarations</small></h2><span class="api-pkg-meta">Root facade re-exporting the commonly used entry points across spec, serve and viz.</span></div>
+  <div class="api-pkg-head"><h2>moondash <small>moonbitstack/moondash · 22 declarations</small></h2><span class="api-pkg-meta">Root facade re-exporting the commonly used entry points across spec, serve, viz, table and ai.</span></div>
   <div class="api-section-title">Values</div>
+<article class="api-entry" id="api-moondash-chat-box" data-api-entry data-api-pkg="moondash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">chat_box</span></div>
+  <pre class="api-sig">pub fn chat_box(String, ArrayView[@moonbitstack/moondash/spec.ChatMessage]) -&gt; @moonbitstack/moondash/spec.Node</pre>
+  <div class="api-doc"><p>Construct a [<code>Node::Custom</code>] chat conversation panel for AI apps.</p></div>
+</article>
 <article class="api-entry" id="api-moondash-dataframe-to-table" data-api-entry data-api-pkg="moondash">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">dataframe_to_table</span></div>
   <pre class="api-sig">pub fn dataframe_to_table(String, @col.DataFrame, max_rows? : Int32) -&gt; @moonbitstack/moondash/spec.Node</pre>
@@ -68,10 +73,20 @@
   <pre class="api-sig">pub fn from_widget(&amp;@moonbitstack/moondash/spec.DashWidget) -&gt; @moonbitstack/moondash/spec.Node</pre>
   <div class="api-doc"><p>Wrap a custom <code>DashWidget</code> into a <code>Custom</code> node ready for a layout.</p></div>
 </article>
+<article class="api-entry" id="api-moondash-image-annot" data-api-entry data-api-pkg="moondash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">image_annot</span></div>
+  <pre class="api-sig">pub fn image_annot(String, String, ArrayView[String]) -&gt; @moonbitstack/moondash/spec.Node</pre>
+  <div class="api-doc"><p>Construct a [<code>Node::Custom</code>] image annotation canvas with optional box list.</p></div>
+</article>
 <article class="api-entry" id="api-moondash-input" data-api-entry data-api-pkg="moondash">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">input</span></div>
   <pre class="api-sig">pub fn input(String, String) -&gt; @moonbitstack/moondash/spec.PropRef</pre>
   <div class="api-doc"><p>Build a reference to a control input such as a slider or dropdown value.</p></div>
+</article>
+<article class="api-entry" id="api-moondash-matches-pattern" data-api-entry data-api-pkg="moondash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">matches_pattern</span></div>
+  <pre class="api-sig">pub fn matches_pattern(String, String) -&gt; Bool</pre>
+  <div class="api-doc"><p>Return <code>true</code> when <code>id</code> matches the wildcard pattern family <code>kind</code>.</p></div>
 </article>
 <article class="api-entry" id="api-moondash-node-schema" data-api-entry data-api-pkg="moondash">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">node_schema</span></div>
@@ -83,6 +98,11 @@
   <pre class="api-sig">pub fn output(String, String) -&gt; @moonbitstack/moondash/spec.PropRef</pre>
   <div class="api-doc"><p>Build a reference to a derived output produced by a callback.</p></div>
 </article>
+<article class="api-entry" id="api-moondash-pattern-id" data-api-entry data-api-pkg="moondash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">pattern_id</span></div>
+  <pre class="api-sig">pub fn pattern_id(String, Int32) -&gt; String</pre>
+  <div class="api-doc"><p>Deterministic component ID for Dash-style pattern-matching dynamic callbacks (<code>{kind}:{index}</code>).</p></div>
+</article>
 <article class="api-entry" id="api-moondash-plot-to-node" data-api-entry data-api-pkg="moondash">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">plot_to_node</span></div>
   <pre class="api-sig">pub fn plot_to_node(String, @grammar.Plot, width? : Double, height? : Double) -&gt; @moonbitstack/moondash/spec.Node</pre>
@@ -92,6 +112,11 @@
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">render_egui_dashboard</span></div>
   <pre class="api-sig">pub fn render_egui_dashboard(ArrayView[@moonbitstack/moondash/spec.Node], title? : String, width? : Double, height? : Double) -&gt; @moonbitstack/moonsurf/spec.Frame</pre>
   <div class="api-doc"><p>Render a tree of Dash nodes into a <code>moonsurf</code> Frame via <code>moonegui</code>, sizing the virtual viewport with <code>width</code> and <code>height</code>.</p></div>
+</article>
+<article class="api-entry" id="api-moondash-spectrogram-card" data-api-entry data-api-pkg="moondash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">spectrogram_card</span></div>
+  <pre class="api-sig">pub fn spectrogram_card(String, Int32, ArrayView[Double]) -&gt; @moonbitstack/moondash/spec.Node</pre>
+  <div class="api-doc"><p>Construct a [<code>Node::Custom</code>] audio spectrogram viewer card.</p></div>
 </article>
 <article class="api-entry" id="api-moondash-state" data-api-entry data-api-pkg="moondash">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">state</span></div>
@@ -108,6 +133,11 @@
   <div class="api-entry-head"><span class="api-kind kind-reexport">use</span><span class="api-name">CallbackGraph</span></div>
   <pre class="api-sig">pub using @moonbitstack/moondash/spec {type CallbackGraph}</pre>
   <div class="api-doc"><p>Re-exported entry point for <code>CallbackGraph</code> so applications can import it from this package.</p></div>
+</article>
+<article class="api-entry" id="api-moondash-chatmessage" data-api-entry data-api-pkg="moondash">
+  <div class="api-entry-head"><span class="api-kind kind-reexport">use</span><span class="api-name">ChatMessage</span></div>
+  <pre class="api-sig">pub using @moonbitstack/moondash/spec {type ChatMessage}</pre>
+  <div class="api-doc"><p>Re-exported entry point for <code>ChatMessage</code> so applications can import it from this package.</p></div>
 </article>
 <article class="api-entry" id="api-moondash-dashapp" data-api-entry data-api-pkg="moondash">
   <div class="api-entry-head"><span class="api-kind kind-reexport">use</span><span class="api-name">DashApp</span></div>
@@ -141,17 +171,32 @@
 </article>
 </section>
 <section class="api-pkg" id="pkg-spec">
-  <div class="api-pkg-head"><h2>spec <small>moonbitstack/moondash/spec · 20 declarations</small></h2><span class="api-pkg-meta">Core contracts: PropRef, Node tree, DashWidget, DeltaPatch and CallbackGraph.</span></div>
+  <div class="api-pkg-head"><h2>spec <small>moonbitstack/moondash/spec · 26 declarations</small></h2><span class="api-pkg-meta">Core contracts: PropRef, Node tree, DashWidget, DeltaPatch, CallbackGraph and AI / pattern nodes.</span></div>
   <div class="api-section-title">Values</div>
+<article class="api-entry" id="api-spec-chat-box" data-api-entry data-api-pkg="spec">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">chat_box</span></div>
+  <pre class="api-sig">pub fn chat_box(String, ArrayView[ChatMessage]) -&gt; Node</pre>
+  <div class="api-doc"><p>Construct a [<code>Node::Custom</code>] chat conversation panel for AI apps.</p></div>
+</article>
 <article class="api-entry" id="api-spec-from-widget" data-api-entry data-api-pkg="spec">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">from_widget</span></div>
   <pre class="api-sig">pub fn from_widget(&amp;DashWidget) -&gt; Node</pre>
   <div class="api-doc"><p>Wrap a custom <code>DashWidget</code> into a <code>Custom</code> node ready for a layout.</p></div>
 </article>
+<article class="api-entry" id="api-spec-image-annot" data-api-entry data-api-pkg="spec">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">image_annot</span></div>
+  <pre class="api-sig">pub fn image_annot(String, String, ArrayView[String]) -&gt; Node</pre>
+  <div class="api-doc"><p>Construct a [<code>Node::Custom</code>] image annotation canvas with optional box list.</p></div>
+</article>
 <article class="api-entry" id="api-spec-input" data-api-entry data-api-pkg="spec">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">input</span></div>
   <pre class="api-sig">pub fn input(String, String) -&gt; PropRef</pre>
   <div class="api-doc"><p>Build a reference to a control input such as a slider or dropdown value.</p></div>
+</article>
+<article class="api-entry" id="api-spec-matches-pattern" data-api-entry data-api-pkg="spec">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">matches_pattern</span></div>
+  <pre class="api-sig">pub fn matches_pattern(String, String) -&gt; Bool</pre>
+  <div class="api-doc"><p>Return <code>true</code> when <code>id</code> matches the wildcard pattern family <code>kind</code>.</p></div>
 </article>
 <article class="api-entry" id="api-spec-node-schema" data-api-entry data-api-pkg="spec">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">node_schema</span></div>
@@ -162,6 +207,16 @@
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">output</span></div>
   <pre class="api-sig">pub fn output(String, String) -&gt; PropRef</pre>
   <div class="api-doc"><p>Build a reference to a derived output produced by a callback.</p></div>
+</article>
+<article class="api-entry" id="api-spec-pattern-id" data-api-entry data-api-pkg="spec">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">pattern_id</span></div>
+  <pre class="api-sig">pub fn pattern_id(String, Int32) -&gt; String</pre>
+  <div class="api-doc"><p>Deterministic component ID for Dash-style pattern-matching dynamic callbacks (<code>{kind}:{index}</code>).</p></div>
+</article>
+<article class="api-entry" id="api-spec-spectrogram-card" data-api-entry data-api-pkg="spec">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">spectrogram_card</span></div>
+  <pre class="api-sig">pub fn spectrogram_card(String, Int32, ArrayView[Double]) -&gt; Node</pre>
+  <div class="api-doc"><p>Construct a [<code>Node::Custom</code>] audio spectrogram viewer card.</p></div>
 </article>
 <article class="api-entry" id="api-spec-state" data-api-entry data-api-pkg="spec">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">state</span></div>
@@ -226,6 +281,14 @@ callbacks : Array[CallbackDef]
   <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CallbackGraph::validate_acyclic</span></div>
   <pre class="api-sig">pub fn CallbackGraph::validate_acyclic(Self) -&gt; Unit raise Refused</pre>
   <div class="api-doc"><p>Detect feedback loops across input-to-output edges with a three-colour depth-first search: unvisited, visiting (grey), and visited (black).</p></div>
+</article>
+<article class="api-entry" id="api-spec-chatmessage" data-api-entry data-api-pkg="spec">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">ChatMessage</span></div>
+  <pre class="api-sig">pub(all) struct ChatMessage {
+role : String
+content : String
+}</pre>
+  <div class="api-doc"><p>Chat turn entry rendered by [<code>chat_box</code>].</p></div>
 </article>
 <article class="api-entry" id="api-spec-deltapatch" data-api-entry data-api-pkg="spec">
   <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">DeltaPatch</span></div>
@@ -354,6 +417,214 @@ props : Map[String, @json.Json]
   <div class="api-doc"><p>Render a tree of Dash nodes into a <code>moonsurf</code> Frame via <code>moonegui</code>, sizing the virtual viewport with <code>width</code> and <code>height</code>.</p></div>
 </article>
 </section>
+<section class="api-pkg" id="pkg-table">
+  <div class="api-pkg-head"><h2>table <small>moonbitstack/moondash/table · 20 declarations</small></h2><span class="api-pkg-meta">Interactive DataTable: sorting, brush filters, selection, conditional styling, viewport windowing and copy-on-write edits.</span></div>
+  <div class="api-section-title">Values</div>
+<article class="api-entry" id="api-table-edit-cell" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">edit_cell</span></div>
+  <pre class="api-sig">pub fn edit_cell(@dataset.CowFrame, String, String, Int32, @col.Scalar, offset? : Int32, limit? : Int32) -&gt; (@dataset.CowFrame, @spec.Node) raise @col.Refused</pre>
+  <div class="api-doc"><p>Apply a copy-on-write cell edit to a <code>@dataset.CowFrame</code> and emit an updated declarative <code>@spec.Node::Table</code> snapshot.</p></div>
+</article>
+<article class="api-entry" id="api-table-viewport-bounds" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">viewport_bounds</span></div>
+  <pre class="api-sig">pub fn viewport_bounds(Int32, Int32, Int32) -&gt; (Int32, Int32)</pre>
+  <div class="api-doc"><p>Return clamped virtual viewport row indices <code>[start, end)</code> for pagination and virtual scrolling (<code>0 &lt;= start &lt;= end &lt;= height</code>).</p></div>
+</article>
+  <div class="api-section-title">Types and methods</div>
+<article class="api-entry" id="api-table-brushfilter" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">BrushFilter</span></div>
+  <pre class="api-sig">pub(all) struct BrushFilter {
+column : String
+low : Double
+high : Double
+}</pre>
+  <div class="api-doc"><p>Numeric range filter produced by cross-chart brush selection.</p></div>
+</article>
+<article class="api-entry" id="api-table-brushfilter-new" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">BrushFilter::new</span></div>
+  <pre class="api-sig">pub fn BrushFilter::new(String, Double, Double) -&gt; Self</pre>
+  <div class="api-doc"><p>Construct a closed numeric range brush <code>[low, high]</code> on <code>column</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-cellrule" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">CellRule</span></div>
+  <pre class="api-sig">pub(all) struct CellRule {
+column : String
+min_value : Double
+style_token : String
+}</pre>
+  <div class="api-doc"><p>Conditional cell highlight rule evaluated during table rendering.</p></div>
+</article>
+<article class="api-entry" id="api-table-cellrule-new" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CellRule::new</span></div>
+  <pre class="api-sig">pub fn CellRule::new(String, Double, String) -&gt; Self</pre>
+  <div class="api-doc"><p>Construct a conditional cell highlight rule matching <code>value &gt;= min_value</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">DataTable</span></div>
+  <pre class="api-sig">pub struct DataTable {
+frame : @col.DataFrame
+selected : Array[Int32]
+rules : Array[CellRule]
+}</pre>
+  <div class="api-doc"><p>Columnar interactive <code>DataTable</code> backed by <code>@col.DataFrame</code> with virtual viewport windowing, multi-column sorting, brush cross-filtering, selection, conditional cell styling, and copy-on-write edits.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-apply-brush" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::apply_brush</span></div>
+  <pre class="api-sig">pub fn DataTable::apply_brush(Self, BrushFilter) -&gt; Self raise @col.Refused</pre>
+  <div class="api-doc"><p>Filter rows matching a closed numeric range <code>BrushFilter</code> from a brushed <code>@moonplot</code> chart.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-cell-styles" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::cell_styles</span></div>
+  <pre class="api-sig">pub fn DataTable::cell_styles(Self, String, Int32) -&gt; Array[String]</pre>
+  <div class="api-doc"><p>Return conditional style tokens matching <code>(column, row_index)</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-filter-rows" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::filter_rows</span></div>
+  <pre class="api-sig">pub fn DataTable::filter_rows(Self, (Int32, @col.DataFrame) -&gt; Bool) -&gt; Self raise @col.Refused</pre>
+  <div class="api-doc"><p>Filter rows by an arbitrary predicate over <code>(row_index, DataFrame)</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-height" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::height</span></div>
+  <pre class="api-sig">pub fn DataTable::height(Self) -&gt; Int32</pre>
+  <div class="api-doc"><p>Total row count of the table.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-metadata-json" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::metadata_json</span></div>
+  <pre class="api-sig">pub fn DataTable::metadata_json(Self, offset? : Int32, limit? : Int32) -&gt; @json.Json</pre>
+  <div class="api-doc"><p>Export viewport metadata and conditional style hits as JSON for client sync.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-new" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::new</span></div>
+  <pre class="api-sig">pub fn DataTable::new(@col.DataFrame, selected? : Array[Int32], rules? : Array[CellRule]) -&gt; Self</pre>
+  <div class="api-doc"><p>Wrap a <code>@col.DataFrame</code> as an interactive <code>DataTable</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-selected-rows" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::selected_rows</span></div>
+  <pre class="api-sig">pub fn DataTable::selected_rows(Self) -&gt; Self</pre>
+  <div class="api-doc"><p>Return a new <code>DataTable</code> holding only the currently selected valid row indices.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-slice-window" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::slice_window</span></div>
+  <pre class="api-sig">pub fn DataTable::slice_window(Self, Int32, Int32) -&gt; Self</pre>
+  <div class="api-doc"><p>Extract a bounded virtual viewport slice of rows as a new <code>DataTable</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-sort-rows" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::sort_rows</span></div>
+  <pre class="api-sig">pub fn DataTable::sort_rows(Self, ArrayView[SortSpec]) -&gt; Self raise @col.Refused</pre>
+  <div class="api-doc"><p>Return a new <code>DataTable</code> sorted lexicographically by one or more <code>SortSpec</code> keys (stable deterministic tie-break by original row index).</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-to-frame" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::to_frame</span></div>
+  <pre class="api-sig">pub fn DataTable::to_frame(Self) -&gt; @col.DataFrame</pre>
+  <div class="api-doc"><p>Return the underlying <code>@col.DataFrame</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-datatable-to-node" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DataTable::to_node</span></div>
+  <pre class="api-sig">pub fn DataTable::to_node(Self, String, offset? : Int32, limit? : Int32) -&gt; @spec.Node</pre>
+  <div class="api-doc"><p>Render a bounded viewport slice of the table into a declarative <code>@spec.Node</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-sortspec" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">SortSpec</span></div>
+  <pre class="api-sig">pub(all) struct SortSpec {
+column : String
+descending : Bool
+}</pre>
+  <div class="api-doc"><p>Column sort directive for <code>DataTable</code>.</p></div>
+</article>
+<article class="api-entry" id="api-table-sortspec-new" data-api-entry data-api-pkg="table">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">SortSpec::new</span></div>
+  <pre class="api-sig">pub fn SortSpec::new(String, descending? : Bool) -&gt; Self</pre>
+  <div class="api-doc"><p>Construct a <code>SortSpec</code> targeting <code>column</code> (<code>descending</code> defaults to <code>false</code>).</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-ai">
+  <div class="api-pkg-head"><h2>ai <small>moonbitstack/moondash/ai · 12 declarations</small></h2><span class="api-pkg-meta">Multimodal AI components: ChatBox, streaming token patches, TraceCard, ImageCanvas, AudioWave and model forms.</span></div>
+  <div class="api-section-title">Values</div>
+<article class="api-entry" id="api-ai-append-token-patch" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">append_token_patch</span></div>
+  <pre class="api-sig">pub fn append_token_patch(String, String) -&gt; @spec.DeltaPatch</pre>
+  <div class="api-doc"><p>Emit an incremental streaming token delta patch targeting a <code>ChatBox</code>.</p></div>
+</article>
+<article class="api-entry" id="api-ai-audio-wave" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">audio_wave</span></div>
+  <pre class="api-sig">pub fn audio_wave(String, Int32, ArrayView[Double], sel_start_s? : Double, sel_end_s? : Double) -&gt; @spec.Node</pre>
+  <div class="api-doc"><p>Construct an interactive <code>AudioWave</code> component with optional time-range selection <code>[sel_start_s, sel_end_s]</code> and frequency bins.</p></div>
+</article>
+<article class="api-entry" id="api-ai-chat-box" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">chat_box</span></div>
+  <pre class="api-sig">pub fn chat_box(String, ArrayView[AgentTurn], streaming? : Bool) -&gt; @spec.Node</pre>
+  <div class="api-doc"><p>Construct a streaming multimodal <code>ChatBox</code> declarative component supporting collapsible reasoning traces and tool-call cards.</p></div>
+</article>
+<article class="api-entry" id="api-ai-denormalize-bbox" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">denormalize_bbox</span></div>
+  <pre class="api-sig">pub fn denormalize_bbox(BBox, Int32, Int32) -&gt; PixelBox</pre>
+  <div class="api-doc"><p>Map a normalized <code>[0, 1]</code> bounding box back into clamped pixel coordinates for vision callbacks (e.g. <code>mooncv</code> ROI extraction).</p></div>
+</article>
+<article class="api-entry" id="api-ai-image-canvas" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">image_canvas</span></div>
+  <pre class="api-sig">pub fn image_canvas(String, String, boxes? : Array[BBox], masks? : Array[Array[(Double, Double)]]) -&gt; @spec.Node</pre>
+  <div class="api-doc"><p>Construct a multimodal <code>ImageCanvas</code> supporting bounding boxes and optional polygon mask overlays.</p></div>
+</article>
+<article class="api-entry" id="api-ai-model-form" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">model_form</span></div>
+  <pre class="api-sig">pub fn model_form(String, @moonmodel.Model) -&gt; @spec.Node</pre>
+  <div class="api-doc"><p>Automatically synthesize a declarative parameter sidebar (<code>Container</code>) from a <code>@moonmodel.Model</code>: numeric fields with <code>[least, most]</code> render as <code>Slider</code>, fields with <code>options</code> render as <code>Dropdown</code>, and all others render as <code>InputBox</code>.</p></div>
+</article>
+<article class="api-entry" id="api-ai-trace-card" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">trace_card</span></div>
+  <pre class="api-sig">pub fn trace_card(String, String, Map[String, Double], tools? : Array[ToolCallCard]) -&gt; @spec.Node</pre>
+  <div class="api-doc"><p>Construct an experiment/run comparison <code>TraceCard</code> component.</p></div>
+</article>
+  <div class="api-section-title">Types and methods</div>
+<article class="api-entry" id="api-ai-agentturn" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">AgentTurn</span></div>
+  <pre class="api-sig">pub(all) struct AgentTurn {
+role : String
+content : String
+reasoning : String?
+tools : Array[ToolCallCard]
+}</pre>
+  <div class="api-doc"><p>Rich chat turn supporting optional reasoning trace and tool call cards.</p></div>
+</article>
+<article class="api-entry" id="api-ai-agentturn-new" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">AgentTurn::new</span></div>
+  <pre class="api-sig">pub fn AgentTurn::new(String, String, reasoning? : String, tools? : Array[ToolCallCard]) -&gt; Self</pre>
+  <div class="api-doc"><p>Construct an <code>AgentTurn</code>.</p></div>
+</article>
+<article class="api-entry" id="api-ai-bbox" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">BBox</span></div>
+  <pre class="api-sig">pub(all) struct BBox {
+label : String
+x : Double
+y : Double
+w : Double
+h : Double
+score : Double
+}</pre>
+  <div class="api-doc"><p>Normalized bounding box <code>[x, y, width, height]</code> in <code>[0.0, 1.0]</code> coordinates.</p></div>
+</article>
+<article class="api-entry" id="api-ai-pixelbox" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">PixelBox</span></div>
+  <pre class="api-sig">pub(all) struct PixelBox {
+label : String
+x : Int32
+y : Int32
+w : Int32
+h : Int32
+}</pre>
+  <div class="api-doc"><p>Pixel-space bounding box produced by inverse normalized coordinate mapping.</p></div>
+</article>
+<article class="api-entry" id="api-ai-toolcallcard" data-api-entry data-api-pkg="ai">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">ToolCallCard</span></div>
+  <pre class="api-sig">pub(all) struct ToolCallCard {
+name : String
+args_json : String
+result_json : String
+latency_ms : Int32
+}</pre>
+  <div class="api-doc"><p>Collapsible tool invocation entry inside an agent <code>ChatBox</code> or <code>TraceCard</code>.</p></div>
+</article>
+</section>
 <section class="api-pkg" id="pkg-web">
   <div class="api-pkg-head"><h2>web <small>moonbitstack/moondash/web · 1 declarations</small></h2><span class="api-pkg-meta">JS-target mount_dashboard presenting nodes to moonpane HTML and Canvas backends.</span></div>
   <div class="api-section-title">Values</div>
@@ -390,6 +661,32 @@ props : Map[String, @json.Json]
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">law_topo_count_bounded</span></div>
   <pre class="api-sig">pub fn law_topo_count_bounded(Int32, Int32) -&gt; Bool</pre>
   <div class="api-doc"><p>Topological order count cannot exceed registered callback node count. Formalised for <code>moon prove</code>: requires non-negative counts and ensures the ordered prefix never overshoots the graph size.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-cmd/dash">
+  <div class="api-pkg-head"><h2>cmd/dash <small>moonbitstack/moondash/cmd/dash · 3 declarations</small></h2><span class="api-pkg-meta">Compile-time #dash.callback annotation compiler and MoonBit registration emitter.</span></div>
+  <div class="api-section-title">Values</div>
+<article class="api-entry" id="api-cmd-dash-compile-callbacks" data-api-entry data-api-pkg="cmd/dash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">compile_callbacks</span></div>
+  <pre class="api-sig">pub fn compile_callbacks(String, String) -&gt; Result[Array[CallbackBinding], String]</pre>
+  <div class="api-doc"><p>Parse all <code>#dash.callback(id="...", inputs="...", outputs="...", states="...")</code> annotated functions from a MoonBit source string using <code>moonast</code>.</p></div>
+</article>
+<article class="api-entry" id="api-cmd-dash-emit-callbacks-mbt" data-api-entry data-api-pkg="cmd/dash">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">emit_callbacks_mbt</span></div>
+  <pre class="api-sig">pub fn emit_callbacks_mbt(String, String) -&gt; Result[String, String]</pre>
+  <div class="api-doc"><p>Emit MoonBit registration code (<code>register_dash_callbacks</code>) wiring all <code>#dash.callback</code>-annotated handlers onto a <code>@serve.DashApp</code>.</p></div>
+</article>
+  <div class="api-section-title">Types and methods</div>
+<article class="api-entry" id="api-cmd-dash-callbackbinding" data-api-entry data-api-pkg="cmd/dash">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">CallbackBinding</span></div>
+  <pre class="api-sig">pub(all) struct CallbackBinding {
+id : String
+func_name : String
+inputs : Array[(String, String)]
+outputs : Array[(String, String)]
+states : Array[(String, String)]
+}</pre>
+  <div class="api-doc"><p>Parsed <code>#dash.callback</code> binding extracted from an annotated MoonBit function at compile time via <code>moonast</code>.</p></div>
 </article>
 </section>
     </main>

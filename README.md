@@ -27,6 +27,7 @@ Declarative reactive callback dashboards for MoonBit — declare a callback grap
 - **Guard the graph** — `CallbackGraph` rejects feedback loops with three-colour DFS and rolls the rejected callback back.
 - **Dispatch in order** — `DashApp::dispatch_update` writes the trigger value, walks the reachable subgraph in Kahn topological order, runs each callback at most once and folds `SetProp` patches back into the store.
 - **Render anywhere** — `plot_to_node` wraps `moonplot` SVG, `dataframe_to_table` wraps `moondata` rows, `render_egui_dashboard` produces a `moonsurf.Frame`, and `mount_dashboard` presents the same tree on `moonpane` HTML and Canvas backends.
+- **Interactive tables and AI components** — the `table` package adds sorting, brush filters and copy-on-write edits, while `ai` adds `ChatBox`, `ImageCanvas`, `AudioWave`, `TraceCard` and streaming token patches.
 - **Serve** — `to_api` exposes `GET /`, `GET /_dash-layout`, `GET /_dash-dependencies` and `POST /_dash-update-component`; `to_asgi` adapts the same app for `moonasgi`.
 
 ## Packages
@@ -37,8 +38,11 @@ Declarative reactive callback dashboards for MoonBit — declare a callback grap
 | `spec` | `PropRef`, `Node` tree, `DashWidget`, `DeltaPatch`, `CallbackGraph` (three-colour DFS + Kahn order) |
 | `serve` | `DashApp` property store, dispatch, `moonpug` shell, `moonapi` routes and `moonasgi` adapter |
 | `viz` | `plot_to_node` (`moonplot` SVG), `dataframe_to_table` (`moondata`), `render_egui_dashboard` (`moonegui` → `moonsurf.Frame`) |
+| `table` | Interactive `DataTable`: sorting, brush filters, selection, conditional cell rules, viewport windowing and copy-on-write edits |
+| `ai` | Multimodal components: `ChatBox`, streaming token patches, `TraceCard`, `ImageCanvas`, `AudioWave` and model forms |
 | `web` | JS target `mount_dashboard` (`moonpane` HTML & Canvas backends) |
 | `laws` | Formally proved bounds for topological counts, slider clamp, table slices and DAG depth |
+| `cmd/dash` | Compile-time `#dash.callback` annotation compiler and registration emitter |
 
 ## Quick start
 

@@ -334,7 +334,7 @@ def build_page(packages: list[dict]) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>API register — moondash</title>
 <meta name="description" content="Complete moondash API reference generated from every package's pkg.generated.mbti and /// documentation comments.">
-<link rel="icon" href="{sync_icon.favicon_uri()}">
+{sync_icon.icon_link("api.html")}
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -347,7 +347,8 @@ def build_page(packages: list[dict]) -> str:
   <div class="frame-inner">
     <header class="top">
       <a class="brand" href="index.html">
-        <img src="assets/logo.svg" width="44" height="44" alt="moondash mark">
+        <img class="logo-day" src="assets/logo.svg" width="44" height="44" alt="">
+        <img class="logo-night" src="assets/logo-night.svg" width="44" height="44" alt="">
         <span><span class="word">moondash</span><span class="sub"><span class="sub-day">Driver workbook · operating model</span><span class="sub-night">Executive binder · board pack</span></span></span>
       </a>
 {NAV}

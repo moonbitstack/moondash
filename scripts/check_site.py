@@ -32,6 +32,11 @@ PAGES = [
 MAIN_PAGES = PAGES[:4]
 ASSETS = [
     "assets/logo.svg",
+    "assets/logo-night.svg",
+    "assets/logo-board.svg",
+    "assets/logo-board-night.svg",
+    "assets/logo-annual.svg",
+    "assets/logo-annual-night.svg",
     "assets/site.css",
     "assets/site.js",
     "assets/boot.js",
@@ -87,14 +92,31 @@ def check_files() -> None:
             fail(f"missing docs/{rel}")
     if not (DOCS / "skills" / "moondash" / "SKILL.md").is_file():
         fail("missing docs/skills/moondash/SKILL.md")
-    logo = DOCS / "assets" / "logo.svg"
-    if logo.is_file():
+    for rel in ASSETS:
+        if not rel.endswith(".svg"):
+            continue
+        logo = DOCS / rel
+        if not logo.is_file():
+            continue
         text = read(logo)
         for token in ("<svg", "xmlns=", "viewBox=", "<path", "linearGradient"):
             if token not in text:
-                fail(f"docs/assets/logo.svg should be an SVG mark with {token}")
+                fail(f"docs/{rel} should be an SVG mark with {token}")
         if 'fill="#ffffff"' in text.lower() or "fill='#ffffff'" in text.lower():
-            fail("docs/assets/logo.svg must stay transparent for both themes")
+            fail(f"docs/{rel} must stay transparent on both themes")
+    # The main night mark must be gold, not a recolour of the cobalt day mark.
+    night = DOCS / "assets" / "logo-night.svg"
+    day = DOCS / "assets" / "logo.svg"
+    if night.is_file() and day.is_file():
+        night_text = read(night)
+        day_text = read(day)
+        for cobalt in ("#1e4ed8", "#2c70ff", "#25c9b0"):
+            if cobalt in night_text.lower():
+                fail(f"docs/assets/logo-night.svg must not reuse cobalt stop {cobalt}")
+        if "#b97e22" not in night_text.lower():
+            fail("docs/assets/logo-night.svg should carry the gold night gradient")
+        if "#2c70ff" not in day_text.lower():
+            fail("docs/assets/logo.svg should remain the cobalt day mark")
 
 
 def check_page(page: str) -> None:
@@ -112,15 +134,21 @@ def check_page(page: str) -> None:
         fail(f"{page}: missing description meta")
     if 'rel="icon"' not in text or "data:image/svg+xml" not in text:
         fail(f"{page}: missing SVG data-URI favicon")
-    icon = re.search(r'<link rel="icon" href="([^"]+)"', text)
+    day_logo, night_logo = sync_icon.logo_pair(page)
+    icon = re.search(r'<link rel="icon" href="([^"]+)" data-icon-night="([^"]+)">', text)
     if icon:
-        href = icon.group(1)
+        href, night_uri = icon.group(1), icon.group(2)
         if "xmlns=" not in href or "'" not in href:
             fail(f"{page}: favicon data URI must carry xmlns and single quotes")
-        if href != sync_icon.favicon_uri():
-            fail(f"{page}: favicon out of sync with docs/assets/logo.svg; run scripts/sync_icon.py")
-    if "assets/logo.svg" not in text:
-        fail(f"{page}: logo mark is not wired into the page")
+        if href != sync_icon.favicon_uri(day_logo):
+            fail(f"{page}: day favicon out of sync with docs/{day_logo}; run scripts/sync_icon.py")
+        if night_uri != sync_icon.favicon_uri(night_logo):
+            fail(f"{page}: night favicon out of sync with docs/{night_logo}; run scripts/sync_icon.py")
+    elif 'rel="icon"' in text:
+        fail(f"{page}: icon link must carry data-icon-night; run scripts/sync_icon.py")
+    for cls, rel in (("logo-day", day_logo), ("logo-night", night_logo)):
+        if f'<img class="{cls}" src="{rel}"' not in text:
+            fail(f"{page}: {cls} mark docs/{rel} is not wired into the page")
     for token in ('data-theme-set="light"', 'data-theme-set="dark"'):
         if token not in text:
             fail(f"{page}: missing theme control {token}")
@@ -211,6 +239,8 @@ def check_css() -> None:
         ":has(",
         "appearance: base-select",
         "@media (width <= 1100px)",
+        ".brand .logo-night{display:none}",
+        'html[data-theme="dark"] .brand .logo-day{display:none}',
     ):
         if token not in css:
             fail(f"site.css: missing rule {token}")
@@ -241,7 +271,7 @@ def check_scripts() -> None:
         if forbidden in boot:
             fail(f"boot.js: must stay a two-state system check (found {forbidden})")
     site = read(DOCS / "assets" / "site.js")
-    for token in ("data-theme-set", "keydown", "dragstart", "getSelection", "scope-rail", "sessionStorage", "IntersectionObserver", "initCodeHighlight"):
+    for token in ("data-theme-set", "keydown", "dragstart", "getSelection", "scope-rail", "sessionStorage", "IntersectionObserver", "initCodeHighlight", "syncFavicon", "dataset.iconNight"):
         if token not in site:
             fail(f"site.js: missing {token}")
     for forbidden in ("data-lang-toggle", "md-lang-change", "zone-clock", "scheduled"):

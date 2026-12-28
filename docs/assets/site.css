@@ -84,6 +84,13 @@ html[data-theme="light"] .frame::before{content:"";position:absolute;left:14px;t
 .top{display:flex;align-items:center;gap:22px;padding:16px 0 13px;border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
 .brand img{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--accent) 18%,transparent))}
+.brand .logo-night{display:none}
+html[data-theme="dark"] .brand .logo-day{display:none}
+html[data-theme="dark"] .brand .logo-night{display:block}
+@media (prefers-color-scheme: dark){
+  html[data-theme="system"] .brand .logo-day{display:none}
+  html[data-theme="system"] .brand .logo-night{display:block}
+}
 .brand .word{display:block;font-family:var(--font-display);font-weight:var(--brand-weight);font-size:var(--brand-size);line-height:1;letter-spacing:-.02em}
 .brand .sub{display:block;font-family:var(--font-mono);font-weight:500;font-size:8px;line-height:1.4;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
 .brand .sub .sub-night{display:none}

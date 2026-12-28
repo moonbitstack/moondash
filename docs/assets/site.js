@@ -15,6 +15,15 @@
     } catch (err) {}
   }
 
+  function syncFavicon() {
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link || !link.dataset.iconNight) return;
+    if (!link.dataset.iconDay) link.dataset.iconDay = link.getAttribute("href") || "";
+    var theme = root.dataset.theme;
+    if (theme !== "dark" && theme !== "light") theme = systemTheme();
+    link.setAttribute("href", theme === "dark" ? link.dataset.iconNight : link.dataset.iconDay);
+  }
+
   function updateThemeUI() {
     var current = root.dataset.theme;
     document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
@@ -23,6 +32,7 @@
     document.querySelectorAll("[data-edition-label]").forEach(function (el) {
       el.textContent = current === "dark" ? "Executive binder" : "Driver workbook";
     });
+    syncFavicon();
   }
 
   function initTheme() {

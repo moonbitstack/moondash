@@ -1,5 +1,6 @@
 ///|
-/// Render a moonplot Grammar Plot into a declarative Dash Graph node.
+/// Render a `moonplot` Grammar Plot to SVG and wrap it as a declarative
+/// `Graph` node with the given `id` and optional dimensions.
 pub fn plot_to_node(
   id : String,
   plot : @grammar.Plot,
@@ -10,7 +11,9 @@ pub fn plot_to_node(
 }
 
 ///|
-/// Convert a moondata DataFrame slice into a declarative Dash Table node.
+/// Convert a `moondata` DataFrame slice into a declarative `Table` node,
+/// keeping at most `max_rows` rows (default 50) and rendering each cell with
+/// `Scalar::to_display`.
 pub fn dataframe_to_table(
   id : String,
   df : @moondata.DataFrame,
@@ -71,7 +74,8 @@ fn draw_dash_node(ui : @egui_ctx.Ui, node : @spec.Node) -> Unit {
 }
 
 ///|
-/// Render a tree of Dash nodes into a moonsurf Frame via moonegui.
+/// Render a tree of Dash nodes into a `moonsurf` Frame via `moonegui`,
+/// sizing the virtual viewport with `width` and `height`.
 pub fn render_egui_dashboard(
   nodes : ArrayView[@spec.Node],
   title~ : String = "moondash",

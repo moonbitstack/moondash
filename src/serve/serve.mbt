@@ -1,4 +1,7 @@
 ///|
+/// A reactive dashboard application: a title, a declarative layout, a callback
+/// graph, and the property store shared by dispatch, template rendering and
+/// HTTP endpoints.
 pub struct DashApp {
   title : String
   layout : Array[@spec.Node]
@@ -7,6 +10,7 @@ pub struct DashApp {
 }
 
 ///|
+/// Create a dashboard with a title (default `"moondash"`) and declarative layout.
 pub fn DashApp::new(
   title~ : String = "moondash",
   layout~ : Array[@spec.Node] = [],
@@ -15,6 +19,7 @@ pub fn DashApp::new(
 }
 
 ///|
+/// Register a callback on the dashboard graph; a cycle is refused.
 pub fn DashApp::callback(
   self : DashApp,
   cb : @spec.CallbackDef,
@@ -23,6 +28,7 @@ pub fn DashApp::callback(
 }
 
 ///|
+/// Store a property value under `target.key()`.
 pub fn DashApp::set_prop(
   self : DashApp,
   target : @spec.PropRef,
@@ -32,12 +38,15 @@ pub fn DashApp::set_prop(
 }
 
 ///|
+/// Read a property from the store, returning JSON `null` when unset.
 pub fn DashApp::get_prop(self : DashApp, target : @spec.PropRef) -> @json.Json {
   self.props.get(target.key()).unwrap_or(@json.Json::null())
 }
 
 ///|
 /// Dispatch a property change through the callback DAG in topological order.
+/// The trigger is stored first; each reachable callback runs at most once and
+/// its `SetProp` patches update the store for downstream callbacks.
 pub fn DashApp::dispatch_update(
   self : DashApp,
   trigger : @spec.PropRef,
@@ -102,6 +111,9 @@ let shell_html : String =
   #|
 
 ///|
+/// Render the dashboard HTML shell with the title and layout JSON interpolated
+/// through the `moonpug` template. Raises `Refused::InvalidSchema` if
+/// rendering fails.
 pub fn DashApp::render_shell(self : DashApp) -> String raise @spec.Refused {
   let layout_json = @moonjson.dumps(@json.ToJson::to_json(self.layout))
   let ctx = @json.Json::object(
@@ -116,6 +128,9 @@ pub fn DashApp::render_shell(self : DashApp) -> String raise @spec.Refused {
 }
 
 ///|
+/// Expose the dashboard as a `moonapi` application with four routes:
+/// `GET /` (HTML shell), `GET /_dash-layout`, `GET /_dash-dependencies` and
+/// `POST /_dash-update-component` (strict JSON dispatch returning patches).
 pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
   let app = @moonapi.App::new()
   app.get("/", fn(_ctx) {
@@ -170,6 +185,8 @@ pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
 }
 
 ///|
+/// Adapt the dashboard's `moonapi` routes to an ASGI application for
+/// `moonasgi` servers.
 pub fn DashApp::to_asgi(
   self : DashApp,
 ) -> async (

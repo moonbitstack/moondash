@@ -1,4 +1,7 @@
 ///|
+/// Errors raised when a callback graph or dashboard contract is rejected:
+/// `Cycle` for a feedback loop, `UnknownComponent` for a missing component
+/// reference, and `InvalidSchema` for a rejected template or model.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
   Cycle(String)
@@ -17,6 +20,7 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// A reference to one property (`component_id` + `prop`) of a component.
 #derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
 pub(all) struct PropRef {
   component_id : String
@@ -24,27 +28,34 @@ pub(all) struct PropRef {
 }
 
 ///|
+/// Render the reference as `component_id.prop`, the key used by the state
+/// store and the callback graph edges.
 pub fn PropRef::key(self : PropRef) -> String {
   "\{self.component_id}.\{self.prop}"
 }
 
 ///|
+/// Build a reference to a control input such as a slider or dropdown value.
 pub fn input(component_id : String, prop : String) -> PropRef {
   { component_id, prop, }
 }
 
 ///|
+/// Build a reference to a derived output produced by a callback.
 pub fn output(component_id : String, prop : String) -> PropRef {
   { component_id, prop, }
 }
 
 ///|
+/// Build a reference to mutable session state shared across callbacks.
 pub fn state(component_id : String, prop : String) -> PropRef {
   { component_id, prop, }
 }
 
 ///|
 /// Open widget contract for custom declarative dashboard components.
+/// Implement `widget_kind`, `widget_id` and `to_props`, then wrap the value
+/// with `from_widget` to place it inside a dashboard layout.
 pub(open) trait DashWidget {
   fn widget_kind(Self) -> String
   fn widget_id(Self) -> String
@@ -52,6 +63,10 @@ pub(open) trait DashWidget {
 }
 
 ///|
+/// Declarative dashboard node understood by the renderer and the patch
+/// protocol. Variants cover layout (`Container`, `Heading`, `Text`), controls
+/// (`Slider`, `Dropdown`, `InputBox`, `Button`), data displays (`Graph`,
+/// `Table`) and extension widgets (`Custom`); every variant carries an `id`.
 #derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
 pub(all) enum Node {
   Container(id~ : String, children~ : Array[Node])
@@ -78,6 +93,7 @@ pub(all) enum Node {
 }
 
 ///|
+/// Return the component id carried by any node variant.
 pub fn Node::id(self : Node) -> String {
   match self {
     Container(id~, ..) => id
@@ -94,12 +110,14 @@ pub fn Node::id(self : Node) -> String {
 }
 
 ///|
+/// Wrap a custom `DashWidget` into a `Custom` node ready for a layout.
 pub fn from_widget(w : &DashWidget) -> Node {
   Custom(id=w.widget_id(), kind=w.widget_kind(), props=w.to_props())
 }
 
 ///|
-/// Validate callback props against a moonmodel schema descriptor.
+/// Return the moonmodel schema (`id`, `kind`) used to validate serialized
+/// `DashNode` payloads.
 pub fn node_schema() -> @moonmodel.Model {
   @moonmodel.Model::new("DashNode", [
     @moonmodel.Field::new("id", @moonmodel.Type::Text),
@@ -108,6 +126,9 @@ pub fn node_schema() -> @moonmodel.Model {
 }
 
 ///|
+/// A delta patch emitted by a callback during dispatch. `SetProp` updates one
+/// property in the state store, `ReplaceNode` swaps a rendered node, and
+/// `NoUpdate` records a callback run that changed nothing.
 #derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
 pub(all) enum DeltaPatch {
   SetProp(target~ : PropRef, value~ : @json.Json)
@@ -116,6 +137,8 @@ pub(all) enum DeltaPatch {
 }
 
 ///|
+/// A callback declaration: its inputs, outputs, optional state references,
+/// and the handler that turns input values into delta patches.
 pub struct CallbackDef {
   id : String
   inputs : Array[PropRef]
@@ -125,6 +148,8 @@ pub struct CallbackDef {
 }
 
 ///|
+/// Construct a callback definition. `handler` receives the current input
+/// values in declaration order and the current state values in `states` order.
 pub fn CallbackDef::new(
   id : String,
   inputs : Array[PropRef],
@@ -136,16 +161,21 @@ pub fn CallbackDef::new(
 }
 
 ///|
+/// A directed callback graph. Edges run from each callback input key to each
+/// callback output key; registration rejects cycles before the graph is used.
 pub struct CallbackGraph {
   callbacks : Array[CallbackDef]
 }
 
 ///|
+/// Create an empty callback graph.
 pub fn CallbackGraph::new() -> CallbackGraph {
   { callbacks: [], }
 }
 
 ///|
+/// Register a callback and validate that the graph stays acyclic. The
+/// callback is rolled back if it would introduce a cycle.
 pub fn CallbackGraph::register(
   self : CallbackGraph,
   cb : CallbackDef,
@@ -158,7 +188,8 @@ pub fn CallbackGraph::register(
 }
 
 ///|
-/// 3-colour DFS cycle detection across callback input -> output edges.
+/// Detect feedback loops across input-to-output edges with a three-colour
+/// depth-first search: unvisited, visiting (grey), and visited (black).
 pub fn CallbackGraph::validate_acyclic(
   self : CallbackGraph,
 ) -> Unit raise Refused {
@@ -205,7 +236,9 @@ pub fn CallbackGraph::validate_acyclic(
 }
 
 ///|
-/// Compute Kahn topological propagation order for all property keys reachable from `trigger`.
+/// Compute the Kahn topological propagation order for every property key
+/// reachable from `trigger`. Returns an empty array when the trigger is not
+/// part of the graph; raises `Refused::Cycle` if a cycle exists.
 pub fn CallbackGraph::affected_order(
   self : CallbackGraph,
   trigger : PropRef,

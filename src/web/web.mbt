@@ -1,5 +1,6 @@
 ///|
-/// Mount a Dash node tree onto moonpane HTML and Canvas backends (JS target).
+/// Mount a Dash node tree onto `moonpane` HTML and Canvas backends on the JS
+/// target, returning the last HTML fragment and the Canvas draw operations.
 pub fn mount_dashboard(
   nodes : ArrayView[@spec.Node],
   title~ : String = "moondash",

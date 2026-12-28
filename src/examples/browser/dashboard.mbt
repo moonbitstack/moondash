@@ -318,7 +318,7 @@ fn register_chart_callback(app : @moondash.DashApp) -> Unit {
             xs.push((i + 1).to_double())
           }
           @moonplot.plot()
-          .x_label(axis + " step")
+          .x_label(axis)
           .y_label("USD thousands")
           .geom_line(xs, values)
         } else {

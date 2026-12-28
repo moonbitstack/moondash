@@ -90,8 +90,11 @@ def check_files() -> None:
     logo = DOCS / "assets" / "logo.svg"
     if logo.is_file():
         text = read(logo)
-        if "<svg" not in text or "viewBox" not in text or " C " not in text:
-            fail("docs/assets/logo.svg should be a smooth SVG mark with cubic curves and a viewBox")
+        for token in ("<svg", "xmlns=", "viewBox=", "<path", "linearGradient"):
+            if token not in text:
+                fail(f"docs/assets/logo.svg should be an SVG mark with {token}")
+        if 'fill="#ffffff"' in text.lower() or "fill='#ffffff'" in text.lower():
+            fail("docs/assets/logo.svg must stay transparent for both themes")
 
 
 def check_page(page: str) -> None:
@@ -248,9 +251,18 @@ def check_scripts() -> None:
         if re.search(r"[\u4e00-\u9fff]", read(DOCS / "assets" / asset)):
             fail(f"{asset}: pure English site must not contain CJK text")
     demo = read(DOCS / "assets" / "demo.js")
-    for token in ("../engine/moondash.js", "moondash_boot", "moondash_dispatch"):
+    for token in (
+        "../engine/moondash.js",
+        "moondash_boot",
+        "moondash_dispatch",
+        "applySeriesFilter",
+        "bindSeriesHit",
+        "chart-tip",
+        "chart-empty",
+        "md-bar",
+    ):
         if token not in demo:
-            fail(f"demo.js: missing engine wiring for {token}")
+            fail(f"demo.js: missing engine wiring or chart interaction for {token}")
     if "4750.6" in demo or "BASE_R" in demo:
         fail("demo.js: must not hard-code sample data or results")
 

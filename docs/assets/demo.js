@@ -89,11 +89,16 @@ function renderControl(node, ctx) {
       if (opt === data.value) o.selected = true;
       select.append(o);
     }
-    select.addEventListener("change", () => {
-      val.textContent = labelText(select.value);
-      ctx.controlState[data.id] = select.value;
-      ctx.dispatch(data.id, "value", select.value);
-    });
+    const apply = (next) => {
+      const allowed = [...select.options].map((o) => o.value);
+      if (!allowed.includes(next)) return;
+      select.value = next;
+      val.textContent = labelText(next);
+      ctx.controlState[data.id] = next;
+      ctx.dispatch(data.id, "value", next);
+    };
+    select.addEventListener("change", () => apply(select.value));
+    ctx.setters[data.id] = apply;
     shell.append(select);
     wrap.append(label, shell);
     return wrap;
@@ -121,13 +126,16 @@ function renderControl(node, ctx) {
       const tick = makeEl("span", "", String(Math.round((Number(data.min) + (Number(data.max) - Number(data.min)) * i / steps) / 10) * 10));
       ticks.append(tick);
     }
-    input.addEventListener("input", () => {
-      const current = Number(input.value);
+    const apply = (raw) => {
+      const current = Math.max(Number(data.min), Math.min(Number(data.max), Number(raw)));
+      input.value = String(current);
       val.textContent = `${fmt(current, 1)} k$`;
       input.style.setProperty("--pct", `${((current - Number(data.min)) / (Number(data.max) - Number(data.min))) * 100}%`);
       ctx.controlState[id] = current;
       ctx.dispatch(id, "value", current);
-    });
+    };
+    input.addEventListener("input", () => apply(Number(input.value)));
+    ctx.setters[id] = apply;
     wrap.append(label, input, ticks);
     return wrap;
   }
@@ -142,7 +150,13 @@ function renderControl(node, ctx) {
     const group = makeEl("div", "chips");
     group.setAttribute("role", "group");
     ariaLabel(group, props.label || data.id);
+    const allOptions = props.options || [];
     let selected = Array.isArray(props.value) ? [...props.value] : ["All"];
+    const normalize = (next) => {
+      let list = (Array.isArray(next) ? next : []).filter((x) => allOptions.includes(x));
+      if (!list.length || list.includes("All")) list = ["All"];
+      return list;
+    };
     const describe = () => {
       if (selected.includes("All")) return "All regions";
       return selected.map((r) => labelText(r)).join(" · ");
@@ -153,22 +167,25 @@ function renderControl(node, ctx) {
       }
       val.textContent = describe();
     };
-    for (const opt of props.options || []) {
+    const apply = (next) => {
+      selected = normalize(next);
+      sync();
+      ctx.controlState[data.id] = [...selected];
+      ctx.dispatch(data.id, "value", [...selected]);
+    };
+    ctx.setters[data.id] = apply;
+    for (const opt of allOptions) {
       const btn = makeEl("button", "", labelText(opt));
       btn.type = "button";
       btn.dataset.value = opt;
       btn.addEventListener("click", () => {
         if (opt === "All") {
-          selected = ["All"];
+          apply(["All"]);
         } else {
-          selected = selected.filter((x) => x !== "All");
-          if (selected.includes(opt)) selected = selected.filter((x) => x !== opt);
-          else selected.push(opt);
-          if (!selected.length) selected = ["All"];
+          const next = selected.filter((x) => x !== "All");
+          if (next.includes(opt)) apply(next.filter((x) => x !== opt));
+          else apply([...next, opt]);
         }
-        sync();
-        ctx.controlState[data.id] = [...selected];
-        ctx.dispatch(data.id, "value", [...selected]);
       });
       group.append(btn);
     }
@@ -193,17 +210,21 @@ function renderControl(node, ctx) {
         for (const el of wrap.querySelectorAll(".ctl-value")) el.textContent = labelText(options[values.indexOf(selected)] || "");
       }
     };
+    const apply = (next) => {
+      const idx = values.indexOf(next);
+      if (idx < 0) return;
+      selected = values[idx];
+      sync();
+      ctx.controlState[data.id] = selected;
+      ctx.dispatch(data.id, "value", selected);
+    };
+    ctx.setters[data.id] = apply;
     options.forEach((opt, i) => {
       const btn = makeEl("button", "", labelText(opt));
       btn.type = "button";
       btn.dataset.value = values[i];
       btn.setAttribute("aria-pressed", "false");
-      btn.addEventListener("click", () => {
-        selected = values[i];
-        sync();
-        ctx.controlState[data.id] = selected;
-        ctx.dispatch(data.id, "value", selected);
-      });
+      btn.addEventListener("click", () => apply(values[i]));
       group.append(btn);
       buttons.push(btn);
     });
@@ -356,6 +377,8 @@ async function createDesk(mount) {
     mount,
     compact: false,
     controlState: {},
+    setters: {},
+    tipAnchor: null,
     dispatch: () => {},
   };
   const state = {
@@ -420,7 +443,7 @@ async function createDesk(mount) {
   const fl = makeEl("span");
   const footLeft = makeEl("b", "", "Bar reading");
   footLeft.dataset.viewLabel = "1";
-  const footNote = makeI18n("span", "", "demo.chartNote", "values in k$ · scenario multiplier applied to every booking row");
+  const footNote = makeI18n("span", "", "demo.chartNote", "values in k$ · click a bar to filter");
   footNote.dataset.chartNote = "1";
   fl.append(footLeft, document.createTextNode(" · "), footNote);
   const fr = makeEl("span");
@@ -494,13 +517,6 @@ async function createDesk(mount) {
     if (title) title.textContent = dim === "product" ? t("revenueTitleProduct") : t("revenueTitle");
     const vlabel = mount.querySelector("[data-view-label]");
     if (vlabel) vlabel.textContent = view === "line" ? t("viewLine") : t("viewBar");
-    const note = mount.querySelector("[data-chart-note]");
-    if (note) {
-      const order = dim === "product" ? "Hardware, Sensors, Cloud" : "North, South, East, West";
-      note.textContent = view === "line"
-        ? `steps follow ${order} · values in k$`
-        : "values in k$ · scenario multiplier applied to every booking row";
-    }
   }
 
   function updateInsights(order) {
@@ -540,14 +556,24 @@ async function createDesk(mount) {
         rank.append(makeEl("div", "rank-empty", "—"));
       } else {
         for (const d of leaders) {
-          const row = makeEl("div", "rank-row");
-          row.append(makeEl("span", "", labelText(String(d.label))));
+          const rawLabel = String(d.label);
+          const row = makeEl("button", "rank-row");
+          row.type = "button";
+          row.title = `Filter the desk to ${rawLabel}`;
+          row.setAttribute("aria-label", `Filter the desk to ${rawLabel}`);
+          const dim = ctx.controlState.dimension || "region";
+          const active = dim === "product"
+            ? ctx.controlState.product === rawLabel
+            : (ctx.controlState.regions || []).length === 1 && ctx.controlState.regions[0] === rawLabel;
+          if (active) row.classList.add("is-active");
+          row.append(makeEl("span", "", labelText(rawLabel)));
           const track = makeEl("div", "track");
           const fill = makeEl("div", "fill");
           fill.style.width = `${Math.max(0, Number(d.value) / max * 100).toFixed(1)}%`;
           track.append(fill);
           row.append(track);
           row.append(makeEl("em", "", `${Math.round(Math.max(0, Number(d.value)) / total * 100)}%`));
+          row.addEventListener("click", () => ctx.applySeriesFilter(rawLabel));
           rank.append(row);
         }
       }
@@ -638,7 +664,276 @@ async function createDesk(mount) {
     if (meta) meta.textContent = t("showing", { shown: res.shown, total: res.total });
   }
 
+  ctx.applySeriesFilter = (label) => {
+    const dim = ctx.controlState.dimension || state.dimension || "region";
+    if (dim === "product") {
+      const current = ctx.controlState.product || "All";
+      if (ctx.setters.product) ctx.setters.product(current === label ? "All" : label);
+    } else {
+      const current = ctx.controlState.regions || ["All"];
+      const only = current.length === 1 && current[0] === label;
+      if (ctx.setters.regions) ctx.setters.regions(only ? ["All"] : [label]);
+    }
+  };
+
+  function updateChartNote() {
+    const dim = ctx.controlState.dimension || state.dimension || "region";
+    const view = ctx.controlState.view || "bar";
+    const order = dim === "product" ? "Hardware, Sensors, Cloud" : "North, South, East, West";
+    const note = mount.querySelector("[data-chart-note]");
+    if (!note) return;
+    note.textContent = view === "line"
+      ? `steps follow ${order} · click a point to filter`
+      : "values in k$ · click a bar to filter";
+  }
+
+  function enhanceChart() {
+    const svg = mount.querySelector(".scope-svg svg");
+    if (!svg) return;
+    const fig = svg.closest(".scope-screen");
+    if (!fig) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const series = Array.isArray(state.series)
+      ? state.series.map((d) => ({ label: String(d.label), value: Number(d.value) || 0 }))
+      : [];
+    fig.querySelectorAll(".chart-tip, .chart-empty").forEach((el) => el.remove());
+    if (series.length && !series.some((d) => d.value > 0.0005)) {
+      const empty = makeEl("div", "chart-empty", "No rows in scope — widen the floor or reset the filters.");
+      fig.append(empty);
+    }
+    const dim = ctx.controlState.dimension || state.dimension || "region";
+    const view = ctx.controlState.view || "bar";
+    const panel = svg.querySelector('rect[fill="rgb(22,26,35)"]');
+    const px = panel ? parseFloat(panel.getAttribute("x")) : 56;
+    const py = panel ? parseFloat(panel.getAttribute("y")) : 20;
+    const pw = panel ? parseFloat(panel.getAttribute("width")) : 562;
+    const ph = panel ? parseFloat(panel.getAttribute("height")) : 244;
+    const baseY = py + ph;
+
+    let defs = svg.querySelector("defs");
+    if (!defs) {
+      defs = document.createElementNS(NS, "defs");
+      svg.insertBefore(defs, svg.firstChild);
+    }
+    const addGradient = (id, attrs, stops) => {
+      const g = document.createElementNS(NS, "linearGradient");
+      g.setAttribute("id", id);
+      for (const [k, v] of Object.entries(attrs)) g.setAttribute(k, v);
+      for (const s of stops) {
+        const stop = document.createElementNS(NS, "stop");
+        for (const [k, v] of Object.entries(s)) stop.setAttribute(k, v);
+        g.append(stop);
+      }
+      defs.append(g);
+      return g;
+    };
+
+    if (panel) {
+      addGradient("md-panel-fill", { x1: "0", y1: "0", x2: "0", y2: "1" }, [
+        { offset: "0", "stop-color": "#12282f" },
+        { offset: "0.55", "stop-color": "#0d1c22" },
+        { offset: "1", "stop-color": "#0a151a" },
+      ]);
+      panel.setAttribute("fill", "url(#md-panel-fill)");
+      panel.setAttribute("stroke", "#2a4148");
+    }
+    svg.querySelectorAll(":scope > path").forEach((path) => {
+      if ((path.getAttribute("stroke") || "").replace(/\s/g, "") !== "rgb(45,55,72)") return;
+      const d = path.getAttribute("d") || "";
+      const m = d.match(/^M\s*[-\d.]+\s+([-\d.]+)/);
+      const y = m ? parseFloat(m[1]) : -1;
+      path.classList.add(Math.abs(y - baseY) < 0.8 ? "md-axis-line" : "md-grid-line");
+    });
+    svg.querySelectorAll("text").forEach((t) => {
+      const fs = parseFloat(t.getAttribute("font-size") || "0");
+      const anchor = t.getAttribute("text-anchor");
+      const text = (t.textContent || "").trim();
+      if (!text) return;
+      if (fs >= 13) {
+        t.style.display = "none";
+        return;
+      }
+      if (fs === 10) t.classList.add("md-axis-title");
+      else if (anchor === "end") t.classList.add("md-tick");
+      else if (anchor === "middle") t.classList.add("md-xtick");
+      else if (anchor === "start") t.classList.add("md-ytitle");
+    });
+
+    const tip = makeEl("div", "chart-tip");
+    tip.setAttribute("role", "status");
+    const tipLabel = makeEl("b");
+    const tipValue = makeEl("span");
+    const tipHint = makeEl("em", "", "click to filter");
+    tip.append(tipLabel, tipValue, tipHint);
+    fig.append(tip);
+    const showTip = (el, evt) => {
+      const rect = fig.getBoundingClientRect();
+      const x = Math.max(8, Math.min(rect.width - 152, (evt.clientX || rect.left + rect.width / 2) - rect.left + 12));
+      const y = Math.max(8, Math.min(rect.height - 72, (evt.clientY || rect.top + rect.height / 2) - rect.top - 42));
+      tip.style.transform = `translate(${x}px, ${y}px)`;
+      tip.classList.add("is-on");
+    };
+    const hideTip = () => tip.classList.remove("is-on");
+
+    const valueText = (v) => `${fmt(v, 1)} k$`;
+    const bindSeriesHit = (el, item, index, vis) => {
+      const hot = vis || el;
+      if (!el.classList.contains("md-bar")) el.classList.add("md-hit");
+      el.style.cursor = "pointer";
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${item.label}, ${valueText(item.value)}. Activate to filter the desk.`);
+      const title = document.createElementNS(NS, "title");
+      title.textContent = `${item.label} · ${valueText(item.value)}`;
+      el.append(title);
+      const enter = (evt) => {
+        if (ctx.tipAnchor && evt && typeof evt.clientX === "number") {
+          const dx = evt.clientX - ctx.tipAnchor.x;
+          const dy = evt.clientY - ctx.tipAnchor.y;
+          if (Math.abs(dx) <= 2 && Math.abs(dy) <= 2) return;
+          ctx.tipAnchor = null;
+        }
+        hot.classList.add("is-hot");
+        tipLabel.textContent = item.label;
+        tipValue.textContent = valueText(item.value);
+        tipHint.textContent = "click to filter";
+        showTip(el, evt);
+      };
+      const leave = () => {
+        hot.classList.remove("is-hot");
+        hideTip();
+      };
+      el.addEventListener("pointerenter", enter);
+      el.addEventListener("pointermove", enter);
+      el.addEventListener("pointerleave", leave);
+      el.addEventListener("focus", () => enter({}));
+      el.addEventListener("blur", leave);
+      const activate = (evt) => {
+        leave();
+        if (evt && evt.type === "click") ctx.tipAnchor = { x: evt.clientX, y: evt.clientY };
+        ctx.applySeriesFilter(item.label);
+        mount.querySelectorAll(".chart-tip.is-on").forEach((el) => el.classList.remove("is-on"));
+      };
+      el.addEventListener("click", activate);
+      el.addEventListener("keydown", (evt) => {
+        if (evt.key === "Enter" || evt.key === " ") {
+          evt.preventDefault();
+          activate(evt);
+        }
+      });
+    };
+    const addValueLabel = (x, y, value) => {
+      if (!(value > 0.0005)) return;
+      const t = document.createElementNS(NS, "text");
+      const clampedX = Math.max(px + 20, Math.min(px + pw - 28, x));
+      t.setAttribute("x", String(clampedX));
+      t.setAttribute("y", String(Math.max(py - 4, y)));
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("class", "md-value");
+      t.textContent = fmt(value, 1);
+      svg.append(t);
+    };
+
+    const barColors = [
+      ["#ffe3a8", "#d39a36"],
+      ["#9df0df", "#2ea692"],
+      ["#f4aa95", "#c5573e"],
+      ["#ccd7d9", "#6f8388"],
+    ];
+    const bars = [...svg.querySelectorAll("g[clip-path] rect")];
+    if (view !== "line" && bars.length) {
+      bars.forEach((rect, i) => {
+        const pair = barColors[i % barColors.length];
+        const gid = `md-bar-${i}-${Math.random().toString(36).slice(2, 7)}`;
+        addGradient(gid, { x1: "0", y1: "0", x2: "0", y2: "1" }, [
+          { offset: "0", "stop-color": pair[0] },
+          { offset: "1", "stop-color": pair[1] },
+        ]);
+        rect.setAttribute("fill", `url(#${gid})`);
+        rect.setAttribute("rx", "4");
+        rect.classList.add("md-bar");
+        const item = series[i] || { label: `Series ${i + 1}`, value: 0 };
+        if (item.value > 0.0005) {
+          bindSeriesHit(rect, item, i);
+          const x = parseFloat(rect.getAttribute("x")) + parseFloat(rect.getAttribute("width")) / 2;
+          const top = parseFloat(rect.getAttribute("y"));
+          addValueLabel(x, Math.max(py + 12, top - 7), item.value);
+        } else {
+          rect.setAttribute("aria-hidden", "true");
+          rect.style.pointerEvents = "none";
+        }
+      });
+      return;
+    }
+
+    const line = svg.querySelector("g[clip-path] path");
+    if (view === "line" && line) {
+      const pts = [];
+      const re = /[ML]\s*([-\d.]+)\s+([-\d.]+)/g;
+      let m;
+      while ((m = re.exec(line.getAttribute("d") || ""))) pts.push([parseFloat(m[1]), parseFloat(m[2])]);
+      addGradient("md-area-fill", { x1: "0", y1: "0", x2: "0", y2: "1" }, [
+        { offset: "0", "stop-color": "#ffc070", "stop-opacity": "0.3" },
+        { offset: "0.62", "stop-color": "#6fc7b5", "stop-opacity": "0.08" },
+        { offset: "1", "stop-color": "#6fc7b5", "stop-opacity": "0" },
+      ]);
+      addGradient("md-line-stroke", { x1: "0", y1: "0", x2: "1", y2: "0" }, [
+        { offset: "0", "stop-color": "#6fc7b5" },
+        { offset: "1", "stop-color": "#ffc070" },
+      ]);
+      const active = [];
+      pts.forEach(([x, y], i) => {
+        const item = series[i] || { label: `Series ${i + 1}`, value: 0 };
+        if (item.value > 0.0005) active.push([x, y, i, item]);
+      });
+      if (active.length >= 2) {
+        const area = document.createElementNS(NS, "path");
+        const d = `M ${active[0][0]} ${baseY} ` + active.map(([x, y]) => `L ${x} ${y}`).join(" ") + ` L ${active[active.length - 1][0]} ${baseY} Z`;
+        area.setAttribute("d", d);
+        area.setAttribute("fill", "url(#md-area-fill)");
+        area.setAttribute("class", "md-area");
+        line.parentNode.insertBefore(area, line);
+      }
+      const lineD = active.length >= 2
+        ? "M " + active.map(([x, y]) => `${x} ${y}`).join(" L ")
+        : "M " + (active.length ? `${active[0][0]} ${active[0][1]}` : "0 0");
+      line.setAttribute("d", lineD);
+      line.setAttribute("stroke", "url(#md-line-stroke)");
+      line.setAttribute("stroke-width", "2.8");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("stroke-linejoin", "round");
+      line.setAttribute("class", "md-line");
+      if (active.length < 2) line.style.display = "none";
+      const xticks = [...svg.querySelectorAll("text.md-xtick")];
+      xticks.forEach((t, i) => {
+        if (series[i]) t.textContent = series[i].label;
+      });
+      const group = line.parentNode;
+      active.forEach(([x, y, i, item]) => {
+        const dot = document.createElementNS(NS, "circle");
+        dot.setAttribute("cx", String(x));
+        dot.setAttribute("cy", String(y));
+        dot.setAttribute("r", "4.6");
+        dot.setAttribute("class", "md-point");
+        svg.append(dot);
+        addValueLabel(x, Math.max(py - 6, y - 11), item.value);
+        const hit = document.createElementNS(NS, "circle");
+        hit.setAttribute("cx", String(x));
+        hit.setAttribute("cy", String(y));
+        hit.setAttribute("r", "13");
+        hit.setAttribute("fill", "transparent");
+        bindSeriesHit(hit, item, i, dot);
+        svg.append(hit);
+      });
+      if (group) {
+        // keep the area clipped inside the plot group
+        line.parentNode.setAttribute("data-md", "line");
+      }
+    }
+  }
+
   function applyPatches(patches, order) {
+    let chartChanged = false;
     for (const patch of patches) {
       if (!Array.isArray(patch)) continue;
       const kind = patch[0];
@@ -673,6 +968,7 @@ async function createDesk(mount) {
           const old = mount.querySelector(`[data-node-id="chart"]`);
           if (old) old.replaceWith(next);
           else chartWrap.append(next);
+          chartChanged = true;
         } else if (id === "table") {
           const next = renderTableNode(node.data);
           currentTable = next;
@@ -686,6 +982,8 @@ async function createDesk(mount) {
     }
     updateScopeText();
     updateChartTitle();
+    updateChartNote();
+    if (chartChanged) enhanceChart();
     updateInsights(order);
   }
 
@@ -729,6 +1027,7 @@ async function createDesk(mount) {
     state.sort = { key: null, dir: 1 };
     state.search = "";
     ctx.controlState = {};
+    ctx.setters = {};
     const search = mount.querySelector("[data-ledger-search]");
     if (search) search.value = "";
   }

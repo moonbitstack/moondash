@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>moondash — Declarative reactive callback dashboards for MoonBit</title>
 <meta name="description" content="moondash is a declarative reactive callback dashboard framework for MoonBit: callback graphs, delta patches, moonplot charts, moondata tables and moonapi endpoints.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='128' height='128' role='img' aria-label='moondash signal loop mark'%3E%3Cdefs%3E%3ClinearGradient id='md-core' x1='24' y1='104' x2='100' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2322c7ab'/%3E%3Cstop offset='0.52' stop-color='%2354e0c2'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3ClinearGradient id='md-tip' x1='78' y1='98' x2='102' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234fe0c0'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23081114' stroke-width='11'/%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23ffc070' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='92' cy='19' r='7' fill='%23081114'/%3E%3Ccircle cx='92' cy='19' r='4.2' fill='url(%23md-tip)'/%3E%3C/svg%3E">
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
     <header class="top">
       <a class="brand" href="index.html">
         <img src="assets/logo.svg" width="44" height="44" alt="moondash mark">
-        <span><span class="word">moondash</span><span class="sub">Executive binder · board pack</span></span>
+        <span><span class="word">moondash</span><span class="sub"><span class="sub-day">Driver workbook · operating model</span><span class="sub-night">Executive binder · board pack</span></span></span>
       </a>
       <nav class="tabs" aria-label="Primary">
         <a class="on" href="index.html">Overview</a>
@@ -49,67 +49,167 @@
         <div>
           <div class="eyebrow">Private circulation · Operating committee</div>
           <h1>Dashboards, <em>bound like a board pack.</em></h1>
-          <p class="hero-lede">moondash is a declarative reactive callback dashboard framework for MoonBit. Declare controls, outputs and state as a callback graph; dispatch one change and delta patches update the readouts, chart, ledger and HTTP endpoints together — no hand-written JavaScript.</p>
+          <p class="hero-lede">moondash is a declarative reactive callback dashboard framework for MoonBit. Declare controls, outputs and state as a callback graph; dispatch one change and delta patches update the readouts, chart, ledger and HTTP endpoints together — no callback logic in JavaScript.</p>
           <div class="actions">
-            <a class="btn primary" href="showcase.html">Open signal desk</a>
+            <a class="btn primary" href="#live">Open live desk</a>
             <a class="btn" href="guide.html">Read manual</a>
             <a class="btn" href="api.html">API register</a>
           </div>
-          <div class="stats">
-            <div><b>9</b><span>packages</span></div>
+          <div class="stats" aria-label="Library at a glance">
+            <div><b data-gen="packages">9</b><span>packages</span></div>
             <div><b>4</b><span>targets</span></div>
             <div><b>3</b><span>colour DFS</span></div>
-            <div><b>0</b><span>hand-written JS</span></div>
+            <div><b>0</b><span>JS callbacks</span></div>
           </div>
         </div>
         <aside class="hero-side">
           <div class="memo">
             <div class="m-tag"><span>Cover memo</span><span>No. 01 / FY</span></div>
-            <p>Start from the Plan scenario, then switch to Stress or edit the deal floor. The board summary, regional ranking and ledger re-state together, so the conversation never drifts from the model.</p>
+            <p>Start from <b>Base</b>, switch to Upside or Stress, then drag the minimum row value. The summary, ranking and ledger re-state together, so the room never drifts from the model.</p>
+            <nav class="memo-index" aria-label="On this page">
+              <a href="#live"><span>01</span><b>Live operating desk</b><em>interactive</em></a>
+              <a href="#why"><span>02</span><b>Why this desk</b><em>three checks</em></a>
+              <a href="#contract"><span>03</span><b>The dispatch contract</b><em>code</em></a>
+              <a href="#packages"><span>04</span><b>Workbook index</b><em><span data-gen="packages">9</span> packages</em></a>
+            </nav>
             <div class="m-foot"><span>Prepared by moondash</span><span>Model: live</span></div>
           </div>
           <div class="hero-links">
             <a href="https://mooncakes.io/docs/moonbitstack/moondash" target="_blank" rel="noopener">mooncakes</a>
             <a href="guide.html">Read manual</a>
             <a href="api.html">API register</a>
+            <a href="showcase.html">Full showcase</a>
           </div>
         </aside>
       </section>
 
       <section class="desk-section" id="live">
-        <div class="section-head"><b>Live operating desk</b><span>Callbacks, moonplot charts and a moondata ledger on one stage.</span></div>
+        <div class="section-head"><b>Exhibit 01 · live operating desk</b><span>Callbacks, moonplot charts and a moondata ledger on one stage</span></div>
         <div data-moondash-demo>
           <noscript><div class="desk-error"><b>JavaScript required</b><p>Enable JavaScript to run the compiled callback desk; the manual and API register pages remain readable.</p></div></noscript>
         </div>
-        <p class="section-note" style="margin-top:10px">Toggle regions, product sleeve, deal floor, scenario, exhibit dimension and view: each interaction dispatches one callback graph update, and the readouts, chart and ledger refresh together.</p>
+        <p class="section-note desk-caption">Toggle regions, product sleeve, minimum row value, scenario, exhibit dimension and view: each interaction dispatches one callback graph update, and the readouts, chart and ledger refresh together.</p>
       </section>
 
-      <div class="section-head"><b>Why this desk</b><span>moonplot · moondata · moonapi · moonasgi</span></div>
-      <section class="showcase-points">
-        <article><div class="idx">01 / CONTROLS</div><h3>Scenario presets and multi-select</h3><p>Regions can be combined, scenarios preset, and the floor dragged; every control is a first-class input to the callback graph, so views never fork their logic.</p></article>
-        <article><div class="idx">02 / EXHIBITS</div><h3>Charts and ledger share one dispatch</h3><p>moonplot SVG nodes and moondata table nodes update from the same patch stream; switching dimension or view changes presentation, not the numbers behind it.</p></article>
-        <article><div class="idx">03 / AUDIT</div><h3>Every output stays auditable</h3><p>Delta patches feed both the browser renderer and POST /_dash-update-component; one pipeline backs the page and the HTTP endpoint.</p></article>
+      <div class="section-head" id="why"><b>Why this desk holds</b><span>moonplot · moondata · moonapi · moonasgi</span></div>
+      <section class="showcase-points" aria-label="Why this desk">
+        <article>
+          <div class="idx"><strong>01</strong><span>Controls</span></div>
+          <h3>Scenario presets and multi-select</h3>
+          <p>Regions combine, scenarios preset, and the floor drags; every control is a first-class input to the callback graph, so views never fork their logic.</p>
+          <div class="point-tags"><span>regions</span><span>product</span><span>floor</span><span>scenario</span><span>dimension</span><span>view</span></div>
+        </article>
+        <article>
+          <div class="idx"><strong>02</strong><span>Exhibits</span></div>
+          <h3>Charts and ledger share one dispatch</h3>
+          <p>moonplot SVG nodes and moondata table nodes update from the same patch stream; switching dimension or view changes presentation, not the numbers behind it.</p>
+          <div class="point-tags"><span>moonplot</span><span>moondata</span><span>Graph node</span><span>Table node</span></div>
+        </article>
+        <article>
+          <div class="idx"><strong>03</strong><span>Audit</span></div>
+          <h3>Every output stays auditable</h3>
+          <p>Delta patches feed both the browser renderer and POST /_dash-update-component; one pipeline backs the page and the HTTP endpoint.</p>
+          <div class="point-tags"><span>SetProp</span><span>ReplaceNode</span><span>POST /_dash-update-component</span></div>
+        </article>
       </section>
 
-      <div class="section-head"><b>What ships in the workbook</b><span>Nine packages, one dispatch pipeline</span></div>
+      <section class="contract" id="contract">
+        <div class="section-head"><b>Exhibit 02 · the dispatch contract</b><span>One definition, one dispatch, a patch stream</span></div>
+        <div class="contract-grid">
+          <div class="contract-copy">
+            <h2>Declare the graph once.<br><em>Let patches do the talking.</em></h2>
+            <p class="contract-lede">A callback names its inputs, outputs and optional state. The graph rejects cycles at registration, computes the reachable subgraph in Kahn order at dispatch, and returns only the patches that changed.</p>
+            <ol class="contract-steps">
+              <li><span>01</span><div><b>Declare</b><p>Register CallbackDef values on a DashApp. A closing edge raises Refused::Cycle and rolls the rejected callback back.</p></div></li>
+              <li><span>02</span><div><b>Dispatch</b><p>dispatch_update runs each reachable callback at most once, in topological order, folding SetProp results back into the store.</p></div></li>
+              <li><span>03</span><div><b>Apply</b><p>The browser renderer, the moonapi POST route and mounted frames all consume the same DeltaPatch list.</p></div></li>
+            </ol>
+            <div class="install-row"><span>Install</span><code>moon add moonbitstack/moondash</code></div>
+          </div>
+          <figure class="contract-figure">
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / first callback</span><span>Specimen A</span></div>
+<pre class="code" data-lang="mbt">test "one trigger, one patch" {
+  let app = @moondash.DashApp::new()
+  app.callback(
+    @moondash.CallbackDef::new(
+      "double",
+      [@moondash.input("slider", "value")],
+      [@moondash.output("meter", "value")],
+      fn(ins, _) {
+        let n = match ins[0] {
+          Number(v, ..) =&gt; v * 2.0
+          _ =&gt; 0.0
+        }
+        [
+          @moondash.DeltaPatch::SetProp(
+            target=@moondash.output("meter", "value"),
+            value=Json::number(n),
+          ),
+        ]
+      },
+    ),
+  )
+  let patches = app.dispatch_update(
+    @moondash.input("slider", "value"),
+    Json::number(12.0),
+  )
+  assert_eq(patches.length(), 1)
+  assert_eq(app.get_prop(@moondash.output("meter", "value")), Json::number(24.0))
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span><b>patches.length()</b> == 1 · <b>meter.value</b> == 24.0</span></div>
+            </div>
+            <figcaption>Exhibit 02 — one callback definition, its dispatch and the resulting property value. The block is compiled by the site's snippet gate.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="section-head" id="packages"><b>Workbook index</b><span><span data-gen="packages">9</span> packages, one dispatch pipeline</span></div>
       <section class="parts-grid">
-        <article class="part"><h3><code>spec</code></h3><p>Core contracts: PropRef, Node declaration tree, DashWidget, DeltaPatch, and CallbackGraph with three-colour DFS cycle detection plus Kahn topological propagation.</p></article>
-        <article class="part"><h3><code>serve</code></h3><p>DashApp registers callbacks, stores properties and dispatches in topological order; renders the shell through moonpug and exposes moonapi / moonasgi routes.</p></article>
-        <article class="part"><h3><code>viz</code></h3><p>Wraps moonplot charts as Graph nodes, moondata DataFrames as Table nodes, and renders a moonsurf.Frame through moonegui.</p></article>
-        <article class="part"><h3><code>web</code></h3><p>JS target: mount_dashboard presents a node tree to both moonpane HTML and Canvas backends.</p></article>
-        <article class="part"><h3><code>laws</code></h3><p>Formally proved invariants (moon prove src/laws): topological count, slider clamp, table slice, non-negative patches and DAG depth bounds.</p></article>
-        <article class="part"><h3><code>moondash</code></h3><p>The root facade re-exports common entry points so applications can depend on moonbitstack/moondash alone.</p></article>
-        <article class="part"><h3><code>table</code></h3><p>Interactive DataTable over moondata frames: multi-column sorting, brush cross-filtering, selection, conditional cell rules, viewport windowing and copy-on-write edits rendered as declarative Nodes.</p></article>
-        <article class="part"><h3><code>ai</code></h3><p>Multimodal dashboard components: streaming ChatBox turns, token delta patches, TraceCard comparisons, ImageCanvas bounding boxes, AudioWave selections and model-driven parameter forms.</p></article>
-        <article class="part"><h3><code>cmd/dash</code></h3><p>Compile-time annotation compiler that parses <code>#dash.callback</code> bindings and emits MoonBit registration code for DashApp handlers.</p></article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">01</span><h3><code>moondash</code></h3><span class="p-meta"><b data-gen="pkg-moondash">22</b> decl.</span></div>
+          <p>The root facade re-exports common entry points so applications can depend on moonbitstack/moondash alone.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">02</span><h3><code>spec</code></h3><span class="p-meta"><b data-gen="pkg-spec">26</b> decl.</span></div>
+          <p>Core contracts: PropRef, Node declaration tree, DashWidget, DeltaPatch, and CallbackGraph with three-colour DFS cycle detection plus Kahn propagation.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">03</span><h3><code>serve</code></h3><span class="p-meta"><b data-gen="pkg-serve">9</b> decl.</span></div>
+          <p>DashApp registers callbacks, stores properties and dispatches in topological order; renders the shell through moonpug and exposes moonapi / moonasgi routes.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">04</span><h3><code>viz</code></h3><span class="p-meta"><b data-gen="pkg-viz">3</b> decl.</span></div>
+          <p>Wraps moonplot charts as Graph nodes, moondata DataFrames as Table nodes, and renders a moonsurf.Frame through moonegui.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">05</span><h3><code>table</code></h3><span class="p-meta"><b data-gen="pkg-table">20</b> decl.</span></div>
+          <p>Interactive DataTable over moondata frames: multi-column sorting, brush cross-filtering, selection, conditional cell rules, viewport windowing and copy-on-write edits.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">06</span><h3><code>ai</code></h3><span class="p-meta"><b data-gen="pkg-ai">12</b> decl.</span></div>
+          <p>Multimodal dashboard components: streaming ChatBox turns, token delta patches, TraceCard comparisons, ImageCanvas bounding boxes, AudioWave selections and model forms.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">07</span><h3><code>web</code></h3><span class="p-meta"><b data-gen="pkg-web">1</b> decl.</span></div>
+          <p>JS target: mount_dashboard presents a node tree to both moonpane HTML and Canvas backends.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">08</span><h3><code>laws</code></h3><span class="p-meta"><b data-gen="pkg-laws">5</b> decl.</span></div>
+          <p>Formally proved invariants checked with moon prove: topological count, slider clamp, table slice, non-negative patches and DAG depth bounds.</p>
+        </article>
+        <article class="part">
+          <div class="p-head"><span class="p-no">09</span><h3><code>cmd/dash</code></h3><span class="p-meta"><b data-gen="pkg-cmd-dash">3</b> decl.</span></div>
+          <p>Compile-time annotation compiler that parses <code>#dash.callback</code> bindings and emits MoonBit registration code for DashApp handlers.</p>
+        </article>
       </section>
 
       <section class="cta-band">
         <div>
           <h2>Ready to bind your own dashboard?</h2>
-          <p>Start from one callback definition, or open the complete register for all six packages.</p>
+          <p>Start from one callback definition, or open the complete register for all <span data-gen="packages">9</span> packages and <span data-gen="declarations">101</span> public declarations.</p>
         </div>
-        <div class="actions" style="margin-top:0">
+        <div class="actions">
           <a class="btn primary" href="guide.html">Read manual</a>
           <a class="btn" href="api.html">API register</a>
         </div>

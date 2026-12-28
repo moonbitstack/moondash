@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Annual review — moondash special edition</title>
 <meta name="description" content="Annual review special edition: moondash callback graphs, delta patches, moonplot and moondata bindings, four targets and the NEW browser exhibit in an editorial annual report.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='128' height='128' role='img' aria-label='moondash signal loop mark'%3E%3Cdefs%3E%3ClinearGradient id='md-core' x1='24' y1='104' x2='100' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2322c7ab'/%3E%3Cstop offset='0.52' stop-color='%2354e0c2'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3ClinearGradient id='md-tip' x1='78' y1='98' x2='102' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234fe0c0'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23081114' stroke-width='11'/%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23ffc070' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='92' cy='19' r='7' fill='%23081114'/%3E%3Ccircle cx='92' cy='19' r='4.2' fill='url(%23md-tip)'/%3E%3C/svg%3E">
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@ h1 .roman{font-size:.78em;letter-spacing:.04em;text-transform:uppercase;font-wei
 .contents h2{margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#d8c69c}
 .contents ol{list-style:none;margin:0;padding:0}
 .contents li{border-top:1px solid rgba(240,234,217,.25);padding:10px 0}
-.contents li a{display:grid;grid-template-columns:24px 1fr auto;gap:8px;text-decoration:none;color:#f0ead9;font-size:12px;line-height:1.35}
+.contents li a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;text-decoration:none;color:#f0ead9;font-size:12px;line-height:1.35}
 .contents li a span:first-child{font:500 8.5px/1.5 var(--font-mono);color:#d8c69c}
 .contents li a span:last-child{font:500 8.5px/1.5 var(--font-mono);color:#aebfb8}
 .contents .big-fig{margin-top:auto;padding-top:18px;border-top:1px solid rgba(240,234,217,.3)}
@@ -100,7 +100,7 @@ html[data-theme="dark"] .fig-legend i{background:var(--ann-gold)}
 .bk.accent strong{color:var(--ann-oxblood)}
 .pull{margin-top:12px;padding-top:11px;border-top:2px solid var(--ann-ink);font-size:12px;line-height:1.65;color:var(--ann-ink-2)}
 .pull b{font-weight:600;color:var(--ann-ink)}
-.chapters{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 20px;border-top:1px solid var(--ann-ink);border-bottom:1px solid var(--ann-ink)}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 20px;border-top:1px solid var(--ann-ink);border-bottom:1px solid var(--ann-ink)}
 .chapters article{padding:16px 22px 18px;border-right:1px solid var(--ann-rule)}
 .chapters article:first-child{padding-left:0}
 .chapters article:last-child{border-right:0}
@@ -122,22 +122,22 @@ td code{font-family:var(--font-mono);color:var(--ann-oxblood)}
 .ann-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 20px;font:500 8.5px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ann-ink-3)}
 .ann-footer a{color:var(--ann-ink-2);text-decoration:none}
 .ann-footer a:hover{color:var(--ann-oxblood)}
-@media (max-width:1040px){
-  .opener{grid-template-columns:1fr}
+@media (width <= 1040px){
+  .opener{grid-template-columns:minmax(0,1fr)}
   .opener-main{padding-right:0}
-  .contents{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .contents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
   .contents .big-fig{margin-top:0;padding-top:0;border-top:0}
-  .open-cols{grid-template-columns:1fr}
-  .figures{grid-template-columns:1fr}
+  .open-cols{grid-template-columns:minmax(0,1fr)}
+  .figures{grid-template-columns:minmax(0,1fr)}
   .fig-main{border-right:0;border-bottom:1px solid var(--ann-rule);padding-right:0}
   .fig-side{padding-left:0}
-  .chapters{grid-template-columns:1fr}
+  .chapters{grid-template-columns:minmax(0,1fr)}
   .chapters article{border-right:0;border-bottom:1px solid var(--ann-rule);padding-left:0}
   .chapters article:last-child{border-bottom:0}
   .edition{display:none}
   .topnav{justify-content:flex-start}
 }
-@media (max-width:620px){
+@media (width <= 620px){
   .page{width:calc(100% - 12px);margin:8px auto 26px}
   .wrap{width:calc(100% - 26px)}
   .opener-main{padding:22px 0 20px}
@@ -187,7 +187,7 @@ td code{font-family:var(--font-mono);color:var(--ann-oxblood)}
     <main>
       <section class="opener">
         <div class="opener-main">
-          <div class="issue-line"><span>Annual review / Interactive edition</span><span><b>Moondash</b> callback report</span><span>Nine packages in the model</span></div>
+          <div class="issue-line"><span>Annual review / Interactive edition</span><span><b>Moondash</b> callback report</span><span><span data-gen="packages">9</span> packages in the model</span></div>
           <h1><span class="roman">The</span> <span>live</span> <span class="italic">annual</span><br><span>report on callbacks.</span></h1>
           <div class="open-cols">
             <p class="dek">A board-level annual report that answers back. Move a reporting lens, drag the reporting horizon or switch a segment, and the exhibit, headline figures and commentary recompute together from one callback graph.</p>
@@ -245,8 +245,8 @@ td code{font-family:var(--font-mono);color:var(--ann-oxblood)}
             <div class="fig-legend"><span><i></i>Dependency edge</span><span><i style="background:var(--ann-oxblood)"></i>Patch boundary</span></div>
           </div>
           <div class="fig-side">
-            <div class="bk"><small>Packages in the model</small><strong>9</strong><em>facade + spec, serve, viz, table, ai, web, laws, cmd/dash</em></div>
-            <div class="bk accent"><small>Hand-written JavaScript</small><strong>0</strong><em>callbacks, filtering and plotting stay in MoonBit</em></div>
+            <div class="bk"><small>Packages in the model</small><strong data-gen="packages">9</strong><em>facade + spec, serve, viz, table, ai, web, laws, cmd/dash</em></div>
+            <div class="bk accent"><small>Callbacks in JS</small><strong>0</strong><em>callbacks, filtering and plotting stay in MoonBit</em></div>
             <div class="bk"><small>Cycle strategy</small><strong style="font-size:27px">3-colour DFS</strong><em>rejected callbacks roll back before dispatch</em></div>
             <p class="pull"><b>Signed, sealed, dispatched.</b> One graph drives the exhibit, the ledger and the HTTP endpoint — use the controls in the live desk to see the same model answer in real time.</p>
           </div>

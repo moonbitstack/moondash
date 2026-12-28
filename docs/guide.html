@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manual — moondash operator's guide</title>
 <meta name="description" content="Progressive moondash guide: callback graphs, DashApp dispatch, state, layout nodes, moonplot and moondata nodes, moonapi routes, cycle refusal, laws and the browser demo.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='128' height='128' role='img' aria-label='moondash signal loop mark'%3E%3Cdefs%3E%3ClinearGradient id='md-core' x1='24' y1='104' x2='100' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2322c7ab'/%3E%3Cstop offset='0.52' stop-color='%2354e0c2'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3ClinearGradient id='md-tip' x1='78' y1='98' x2='102' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234fe0c0'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23081114' stroke-width='11'/%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23ffc070' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='92' cy='19' r='7' fill='%23081114'/%3E%3Ccircle cx='92' cy='19' r='4.2' fill='url(%23md-tip)'/%3E%3C/svg%3E">
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
     <header class="top">
       <a class="brand" href="index.html">
         <img src="assets/logo.svg" width="44" height="44" alt="moondash mark">
-        <span><span class="word">moondash</span><span class="sub">Executive binder · board pack</span></span>
+        <span><span class="word">moondash</span><span class="sub"><span class="sub-day">Driver workbook · operating model</span><span class="sub-night">Executive binder · board pack</span></span></span>
       </a>
       <nav class="tabs" aria-label="Primary">
         <a href="index.html">Overview</a>
@@ -47,12 +47,13 @@
       <section class="page-hero">
         <div class="eyebrow">Operator's manual</div>
         <h1>From one callback <em>to a live report.</em></h1>
-        <p class="hero-lede">Walk the library in order: declare a callback graph, dispatch updates, use state and layouts, build map and ledger nodes, expose moonapi / moonasgi routes, then check invariants with the laws package. Every code block compiles and carries its real output.</p>
+        <p class="hero-lede">Walk the library in order: add the package, declare a callback graph, dispatch updates, use state and layouts, build plot and ledger nodes, expose moonapi / moonasgi routes, then check invariants with the laws package. Every code block compiles and carries its real output.</p>
       </section>
 
       <div class="guide-layout">
         <nav class="channel-nav" aria-label="Guide sections">
           <span class="cn-title">Channels</span>
+          <a href="#step-0"><span>00</span><span>Install</span></a>
           <a href="#step-1"><span>01</span><span>Callback graph</span></a>
           <a href="#step-2"><span>02</span><span>DashApp dispatch</span></a>
           <a href="#step-3"><span>03</span><span>Session state</span></a>
@@ -64,6 +65,29 @@
         </nav>
 
         <div>
+          <section class="guide-step" id="step-0">
+            <div class="guide-step-head"><span class="step-num">00 / INSTALL</span><h2>Add the package and render a first shell</h2></div>
+            <div class="prose"><p>Add <code>moonbitstack/moondash</code> to a MoonBit module; <code>moonplot</code>, <code>moondata</code>, <code>moonapi</code> and <code>moonasgi</code> arrive as transitive dependencies. The smallest start is a <code>DashApp</code> with a title and layout; <code>render_shell</code> embeds the layout JSON in the HTML shell.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>Shell</span><span>Dependency</span></div>
+<pre class="code" data-lang="sh">moon add moonbitstack/moondash</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span><b>moonbitstack/moondash</b> added to moon.mod</span></div>
+            </div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 00</span></div>
+<pre class="code" data-lang="mbt">test "guide: first dashboard" {
+  let app = @moondash.DashApp::new(
+    title="First dashboard",
+    layout=[@moondash.Node::Heading(id="h1", text="Revenue")],
+  )
+  let shell = app.render_shell()
+  assert_true(shell.contains("First dashboard"))
+  assert_true(shell.contains("moondash-root"))
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span>shell contains <b>"First dashboard"</b> and <b>"moondash-root"</b></span></div>
+            </div>
+          </section>
+
           <section class="guide-step" id="step-1">
             <div class="guide-step-head"><span class="step-num">01 / GRAPH</span><h2>Build a callback graph and topological order</h2></div>
             <div class="prose"><p>CallbackGraph connects each callback's input properties to its output properties. affected_order returns the Kahn topological order over only the subgraph reachable from the trigger.</p></div>

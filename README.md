@@ -46,6 +46,10 @@ Declarative reactive callback dashboards for MoonBit — declare a callback grap
 
 ## Quick start
 
+```sh
+moon add moonbitstack/moondash
+```
+
 ```mbt
 test "readme quick start" {
   let app = @moondash.DashApp::new(
@@ -92,7 +96,7 @@ test "readme viz nodes" {
 
 ## Interactive exhibit
 
-The live signal desk on the documentation site is compiled from `src/examples/browser/` to `docs/engine/` by the docs workflow: multi-select regions, product sleeve, deal floor, Base / Upside / Stress scenario, exhibit dimension and view all dispatch through the compiled callback graph, updating KPI readouts, the `moonplot` SVG, contribution ranking, the callback graph panel and the `moondata` ledger.
+The live signal desk on the documentation site is compiled from `src/examples/browser/` to `docs/engine/` by the docs workflow: multi-select regions, product sleeve, minimum row value, Base / Upside / Stress scenario, exhibit dimension and view all dispatch through the compiled callback graph, updating KPI readouts, the `moonplot` SVG, contribution ranking, the callback graph panel and the `moondata` ledger.
 
 ## Documentation
 

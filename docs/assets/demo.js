@@ -1,19 +1,19 @@
 const TEXT = {
   revenue: "Revenue",
-  deals: "Active bookings",
+  deals: "Retained rows",
   dealsUnit: "rows",
-  mean: "Average deal",
+  mean: "Average row value",
   meanUnit: "k$",
   leader: "Leading region",
   revenueSub: "scoped revenue",
   dealsSub: "rows inside scope",
-  meanSub: "revenue per booking",
+  meanSub: "revenue per row",
   readingTitle: "Reading 01 / scoped commentary",
   rankTitle: "Reading 02 / contribution ranking",
   graphTitle: "Reading 03 / callback graph",
   orderTitle: "Recompute order",
   noRows: "No records in the current scope. Widen the floor or reset the filters to restore the exhibit.",
-  reading: "{leader} anchors the portfolio at {leaderVal} k$ ({share}), while {low} trails at {lowVal} k$. Across {count} retained rows, the average deal stands at {mean} k$.",
+  reading: "{leader} anchors the portfolio at {leaderVal} k$ ({share}), while {low} trails at {lowVal} k$. Across {count} retained rows, the average row value stands at {mean} k$.",
   pulse: "dispatched",
   tracePrefix: "TRACE",
   graphIdle: "Controls pulse the callback chain in topological order.",
@@ -230,12 +230,12 @@ function renderControl(node, ctx) {
     const cells = [
       { key: "revenue", fmt: (v) => fmt(v, 1), unit: "k$", subKey: "revenueSub", subFallback: "scoped revenue", id: "revenue" },
       { key: "deals", fmt: (v) => fmt(v, 0), unit: "rows", subKey: "dealsSub", subFallback: "rows inside scope", id: "deals" },
-      { key: "mean", fmt: (v) => fmt(v, 1), unit: "k$", subKey: "meanSub", subFallback: "revenue per booking", id: "mean" },
+      { key: "mean", fmt: (v) => fmt(v, 1), unit: "k$", subKey: "meanSub", subFallback: "revenue per row", id: "mean" },
       { key: "leader", fmt: (v) => (v === undefined || v === null || v === "" ? "—" : String(v)), unit: "", subKey: null, subFallback: "", id: "leader" },
     ];
     for (const c of cells) {
       const cell = makeEl("div", "mcell");
-      const small = makeI18n("small", "", `kpi.${c.id}`, c.id === "revenue" ? "Portfolio revenue" : c.id === "deals" ? "Active bookings" : c.id === "mean" ? "Average deal" : "Leading region");
+      const small = makeI18n("small", "", `kpi.${c.id}`, c.id === "revenue" ? "Portfolio revenue" : c.id === "deals" ? "Retained rows" : c.id === "mean" ? "Average row value" : "Leading region");
       cell.append(small);
       const b = makeEl("b");
       const span = makeEl("span", "", "—");
@@ -344,7 +344,9 @@ function renderTableBody(nodeWrap, rows, sort, query) {
     }
   }
   nodeWrap.querySelectorAll("th").forEach((th) => {
-    th.dataset.arrow = sort && sort.key === th.dataset.key ? (sort.dir > 0 ? "▲" : "▼") : "";
+    const active = sort && sort.key === th.dataset.key;
+    th.dataset.arrow = active ? (sort.dir > 0 ? "▲" : "▼") : "";
+    th.setAttribute("aria-sort", active ? (sort.dir > 0 ? "ascending" : "descending") : "none");
   });
   return { shown: shown.length, total: list.length };
 }
@@ -418,7 +420,9 @@ async function createDesk(mount) {
   const fl = makeEl("span");
   const footLeft = makeEl("b", "", "Bar reading");
   footLeft.dataset.viewLabel = "1";
-  fl.append(footLeft, document.createTextNode(" "), makeI18n("span", "", "demo.chartNote", "values in k$ · scenario multiplier applied to every booking"));
+  const footNote = makeI18n("span", "", "demo.chartNote", "values in k$ · scenario multiplier applied to every booking row");
+  footNote.dataset.chartNote = "1";
+  fl.append(footLeft, document.createTextNode(" · "), footNote);
   const fr = makeEl("span");
   fr.innerHTML = "<b>moonplot</b> → SVG node · <b>moondata</b> filter";
   chartFoot.append(fl, fr);
@@ -448,7 +452,7 @@ async function createDesk(mount) {
   ledgerHead.append(ledgerTitle, ledgerTools);
   const tableWrap = makeEl("div", "table-wrap");
   tableWrap.dataset.slot = "table";
-  const deskNote = makeI18n("div", "desk-note", "demo.note", "Preview interaction simulation · final site runs the compiled MoonBit callback engine");
+  const deskNote = makeI18n("div", "desk-note", "demo.note", "Delta patches applied in order · chart and ledger rebuilt from ReplaceNode");
   ledgerSection.append(ledgerHead, tableWrap, deskNote);
 
   shell.append(bar, controlsSlot, kpiSlot, main, ledgerSection);
@@ -485,10 +489,18 @@ async function createDesk(mount) {
 
   function updateChartTitle() {
     const dim = ctx.controlState.dimension || state.dimension || "region";
+    const view = ctx.controlState.view || "bar";
     const title = mount.querySelector("[data-chart-title]");
     if (title) title.textContent = dim === "product" ? t("revenueTitleProduct") : t("revenueTitle");
     const vlabel = mount.querySelector("[data-view-label]");
-    if (vlabel) vlabel.textContent = (ctx.controlState.view || "bar") === "line" ? t("viewLine") : t("viewBar");
+    if (vlabel) vlabel.textContent = view === "line" ? t("viewLine") : t("viewBar");
+    const note = mount.querySelector("[data-chart-note]");
+    if (note) {
+      const order = dim === "product" ? "Hardware, Sensors, Cloud" : "North, South, East, West";
+      note.textContent = view === "line"
+        ? `steps follow ${order} · values in k$`
+        : "values in k$ · scenario multiplier applied to every booking row";
+    }
   }
 
   function updateInsights(order) {

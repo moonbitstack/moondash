@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal desk — moondash live interactive exhibit</title>
 <meta name="description" content="Interactive moondash signal desk: multi-select regions, scenarios, exhibit dimension, chart view and a searchable ledger powered by a compiled MoonBit callback graph.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='128' height='128' role='img' aria-label='moondash signal loop mark'%3E%3Cdefs%3E%3ClinearGradient id='md-core' x1='24' y1='104' x2='100' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2322c7ab'/%3E%3Cstop offset='0.52' stop-color='%2354e0c2'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3ClinearGradient id='md-tip' x1='78' y1='98' x2='102' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234fe0c0'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23081114' stroke-width='11'/%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23ffc070' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='92' cy='19' r='7' fill='%23081114'/%3E%3Ccircle cx='92' cy='19' r='4.2' fill='url(%23md-tip)'/%3E%3C/svg%3E">
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
     <header class="top">
       <a class="brand" href="index.html">
         <img src="assets/logo.svg" width="44" height="44" alt="moondash mark">
-        <span><span class="word">moondash</span><span class="sub">Executive binder · board pack</span></span>
+        <span><span class="word">moondash</span><span class="sub"><span class="sub-day">Driver workbook · operating model</span><span class="sub-night">Executive binder · board pack</span></span></span>
       </a>
       <nav class="tabs" aria-label="Primary">
         <a href="index.html">Overview</a>
@@ -66,7 +66,7 @@
       <div class="section-head"><b>Worth trying</b><span>Callback chain specification</span></div>
       <div class="try-list">
         <span>Multi-select North + South and watch the callback chain light up</span>
-        <span>Switch to Upside and compare the average deal</span>
+        <span>Switch to Upside and compare the average row value</span>
         <span>Switch to Product dimension and sort by Revenue</span>
       </div>
       <p class="section-note" style="margin-top:12px">slice: regions · product · floor · scenario → slice.rows; kpi: slice.rows → five readout properties; chart: slice.rows · dimension · view → chart.figure · chart.series; table: slice.rows → table.grid.</p>
@@ -75,7 +75,7 @@
       <div class="prose prose-wide">
         <ol>
           <li>Use the Portfolio regions chips to multi-select or switch regions; each click dispatches regions.value.</li>
-          <li>Switch the product sleeve, drag the minimum deal value slider, or choose Base / Upside / Stress.</li>
+          <li>Switch the product sleeve, drag the minimum row value slider, or choose Base / Upside / Stress.</li>
           <li>Use the toggles above the chart to change dimension (Region / Product) and view (Bars / Line); the callback graph on the right highlights fired callbacks.</li>
           <li>Sort the ledger by clicking column headers, or search by region, product or month in Find.</li>
         </ol>

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 sys.path.insert(0, str(ROOT / "scripts"))
 import gen_api  # noqa: E402
+import sync_icon  # noqa: E402
 
 REPO = "https://github.com/moonbitstack/moondash"
 PAGES = [
@@ -113,6 +114,8 @@ def check_page(page: str) -> None:
         href = icon.group(1)
         if "xmlns=" not in href or "'" not in href:
             fail(f"{page}: favicon data URI must carry xmlns and single quotes")
+        if href != sync_icon.favicon_uri():
+            fail(f"{page}: favicon out of sync with docs/assets/logo.svg; run scripts/sync_icon.py")
     if "assets/logo.svg" not in text:
         fail(f"{page}: logo mark is not wired into the page")
     for token in ('data-theme-set="light"', 'data-theme-set="dark"'):
@@ -132,6 +135,9 @@ def check_page(page: str) -> None:
             fail(f"{page}: forbidden control/markup {forbidden}")
     if re.search(r"[\u4e00-\u9fff]", text):
         fail(f"{page}: pure English site must not contain CJK text")
+    for stale in ("all six packages", "Plan scenario", "Preview interaction simulation", "Active bookings", "average deal", "revenue per booking"):
+        if stale.lower() in text.lower():
+            fail(f"{page}: stale copy {stale!r}")
     # Every local href/src should resolve to a file under docs/.
     for attr, value in re.findall(r'\b(href|src)="([^"]+)"', text):
         value = value.strip()
@@ -150,7 +156,7 @@ def check_page(page: str) -> None:
         if re.search(r"scrollbar-(?:width|color)\s*:", outside):
             fail(f"{page}: scrollbar-width/color outside @supports fallback")
         for sel, body in css_blocks(style):
-            if re.search(r"border-(?:left|top)\s*:", body) and re.search(r"border-radius\s*:", body):
+            if re.search(r"border-(?:left|right|top|bottom)\s*:", body) and re.search(r"border-radius\s*:", body):
                 fail(f"{page}: single-side border combined with border-radius in {sel[:60]}")
         if "prefers-reduced-motion" not in style and page not in ("index.html", "guide.html", "api.html", "showcase.html"):
             fail(f"{page}: inline style lacks reduced-motion fallback")
@@ -165,10 +171,20 @@ def check_main_pages() -> None:
             fail(f"{page}: missing demo renderer script")
         if "moonbitstack/moondash" not in text:
             fail(f"{page}: missing repository link")
+    home = read(DOCS / "index.html")
+    if home.count("data-theme-set=") < 2:
+        fail("index.html: missing Day / Night theme controls")
+    for token in ("moon add moonbitstack/moondash", 'data-lang="mbt"', 'class="stats"', 'class="parts-grid"', 'class="memo-index"', 'id="live"', 'id="contract"', 'id="packages"'):
+        if token not in home:
+            fail(f"index.html: missing homepage section or element {token}")
+    if home.count("data-gen=") < 12:
+        fail("index.html: expected generated package/declaration counters")
     guide = read(DOCS / "guide.html")
+    if 'id="step-0"' not in guide or "moon add moonbitstack/moondash" not in guide:
+        fail("guide.html: missing install step")
     snippets = len(re.findall(r'data-lang="mbt"', guide))
-    if snippets < 7:
-        fail(f"guide.html: expected at least 7 compiled MoonBit blocks, found {snippets}")
+    if snippets < 8:
+        fail(f"guide.html: expected at least 8 compiled MoonBit blocks, found {snippets}")
     api = read(DOCS / "api.html")
     if "data-api-filter" not in api or "data-api-entry" not in api:
         fail("api.html: missing filter or entries")
@@ -189,6 +205,9 @@ def check_css() -> None:
         "::-webkit-scrollbar",
         "@supports not selector(::-webkit-scrollbar)",
         "color-mix(",
+        ":has(",
+        "appearance: base-select",
+        "@media (width <= 1100px)",
     ):
         if token not in css:
             fail(f"site.css: missing rule {token}")
@@ -202,7 +221,7 @@ def check_css() -> None:
     if "scope-rail" not in css or "scope-thumb" not in css:
         fail("site.css: overlay scrollbar styles are missing")
     for sel, body in css_blocks(css):
-        if re.search(r"border-(?:left|top)\s*:", body) and re.search(r"border-radius\s*:", body):
+        if re.search(r"border-(?:left|right|top|bottom)\s*:", body) and re.search(r"border-radius\s*:", body):
             fail(f"site.css: single-side border combined with border-radius in `{sel[:70]}`")
     if "::-webkit-scrollbar" in css:
         for region in (".table-wrap", ".table-scroll", ".api-sig", "pre"):
@@ -212,17 +231,17 @@ def check_css() -> None:
 
 def check_scripts() -> None:
     boot = read(DOCS / "assets" / "boot.js")
-    for token in ("prefers-color-scheme", "dark", "light"):
+    for token in ("prefers-color-scheme", "dark", "light", "sessionStorage", "reload"):
         if token not in boot:
             fail(f"boot.js: missing {token}")
-    for forbidden in ("sessionStorage", "scheduled", "timeZone"):
+    for forbidden in ("scheduled", "timeZone", "Date("):
         if forbidden in boot:
-            fail(f"boot.js: must stay a simple two-state system check (found {forbidden})")
+            fail(f"boot.js: must stay a two-state system check (found {forbidden})")
     site = read(DOCS / "assets" / "site.js")
-    for token in ("data-theme-set", "keydown", "dragstart", "getSelection", "scope-rail"):
+    for token in ("data-theme-set", "keydown", "dragstart", "getSelection", "scope-rail", "sessionStorage", "IntersectionObserver", "initCodeHighlight"):
         if token not in site:
             fail(f"site.js: missing {token}")
-    for forbidden in ("data-lang-toggle", "md-lang-change", "zone-clock", "sessionStorage", "scheduled"):
+    for forbidden in ("data-lang-toggle", "md-lang-change", "zone-clock", "scheduled"):
         if forbidden in site:
             fail(f"site.js: two-state English site must not contain {forbidden}")
     for asset in ("boot.js", "site.js", "demo.js"):
@@ -269,6 +288,27 @@ def check_api() -> None:
             fail(f"missing generated interface for {name}")
 
 
+def check_counts() -> None:
+    packages = gen_api.collect_entries()
+    values = gen_api.gen_values(packages)
+    found_keys: set[str] = set()
+    pat = gen_api.GEN_ATTR
+    for page in PAGES:
+        path = DOCS / page
+        if not path.is_file():
+            continue
+        for m in pat.finditer(read(path)):
+            key = m.group("key")
+            found_keys.add(key)
+            if key not in values:
+                fail(f"{page}: unknown data-gen key {key!r}")
+            elif m.group("value").strip() != values[key]:
+                fail(f"{page}: data-gen {key!r} is {m.group('value').strip()!r}, expected {values[key]!r}; run scripts/gen_api.py")
+    for key in ("packages", "declarations", "subpackages", "pkg-spec", "pkg-table"):
+        if key not in found_keys:
+            fail(f"docs: generated counter {key!r} is missing from the hand-written pages")
+
+
 def check_readme_skill() -> None:
     readme = read(ROOT / "README.md")
     for token in (
@@ -280,6 +320,9 @@ def check_readme_skill() -> None:
     ):
         if token not in readme:
             fail(f"README.md: missing required entry {token}")
+    for name, _rel, _summary in gen_api.PACKAGES:
+        if f"| `{name}` |" not in readme:
+            fail(f"README.md: package table is missing {name}")
     skill = read(DOCS / "skills" / "moondash" / "SKILL.md")
     if not skill.startswith("---\nname: moondash\ndescription:"):
         fail("SKILL.md: invalid frontmatter")
@@ -307,6 +350,7 @@ def main() -> int:
     check_css()
     check_scripts()
     check_api()
+    check_counts()
     check_readme_skill()
     check_engine_not_tracked()
     if ERRORS:

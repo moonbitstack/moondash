@@ -2,10 +2,17 @@
   "use strict";
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  var manual = false;
+  var manual = root.dataset.themeSource === "manual";
 
   function systemTheme() {
     return media && media.matches ? "dark" : "light";
+  }
+
+  function storeChoice(theme) {
+    try {
+      if (theme) window.sessionStorage.setItem("md-theme", theme);
+      else window.sessionStorage.removeItem("md-theme");
+    } catch (err) {}
   }
 
   function updateThemeUI() {
@@ -23,7 +30,10 @@
     document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         manual = true;
-        root.dataset.theme = btn.dataset.themeSet === "dark" ? "dark" : "light";
+        var next = btn.dataset.themeSet === "dark" ? "dark" : "light";
+        root.dataset.theme = next;
+        root.dataset.themeSource = "manual";
+        storeChoice(next);
         updateThemeUI();
       });
     });
@@ -31,6 +41,7 @@
       var follow = function () {
         if (manual) return;
         root.dataset.theme = systemTheme();
+        root.dataset.themeSource = "system";
         updateThemeUI();
       };
       if (media.addEventListener) media.addEventListener("change", follow);
@@ -151,6 +162,14 @@
         entry.hidden = !matches;
         if (matches) shown++;
       });
+      document.querySelectorAll(".api-pkg").forEach(function (pkg) {
+        var visible = pkg.querySelectorAll("[data-api-entry]:not([hidden])").length;
+        pkg.hidden = visible === 0;
+      });
+      document.querySelectorAll(".api-jump a").forEach(function (link) {
+        var target = document.getElementById((link.getAttribute("href") || "").slice(1));
+        link.classList.toggle("is-dim", Boolean(target && target.hidden));
+      });
       if (empty) empty.classList.toggle("show", shown === 0);
       if (showEl) showEl.textContent = "Showing " + shown + " / " + total + " entries";
     }
@@ -158,8 +177,67 @@
     render();
   }
 
+  function initGuideNav() {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".channel-nav a[href^='#']"));
+    if (!links.length || !window.IntersectionObserver) return;
+    var byId = {};
+    links.forEach(function (link) {
+      byId[link.getAttribute("href").slice(1)] = link;
+    });
+    var setActive = function (id) {
+      links.forEach(function (link) {
+        link.classList.toggle("on", link === byId[id]);
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      var visible = entries
+        .filter(function (entry) { return entry.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: "-12% 0px -68% 0px", threshold: 0 });
+    Object.keys(byId).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) spy.observe(section);
+    });
+    var first = document.querySelector(".guide-step[id]");
+    if (first) setActive(first.id);
+  }
+
+  function initCodeHighlight() {
+    var nodes = document.querySelectorAll("pre.code[data-lang='mbt'], pre.code[data-lang='moonbit']");
+    if (!nodes.length) return;
+    var pattern = /("(?:[^"\\]|\\.)*")|(\/\/[^\n]*)|(#[A-Za-z_][A-Za-z0-9_.]*)|(\b(?:test|fn|let|match|if|else|for|in|while|return|catch|raise|async|pub|priv|struct|enum|trait|impl|true|false|not|is)\b)|(@[a-z_][a-z0-9_]*)|(\b\d+(?:\.\d+)?\b)/g;
+    nodes.forEach(function (pre) {
+      if (pre.dataset.highlighted) return;
+      var source = pre.textContent;
+      var fragment = document.createDocumentFragment();
+      var last = 0;
+      var m;
+      pattern.lastIndex = 0;
+      while ((m = pattern.exec(source))) {
+        if (m.index > last) fragment.appendChild(document.createTextNode(source.slice(last, m.index)));
+        var span = document.createElement("span");
+        if (m[1]) span.className = "tok-s";
+        else if (m[2]) span.className = "tok-c";
+        else if (m[3]) span.className = "tok-a";
+        else if (m[4]) span.className = "tok-k";
+        else if (m[5]) span.className = "tok-p";
+        else span.className = "tok-n";
+        span.textContent = m[0];
+        fragment.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      if (last < source.length) fragment.appendChild(document.createTextNode(source.slice(last)));
+      pre.textContent = "";
+      pre.appendChild(fragment);
+      pre.dataset.highlighted = "1";
+    });
+  }
+
   initTheme();
   initGuards();
   initRail();
   initApiFilter();
+  initGuideNav();
+  initCodeHighlight();
 })();

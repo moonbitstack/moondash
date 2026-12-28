@@ -311,31 +311,18 @@ fn register_chart_callback(app : @moondash.DashApp) -> Unit {
           _ => @moondata.DataFrame::empty()
         }
         let (labels, values) = group_totals(filtered, dimension)
-        let title = if dimension == "product" {
-          "Revenue by product"
-        } else {
-          "Revenue by region"
-        }
         let axis = if dimension == "product" { "Product" } else { "Region" }
         let plot = if view == "line" {
           let xs : Array[Double] = []
           for i = 0; i < values.length(); i = i + 1 {
             xs.push((i + 1).to_double())
           }
-          let subtitle = if dimension == "product" {
-            "x = order: Hardware, Sensors, Cloud"
-          } else {
-            "x = order: North, South, East, West"
-          }
           @moonplot.plot()
-          .title(title)
-          .subtitle(subtitle)
-          .x_label(axis + " index")
+          .x_label(axis + " step")
           .y_label("USD thousands")
           .geom_line(xs, values)
         } else {
           @moonplot.plot()
-          .title(title)
           .x_label(axis)
           .y_label("USD thousands")
           .geom_bar(labels, values)
@@ -479,7 +466,7 @@ fn initial_layout() -> Array[@moondash.Node] {
       ),
       @moondash.Node::Slider(
         id="floor",
-        label="Minimum deal value (k$)",
+        label="Minimum row value (k$)",
         min=0.0,
         max=60.0,
         value=0.0,

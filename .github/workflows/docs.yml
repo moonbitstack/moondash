@@ -45,10 +45,11 @@ jobs:
           cp _build/js/release/build/examples/browser/browser.js docs/engine/moondash.js
           test -s docs/engine/moondash.js
 
-      - name: regenerate the API register
+      - name: regenerate the API register, counters and icons
         run: |
           python3 scripts/gen_api.py
-          git diff --exit-code docs/api.html
+          python3 scripts/sync_icon.py
+          git diff --exit-code docs/
 
       - name: check the code in the docs compiles
         run: python3 scripts/check_snippets.py

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Board briefing — moondash special edition</title>
 <meta name="description" content="Board briefing special edition: the moondash callback model, delta patch protocol and four-target delivery notes in a printable paper folio.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='128' height='128' role='img' aria-label='moondash signal loop mark'%3E%3Cdefs%3E%3ClinearGradient id='md-core' x1='24' y1='104' x2='100' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2322c7ab'/%3E%3Cstop offset='0.52' stop-color='%2354e0c2'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3ClinearGradient id='md-tip' x1='78' y1='98' x2='102' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234fe0c0'/%3E%3Cstop offset='1' stop-color='%23ffb454'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='%23081114' stroke-width='22'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23081114' stroke-width='11'/%3E%3Cpath d='M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 84 60 C 90 48 92 34 92 22' stroke='url(%23md-core)' stroke-width='13'/%3E%3Cpath d='M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77' stroke='%23ffc070' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='92' cy='19' r='7' fill='%23081114'/%3E%3Ccircle cx='92' cy='19' r='4.2' fill='url(%23md-tip)'/%3E%3C/svg%3E">
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ h1 em{font-style:italic;color:var(--board-oxblood);font-weight:500}
 .summary::before{content:"";position:absolute;inset:5px;border:1px solid rgba(244,238,223,.26);pointer-events:none}
 .summary-head{display:flex;justify-content:space-between;align-items:center;font:600 9px/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#d5b573;margin-bottom:12px}
 .summary-head b{color:#f4eedf;font-weight:500}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .kpi{padding:9px 0 10px;border-top:1px solid rgba(244,238,223,.22)}
 .kpi:nth-child(odd){border-right:1px solid rgba(244,238,223,.22);padding-right:12px}
 .kpi:nth-child(even){padding-left:14px}
@@ -80,7 +80,7 @@ h1 em{font-style:italic;color:var(--board-oxblood);font-weight:500}
 .exhibit-body{padding:14px 16px 12px}
 .exhibit-body svg{display:block;width:100%;height:auto}
 .exhibit-note{font-size:11.5px;line-height:1.65;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:8px;margin-top:4px}
-.method{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-bottom:22px}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-bottom:22px}
 .method article{padding:16px 20px 18px;border-right:1px solid var(--rule)}
 .method article:last-child{border-right:0}
 .method article:first-child{padding-left:0}
@@ -91,8 +91,8 @@ h1 em{font-style:italic;color:var(--board-oxblood);font-weight:500}
 .board-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:11px;font:500 8.5px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .board-foot a{color:var(--ink-2);text-decoration:none}
 .board-foot a:hover{color:var(--accent)}
-@media (max-width:960px){.hero{grid-template-columns:1fr;gap:22px}.method{grid-template-columns:1fr}.method article{border-right:0;border-bottom:1px solid var(--rule);padding-left:0}.method article:last-child{border-bottom:0}.report-id{display:none}}
-@media (max-width:620px){.page{width:calc(100% - 12px);margin:8px auto 28px;padding-left:22px}.page::before{left:4px}.page::after{left:18px}.sheet-inner{padding:0 12px 18px}.board-controls .statusbar{align-items:flex-start}.brand .word{font-size:23px}}
+@media (width <= 960px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}.method{grid-template-columns:minmax(0,1fr)}.method article{border-right:0;border-bottom:1px solid var(--rule);padding-left:0}.method article:last-child{border-bottom:0}.report-id{display:none}}
+@media (width <= 620px){.page{width:calc(100% - 12px);margin:8px auto 28px;padding-left:22px}.page::before{left:4px}.page::after{left:18px}.sheet-inner{padding:0 12px 18px}.board-controls .statusbar{align-items:flex-start}.brand .word{font-size:23px}}
 
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
@@ -141,10 +141,10 @@ h1 em{font-style:italic;color:var(--board-oxblood);font-weight:500}
         <aside class="summary">
           <div class="summary-head"><b>Executive summary</b><span>At a glance</span></div>
           <div class="kpis">
-            <div class="kpi"><small>Packages</small><b>9</b><span class="delta">one facade + eight packages</span></div>
+            <div class="kpi"><small>Packages</small><b data-gen="packages">9</b><span class="delta">one facade + <span data-gen="subpackages">8</span> packages</span></div>
             <div class="kpi"><small>Targets</small><b>4</b><span class="delta">wasm · wasm-gc · js · native</span></div>
             <div class="kpi"><small>Cycle check</small><b>3</b><span class="delta">colour DFS before dispatch</span></div>
-            <div class="kpi"><small>Hand-written JS</small><b>0</b><span class="delta">callbacks stay in MoonBit</span></div>
+            <div class="kpi"><small>Callbacks in JS</small><b>0</b><span class="delta">callbacks stay in MoonBit</span></div>
           </div>
           <div class="summary-note">Every figure on this page is a property of the library, not a demo result. The live numbers belong to the signal desk.</div>
           <span class="summary-stamp">Board review · special edition</span>

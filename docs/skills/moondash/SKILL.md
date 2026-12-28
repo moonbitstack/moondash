@@ -9,6 +9,8 @@ Use `moonbitstack/moondash` to declare reactive callback dashboards in MoonBit w
 
 ## Install and import
 
+Add `moonbitstack/moondash` with `moon add moonbitstack/moondash`, then construct a `DashApp`:
+
 ```mbt
 test "skill import check" {
   let app = @moondash.DashApp::new(title="Skill")

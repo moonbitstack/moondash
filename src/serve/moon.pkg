@@ -6,3 +6,7 @@ import {
   "moonbitstack/moondash/spec",
   "moonbitstack/moonpug",
 }
+
+import {
+  "moonbitstack/moondash/spec",
+} for "test"

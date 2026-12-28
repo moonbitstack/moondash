@@ -3,3 +3,7 @@ import {
   "moonbitlang/core/json",
   "moonbitstack/moonmodel",
 }
+
+import {
+  "moonbitstack/moonjson",
+} for "test"

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moondash — Declarative reactive callback dashboards for MoonBit</title>
+<meta name="description" content="moondash is a declarative reactive callback dashboard framework for MoonBit: callback graphs, delta patches, moonplot charts, moondata tables and moonapi endpoints.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="assets/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/demo.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body data-page="index">
+<div class="frame">
+  <div class="frame-inner">
+    <header class="top">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" width="44" height="44" alt="moondash mark">
+        <span><span class="word">moondash</span><span class="sub">Executive binder · board pack</span></span>
+      </a>
+      <nav class="tabs" aria-label="Primary">
+        <a class="on" href="index.html">Overview</a>
+        <a href="guide.html">Manual</a>
+        <a href="api.html">Register</a>
+        <a href="showcase.html">Signal desk</a>
+      </nav>
+      <a class="gh" href="https://github.com/moonbitstack/moondash" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </header>
+    <div class="statusbar">
+      <div class="edition"><i class="led"></i><span>Edition</span> <b data-edition-label>Executive binder</b> <span class="sep">/</span> <span>single dispatch pipeline</span></div>
+      <div class="controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <span class="ctrl-tag">Theme</span>
+          <button class="theme-btn" type="button" data-theme-set="light" aria-label="Daylight workbook" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1"/><path d="M6 1v1.6M6 9.4V11M1 6h1.6M9.4 6H11M2.5 2.5l1.1 1.1M8.4 8.4l1.1 1.1M9.5 2.5L8.4 3.6M3.6 8.4L2.5 9.5"/></svg><span class="theme-label">Day</span></button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-label="Night executive binder" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 7.7A4.2 4.2 0 013.3 2.5a4.2 4.2 0 105.3 5.2z"/></svg><span class="theme-label">Night</span></button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Private circulation · Operating committee</div>
+          <h1>Dashboards, <em>bound like a board pack.</em></h1>
+          <p class="hero-lede">moondash is a declarative reactive callback dashboard framework for MoonBit. Declare controls, outputs and state as a callback graph; dispatch one change and delta patches update the readouts, chart, ledger and HTTP endpoints together — no hand-written JavaScript.</p>
+          <div class="actions">
+            <a class="btn primary" href="showcase.html">Open signal desk</a>
+            <a class="btn" href="guide.html">Read manual</a>
+            <a class="btn" href="api.html">API register</a>
+          </div>
+          <div class="stats">
+            <div><b>6</b><span>packages</span></div>
+            <div><b>4</b><span>targets</span></div>
+            <div><b>3</b><span>colour DFS</span></div>
+            <div><b>0</b><span>hand-written JS</span></div>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <div class="memo">
+            <div class="m-tag"><span>Cover memo</span><span>No. 01 / FY</span></div>
+            <p>Start from the Plan scenario, then switch to Stress or edit the deal floor. The board summary, regional ranking and ledger re-state together, so the conversation never drifts from the model.</p>
+            <div class="m-foot"><span>Prepared by moondash</span><span>Model: live</span></div>
+          </div>
+          <div class="hero-links">
+            <a href="https://mooncakes.io/docs/moonbitstack/moondash" target="_blank" rel="noopener">mooncakes</a>
+            <a href="guide.html">Read manual</a>
+            <a href="api.html">API register</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="desk-section" id="live">
+        <div class="section-head"><b>Live operating desk</b><span>Callbacks, moonplot charts and a moondata ledger on one stage.</span></div>
+        <div data-moondash-demo>
+          <noscript><div class="desk-error"><b>JavaScript required</b><p>Enable JavaScript to run the compiled callback desk; the manual and API register pages remain readable.</p></div></noscript>
+        </div>
+        <p class="section-note" style="margin-top:10px">Toggle regions, product sleeve, deal floor, scenario, exhibit dimension and view: each interaction dispatches one callback graph update, and the readouts, chart and ledger refresh together.</p>
+      </section>
+
+      <div class="section-head"><b>Why this desk</b><span>moonplot · moondata · moonapi · moonasgi</span></div>
+      <section class="showcase-points">
+        <article><div class="idx">01 / CONTROLS</div><h3>Scenario presets and multi-select</h3><p>Regions can be combined, scenarios preset, and the floor dragged; every control is a first-class input to the callback graph, so views never fork their logic.</p></article>
+        <article><div class="idx">02 / EXHIBITS</div><h3>Charts and ledger share one dispatch</h3><p>moonplot SVG nodes and moondata table nodes update from the same patch stream; switching dimension or view changes presentation, not the numbers behind it.</p></article>
+        <article><div class="idx">03 / AUDIT</div><h3>Every output stays auditable</h3><p>Delta patches feed both the browser renderer and POST /_dash-update-component; one pipeline backs the page and the HTTP endpoint.</p></article>
+      </section>
+
+      <div class="section-head"><b>What ships in the workbook</b><span>Six packages, one dispatch pipeline</span></div>
+      <section class="parts-grid">
+        <article class="part"><h3><code>spec</code></h3><p>Core contracts: PropRef, Node declaration tree, DashWidget, DeltaPatch, and CallbackGraph with three-colour DFS cycle detection plus Kahn topological propagation.</p></article>
+        <article class="part"><h3><code>serve</code></h3><p>DashApp registers callbacks, stores properties and dispatches in topological order; renders the shell through moonpug and exposes moonapi / moonasgi routes.</p></article>
+        <article class="part"><h3><code>viz</code></h3><p>Wraps moonplot charts as Graph nodes, moondata DataFrames as Table nodes, and renders a moonsurf.Frame through moonegui.</p></article>
+        <article class="part"><h3><code>web</code></h3><p>JS target: mount_dashboard presents a node tree to both moonpane HTML and Canvas backends.</p></article>
+        <article class="part"><h3><code>laws</code></h3><p>Formally proved invariants (moon prove src/laws): topological count, slider clamp, table slice, non-negative patches and DAG depth bounds.</p></article>
+        <article class="part"><h3><code>moondash</code></h3><p>The root facade re-exports common entry points so applications can depend on moonbitstack/moondash alone.</p></article>
+      </section>
+
+      <section class="cta-band">
+        <div>
+          <h2>Ready to bind your own dashboard?</h2>
+          <p>Start from one callback definition, or open the complete register for all six packages.</p>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <a class="btn primary" href="guide.html">Read manual</a>
+          <a class="btn" href="api.html">API register</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>moondash — declarative reactive callback dashboard framework</span>
+      <div class="foot-nav">
+        <a href="index.html">Overview</a>
+        <a href="guide.html">Manual</a>
+        <a href="api.html">Register</a>
+        <a href="showcase.html">Signal desk</a>
+        <a href="https://github.com/moonbitstack/moondash" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="edition-links">
+        <span>Editions</span>
+        <a class="edition-link" href="board-briefing.html">Board briefing</a>
+        <a class="edition-link" href="annual-edition.html">Annual review</a>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

@@ -1,18 +1,46 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="moondash mark" width="96" height="96" />
+
 # moondash
 
-Declarative reactive callback dashboard framework for MoonBit over `moonapi`, `moonasgi`, `moonplot`, `moondata`, `moonegui`, and `moonpane`.
+Declarative reactive callback dashboards for MoonBit — declare a callback graph once, dispatch a change, and delta patches update every readout, chart, table and HTTP endpoint together.
+
+<p>
+<a href="https://moonbitstack.github.io/moondash/"><b>Overview</b></a> &nbsp;·&nbsp;
+<a href="https://moonbitstack.github.io/moondash/guide.html"><b>Manual</b></a> &nbsp;·&nbsp;
+<a href="https://moonbitstack.github.io/moondash/api.html"><b>API register</b></a> &nbsp;·&nbsp;
+<a href="https://mooncakes.io/docs/moonbitstack/moondash"><b>mooncakes</b></a>
+</p>
+
+<p><a href="https://moonbitstack.github.io/moondash/showcase.html">Live signal desk</a></p>
+
+</div>
+
+---
+
+## What it does
+
+`moondash` turns a set of controls, derived properties and data displays into one callback graph:
+
+- **Declare once** — `PropRef` (`input` / `output` / `state`), `Node` layout trees, `DashWidget` widgets and `CallbackDef` handlers.
+- **Guard the graph** — `CallbackGraph` rejects feedback loops with three-colour DFS and rolls the rejected callback back.
+- **Dispatch in order** — `DashApp::dispatch_update` writes the trigger value, walks the reachable subgraph in Kahn topological order, runs each callback at most once and folds `SetProp` patches back into the store.
+- **Render anywhere** — `plot_to_node` wraps `moonplot` SVG, `dataframe_to_table` wraps `moondata` rows, `render_egui_dashboard` produces a `moonsurf.Frame`, and `mount_dashboard` presents the same tree on `moonpane` HTML and Canvas backends.
+- **Serve** — `to_api` exposes `GET /`, `GET /_dash-layout`, `GET /_dash-dependencies` and `POST /_dash-update-component`; `to_asgi` adapts the same app for `moonasgi`.
 
 ## Packages
 
 | Package | Responsibility |
 | :---: | :--- |
-| `spec` | `PropRef` (`input`/`output`/`state`), `Node`, `DashWidget` trait, `DeltaPatch`, `CallbackGraph` (3-colour DFS cycle detection + Kahn topo propagation) |
+| `moondash` | Root facade re-exporting common entry points |
+| `spec` | `PropRef`, `Node` tree, `DashWidget`, `DeltaPatch`, `CallbackGraph` (three-colour DFS + Kahn order) |
+| `serve` | `DashApp` property store, dispatch, `moonpug` shell, `moonapi` routes and `moonasgi` adapter |
 | `viz` | `plot_to_node` (`moonplot` SVG), `dataframe_to_table` (`moondata`), `render_egui_dashboard` (`moonegui` → `moonsurf.Frame`) |
-| `serve` | `DashApp` (`moonpug` HTML shell, `to_api` `moonapi.App`, `to_asgi`, `dispatch_update`) |
-| `web` | JS-target `mount_dashboard` (`moonpane` HTML & Canvas backends) |
-| `laws` | Formally proved DAG & clamp invariants (`moon prove`) |
+| `web` | JS target `mount_dashboard` (`moonpane` HTML & Canvas backends) |
+| `laws` | Formally proved bounds for topological counts, slider clamp, table slices and DAG depth |
 
-## Quick Start
+## Quick start
 
 ```mbt
 test "readme quick start" {
@@ -43,16 +71,32 @@ test "readme quick start" {
 }
 ```
 
-## Consistency
+Build a chart node from a `moonplot` grammar plot and a table node from `moondata`:
 
-| Component | Reference | Error |
-| :---: | :---: | :---: |
-| `CallbackGraph::affected_order` | Python Kahn topological sort | Exact order |
-| `moondata` filter/sum/mean pipeline | Python reference aggregation | `< 1e-9` |
+```mbt
+test "readme viz nodes" {
+  let df = @moondata.read_csv("region,revenue\nnorth,15\nsouth,25.5\neast,42\n")
+  let table = @moondash.dataframe_to_table("sales", df, max_rows=2)
+  assert_eq(table.id(), "sales")
+  let plot = @moonplot.plot()
+    .title("Revenue")
+    .geom_bar(["N", "S", "E"], [15.0, 25.5, 42.0])
+  let fig = @moondash.plot_to_node("revenue", plot, width=480.0, height=240.0)
+  assert_eq(fig.id(), "revenue")
+}
+```
 
-## Conformance
+## Interactive exhibit
 
-- Streaming dashboard state-store, ring-series retention, and layout/filter laws proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_dash_ref.py`.
+The live signal desk on the documentation site is compiled from `src/examples/browser/` to `docs/engine/` by the docs workflow: multi-select regions, product sleeve, deal floor, Base / Upside / Stress scenario, exhibit dimension and view all dispatch through the compiled callback graph, updating KPI readouts, the `moonplot` SVG, contribution ranking, the callback graph panel and the `moondata` ledger.
+
+## Documentation
+
+- [Overview and live desk](https://moonbitstack.github.io/moondash/)
+- [Manual](https://moonbitstack.github.io/moondash/guide.html)
+- [API register](https://moonbitstack.github.io/moondash/api.html)
+- [Signal desk showcase](https://moonbitstack.github.io/moondash/showcase.html)
+- Special editions: [Board briefing](https://moonbitstack.github.io/moondash/board-briefing.html) · [Annual review](https://moonbitstack.github.io/moondash/annual-edition.html)
 
 ## Licence
 

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual — moondash operator's guide</title>
+<meta name="description" content="Progressive moondash guide: callback graphs, DashApp dispatch, state, layout nodes, moonplot and moondata nodes, moonapi routes, cycle refusal, laws and the browser demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="assets/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+</head>
+<body data-page="guide">
+<div class="frame">
+  <div class="frame-inner">
+    <header class="top">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" width="44" height="44" alt="moondash mark">
+        <span><span class="word">moondash</span><span class="sub">Executive binder · board pack</span></span>
+      </a>
+      <nav class="tabs" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a class="on" href="guide.html">Manual</a>
+        <a href="api.html">Register</a>
+        <a href="showcase.html">Signal desk</a>
+      </nav>
+      <a class="gh" href="https://github.com/moonbitstack/moondash" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </header>
+    <div class="statusbar">
+      <div class="edition"><i class="led"></i><span>Edition</span> <b data-edition-label>Executive binder</b> <span class="sep">/</span> <span>single dispatch pipeline</span></div>
+      <div class="controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <span class="ctrl-tag">Theme</span>
+          <button class="theme-btn" type="button" data-theme-set="light" aria-label="Daylight workbook" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1"/><path d="M6 1v1.6M6 9.4V11M1 6h1.6M9.4 6H11M2.5 2.5l1.1 1.1M8.4 8.4l1.1 1.1M9.5 2.5L8.4 3.6M3.6 8.4L2.5 9.5"/></svg><span class="theme-label">Day</span></button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-label="Night executive binder" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 7.7A4.2 4.2 0 013.3 2.5a4.2 4.2 0 105.3 5.2z"/></svg><span class="theme-label">Night</span></button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="page-hero">
+        <div class="eyebrow">Operator's manual</div>
+        <h1>From one callback <em>to a live report.</em></h1>
+        <p class="hero-lede">Walk the library in order: declare a callback graph, dispatch updates, use state and layouts, build map and ledger nodes, expose moonapi / moonasgi routes, then check invariants with the laws package. Every code block compiles and carries its real output.</p>
+      </section>
+
+      <div class="guide-layout">
+        <nav class="channel-nav" aria-label="Guide sections">
+          <span class="cn-title">Channels</span>
+          <a href="#step-1"><span>01</span><span>Callback graph</span></a>
+          <a href="#step-2"><span>02</span><span>DashApp dispatch</span></a>
+          <a href="#step-3"><span>03</span><span>Session state</span></a>
+          <a href="#step-4"><span>04</span><span>Layout and shell</span></a>
+          <a href="#step-5"><span>05</span><span>Plot and table nodes</span></a>
+          <a href="#step-6"><span>06</span><span>HTTP and ASGI</span></a>
+          <a href="#step-7"><span>07</span><span>Cycles and laws</span></a>
+          <a href="#step-8"><span>08</span><span>Browser demo</span></a>
+        </nav>
+
+        <div>
+          <section class="guide-step" id="step-1">
+            <div class="guide-step-head"><span class="step-num">01 / GRAPH</span><h2>Build a callback graph and topological order</h2></div>
+            <div class="prose"><p>CallbackGraph connects each callback's input properties to its output properties. affected_order returns the Kahn topological order over only the subgraph reachable from the trigger.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 01</span></div>
+<pre class="code" data-lang="mbt">test "guide: callback graph order" {
+  let graph = @moondash.CallbackGraph::new()
+  graph.register(
+    @moondash.CallbackDef::new(
+      "double",
+      [@moondash.input("slider", "value")],
+      [@moondash.output("meter", "value")],
+      fn(ins, _) {
+        let v = match ins[0] {
+          Number(n, ..) =&gt; n * 2.0
+          _ =&gt; 0.0
+        }
+        [
+          @moondash.DeltaPatch::SetProp(
+            target=@moondash.output("meter", "value"),
+            value=Json::number(v),
+          ),
+        ]
+      },
+    ),
+  )
+  let order = graph.affected_order(@moondash.input("slider", "value"))
+  assert_eq(order, ["slider.value", "meter.value"])
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span><b>order</b> == ["slider.value", "meter.value"]</span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-2">
+            <div class="guide-step-head"><span class="step-num">02 / DISPATCH</span><h2>Keep state and dispatch with DashApp</h2></div>
+            <div class="prose"><p>DashApp owns the property store. dispatch_update stores the trigger value, runs each callback at most once in topological order, and writes SetProp patches back into the store for downstream callbacks.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 02</span></div>
+<pre class="code" data-lang="mbt">test "guide: dashapp dispatch" {
+  let app = @moondash.DashApp::new(title="Floor desk")
+  app.callback(
+    @moondash.CallbackDef::new(
+      "scale",
+      [@moondash.input("floor", "value")],
+      [@moondash.output("total", "value")],
+      fn(ins, _) {
+        let v = match ins[0] {
+          Number(n, ..) =&gt; n * 2.0
+          _ =&gt; 0.0
+        }
+        [
+          @moondash.DeltaPatch::SetProp(
+            target=@moondash.output("total", "value"),
+            value=Json::number(v),
+          ),
+        ]
+      },
+    ),
+  )
+  let patches = app.dispatch_update(
+    @moondash.input("floor", "value"),
+    Json::number(12.0),
+  )
+  assert_eq(patches.length(), 1)
+  assert_eq(
+    app.get_prop(@moondash.output("total", "value")),
+    Json::number(24.0),
+  )
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span><b>patches.length()</b> == 1 · <b>total</b> == 24.0</span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-3">
+            <div class="guide-step-head"><span class="step-num">03 / STATE</span><h2>Use state and multi-input callbacks</h2></div>
+            <div class="prose"><p>Properties declared in states are passed as the second handler argument, in order; the input array carries all current values declared by the callback.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 03</span></div>
+<pre class="code" data-lang="mbt">test "guide: session state" {
+  let app = @moondash.DashApp::new()
+  app.set_prop(@moondash.state("session", "rate"), Json::number(0.25))
+  app.callback(
+    @moondash.CallbackDef::new(
+      "tax",
+      [@moondash.input("amount", "value")],
+      [@moondash.output("total", "value")],
+      fn(ins, states) {
+        let amount = match ins[0] {
+          Number(n, ..) =&gt; n
+          _ =&gt; 0.0
+        }
+        let rate = match states[0] {
+          Number(n, ..) =&gt; n
+          _ =&gt; 0.0
+        }
+        [
+          @moondash.DeltaPatch::SetProp(
+            target=@moondash.output("total", "value"),
+            value=Json::number(amount * (1.0 + rate)),
+          ),
+        ]
+      },
+      states=[@moondash.state("session", "rate")],
+    ),
+  )
+  let _ = app.dispatch_update(
+    @moondash.input("amount", "value"),
+    Json::number(50.0),
+  )
+  assert_eq(
+    app.get_prop(@moondash.output("total", "value")),
+    Json::number(62.5),
+  )
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span><b>total</b> == 62.5 · amount 50.0 × (1 + rate 0.25)</span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-4">
+            <div class="guide-step-head"><span class="step-num">04 / LAYOUT</span><h2>Declare a layout and render the shell</h2></div>
+            <div class="prose"><p>A layout is a Node tree: Heading, Slider, Dropdown, Graph, Table, Custom and friends all carry an id. render_shell injects the title and layout JSON into the page shell through moonpug.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 04</span></div>
+<pre class="code" data-lang="mbt">test "guide: layout and shell" {
+  let app = @moondash.DashApp::new(
+    title="Sales Monitor",
+    layout=[
+      @moondash.Node::Heading(id="title", text="Revenue"),
+      @moondash.Node::Slider(
+        id="floor",
+        label="Floor",
+        min=0.0,
+        max=100.0,
+        value=20.0,
+      ),
+    ],
+  )
+  let shell = app.render_shell()
+  assert_true(shell.contains("Sales Monitor"))
+  assert_true(shell.contains("moondash-root"))
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span>shell contains <b>"Sales Monitor"</b> and <b>"moondash-root"</b></span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-5">
+            <div class="guide-step-head"><span class="step-num">05 / EXHIBITS</span><h2>Bind moonplot charts and moondata tables</h2></div>
+            <div class="prose"><p>plot_to_node renders a Grammar Plot to SVG and wraps it as a Graph node; dataframe_to_table turns a DataFrame into a Table node capped by the row limit.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 05</span></div>
+<pre class="code" data-lang="mbt">test "guide: plot and table nodes" {
+  let df = @moondata.read_csv(
+    "region,revenue\nnorth,15\nsouth,25.5\neast,42\n",
+  )
+  let table = @moondash.dataframe_to_table("sales-table", df, max_rows=2)
+  match table {
+    @moondash.Node::Table(id~, rows~, ..) =&gt; {
+      assert_eq(id, "sales-table")
+      assert_eq(rows.length(), 2)
+    }
+    _ =&gt; fail("expected a table node")
+  }
+  let plot = @moonplot.plot()
+    .title("Revenue")
+    .geom_bar(["N", "S", "E"], [15.0, 25.5, 42.0])
+  let fig = @moondash.plot_to_node(
+    "sales-chart",
+    plot,
+    width=480.0,
+    height=240.0,
+  )
+  match fig {
+    @moondash.Node::Graph(svg~, ..) =&gt; {
+      assert_true(svg.contains("&lt;svg"))
+      assert_true(svg.contains("width=\"480\""))
+    }
+    _ =&gt; fail("expected a graph node")
+  }
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span>table rows == 2 · graph svg contains &lt;svg and width="480"</span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-6">
+            <div class="guide-step-head"><span class="step-num">06 / SERVE</span><h2>Expose HTTP routes and an ASGI app</h2></div>
+            <div class="prose"><p>to_api builds four routes: the HTML shell, the layout JSON, the dependency list, and the POST update endpoint. to_asgi adapts the same app for a moonasgi server.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 06</span></div>
+<pre class="code" data-lang="mbt">test "guide: api routes" {
+  let app = @moondash.DashApp::new(title="Routes")
+  let api : @moonapi.App = app.to_api()
+  assert_eq(api.routes().length(), 4)
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span><b>api.routes().length()</b> == 4</span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-7">
+            <div class="guide-step-head"><span class="step-num">07 / LAWS</span><h2>Refuse cycles and prove invariants</h2></div>
+            <div class="prose"><p>Registering a callback that closes a loop raises Refused::Cycle and rolls the edge back. The laws package proves topological count, slider clamp, table slice, patch count and DAG depth bounds with moon prove.</p></div>
+            <div class="code-panel">
+              <div class="code-head"><span>MoonBit / test</span><span>snippet 07</span></div>
+<pre class="code" data-lang="mbt">test "guide: cycle guard and laws" {
+  let graph = @moondash.CallbackGraph::new()
+  graph.register(
+    @moondash.CallbackDef::new(
+      "forward",
+      [@moondash.input("a", "value")],
+      [@moondash.output("b", "value")],
+      fn(_, _) { [@moondash.DeltaPatch::NoUpdate] },
+    ),
+  )
+  let refused : Result[Unit, @moondash.Refused] = Ok(
+    graph.register(
+      @moondash.CallbackDef::new(
+        "back",
+        [@moondash.input("b", "value")],
+        [@moondash.output("a", "value")],
+        fn(_, _) { [@moondash.DeltaPatch::NoUpdate] },
+      ),
+    ),
+  ) catch {
+    e =&gt; Err(e)
+  }
+  assert_true(refused is Err(Cycle(_)))
+  assert_eq(@laws.law_slider_clamp_bounded(15, 0, 10), 10)
+}</pre>
+              <div class="code-out"><span class="prompt">&gt;</span><span>cycle refused as <b>Refused::Cycle</b> · clamp(15, 0, 10) == 10</span></div>
+            </div>
+          </section>
+
+          <section class="guide-step" id="step-8">
+            <div class="guide-step-head"><span class="step-num">08 / BROWSER</span><h2>The compiled browser exhibit</h2></div>
+            <div class="prose">
+              <p>src/examples/browser is a JS-only glue package: callbacks and the data pipeline are written in MoonBit, exported with #export_name as moondash_boot and moondash_dispatch, and compiled by the docs workflow into docs/engine/. The page renderer only applies patches; it does not rewrite library logic.</p>
+              <p><a href="https://github.com/moonbitstack/moondash/blob/master/src/examples/browser/dashboard.mbt" target="_blank" rel="noopener">src/examples/browser/dashboard.mbt</a> · <a href="showcase.html">Next, try the levers in the signal desk, or open the API register for every public declaration.</a></p>
+            </div>
+          </section>
+
+          <section class="guide-step" id="next">
+            <div class="guide-step-head"><span class="step-num">NEXT</span><h2>Where to go next</h2></div>
+            <div class="actions" style="margin-top:0">
+              <a class="btn primary" href="showcase.html">Signal desk</a>
+              <a class="btn" href="api.html">Register</a>
+              <a class="btn" href="board-briefing.html">Board briefing</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>moondash — declarative reactive callback dashboard framework</span>
+      <div class="foot-nav">
+        <a href="index.html">Overview</a>
+        <a href="guide.html">Manual</a>
+        <a href="api.html">Register</a>
+        <a href="showcase.html">Signal desk</a>
+        <a href="https://github.com/moonbitstack/moondash" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="edition-links">
+        <span>Editions</span>
+        <a class="edition-link" href="board-briefing.html">Board briefing</a>
+        <a class="edition-link" href="annual-edition.html">Annual review</a>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

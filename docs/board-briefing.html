@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board briefing — moondash special edition</title>
+<meta name="description" content="Board briefing special edition: the moondash callback model, delta patch protocol and four-target delivery notes in a printable paper folio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%230e1a22' stroke-width='9'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%230e1a22' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='38' r='16' fill='none' stroke='%23d1ae6a' stroke-width='4'/%3E%3Cpath d='M42 30c3-6 4-13 4-19' fill='none' stroke='%23d1ae6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 39h4l2-5 3 9 3-7 1 3h4' fill='none' stroke='%23d8866e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="assets/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root, html[data-theme="light"]{
+  --board-bg:#d7cfbe; --frame:#f3eee2; --frame-2:#ebe4d3; --panel:#f7f3e9; --panel-2:#ebe4d3;
+  --ink:#172231; --ink-2:#485463; --ink-3:#7d8590; --rule:#c9c0ac; --rule-2:#9c927c;
+  --accent:#17325c; --accent-contrast:#f4eedf; --accent-2:#8b2f2b; --coral:#8b2f2b; --teal:#17325c; --warm:#9a7226;
+  --font-display:"Fraunces",Georgia,serif; --font-body:"IBM Plex Sans",Arial,sans-serif; --font-mono:"IBM Plex Mono",monospace;
+  --scroll-thumb:#17325c; --scroll-track:rgba(23,34,49,.08);
+  --board-paper:#f3eee2; --board-rule-dark:#9c927c; --board-navy:#17325c; --board-oxblood:#8b2f2b; --board-brass:#9a7226; --board-line:#c9c0ac;
+}
+html[data-theme="dark"]{
+  --board-bg:#0a1319; --frame:#101c26; --frame-2:#162835; --panel:#10202b; --panel-2:#183040;
+  --ink:#f0e9d9; --ink-2:#b7c4cf; --ink-3:#8799a6; --rule:rgba(209,174,106,.25); --rule-2:rgba(240,233,216,.16);
+  --accent:#d1ae6a; --accent-contrast:#14212a; --accent-2:#e08a78; --coral:#e08a78; --teal:#d1ae6a; --warm:#d1ae6a;
+  --font-display:"Fraunces",Georgia,serif; --font-body:"IBM Plex Sans",Arial,sans-serif; --font-mono:"IBM Plex Mono",monospace;
+  --scroll-thumb:#d1ae6a; --scroll-track:rgba(209,174,106,.1);
+  --board-paper:#101c26; --board-rule-dark:rgba(240,233,216,.22); --board-navy:#152e46; --board-oxblood:#e08a78; --board-brass:#d1ae6a; --board-line:rgba(209,174,106,.24);
+}
+body{background:var(--board-bg);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+html[data-theme="light"] body, html[data-theme="dark"] body{background:var(--board-bg)}
+html[data-theme="dark"] body{background-image:radial-gradient(900px 420px at 88% 0,rgba(209,174,106,.1),transparent 65%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px)}
+.page{position:relative;width:min(1280px,calc(100% - 42px));margin:22px auto 54px;background:var(--board-paper);box-shadow:0 24px 50px rgba(41,33,17,.18);border:1px solid var(--rule-2);padding-left:46px}
+.page::before{content:"";position:absolute;left:14px;top:30px;bottom:30px;width:16px;background:radial-gradient(circle at 8px 10px,var(--rule-2) 0 4.5px,transparent 5px) 0 0/16px 46px repeat-y;opacity:.65}
+.page::after{content:"";position:absolute;left:38px;top:0;bottom:0;width:1px;background:var(--rule);opacity:.6}
+.sheet-inner{padding:0 38px 26px}
+.masthead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 0 12px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
+.brand img{width:46px;height:46px}
+.brand .word{display:block;font:700 27px/1 var(--font-display);letter-spacing:-.02em}
+.brand .sub{display:block;font:500 8.5px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+.report-id{text-align:center;font:500 9px/1.55 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.report-id b{color:var(--board-oxblood);font-weight:600}
+.mast-right{display:flex;gap:10px;align-items:center}
+.confidential{border:1.5px solid var(--board-oxblood);color:var(--board-oxblood);font:600 8.5px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;text-align:center}
+.board-nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0}
+.board-nav a{text-decoration:none;color:var(--ink-2);font:600 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 11px;border:1px solid var(--rule-2)}
+.board-nav a.on{background:var(--board-navy);color:#f6f0e2;border-color:var(--board-navy)}
+.board-nav a:hover:not(.on){background:var(--panel-2);color:var(--ink)}
+.board-controls{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:2px 0}
+.board-controls .statusbar{border-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(310px,.72fr);gap:36px;padding:28px 0 24px;align-items:start}
+.folio{display:flex;align-items:center;gap:10px;font:600 9px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--board-brass)}
+.folio::before{content:"";width:24px;height:1.5px;background:var(--board-brass)}
+h1{margin:12px 0 14px;font:600 clamp(34px,4.2vw,58px)/1.04 var(--font-display);letter-spacing:-.025em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--board-oxblood);font-weight:500}
+.dek{font-size:15px;line-height:1.7;color:var(--ink-2);max-width:640px;margin:0 0 16px}
+.byline{display:flex;gap:18px;flex-wrap:wrap;font:500 9.5px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:11px}
+.byline b{color:var(--ink-2);font-weight:600}
+.summary{border:1.5px solid var(--ink);background:var(--board-navy);color:#f4eedf;padding:16px 18px 17px;position:relative;box-shadow:6px 6px 0 rgba(23,34,49,.15)}
+.summary::before{content:"";position:absolute;inset:5px;border:1px solid rgba(244,238,223,.26);pointer-events:none}
+.summary-head{display:flex;justify-content:space-between;align-items:center;font:600 9px/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#d5b573;margin-bottom:12px}
+.summary-head b{color:#f4eedf;font-weight:500}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.kpi{padding:9px 0 10px;border-top:1px solid rgba(244,238,223,.22)}
+.kpi:nth-child(odd){border-right:1px solid rgba(244,238,223,.22);padding-right:12px}
+.kpi:nth-child(even){padding-left:14px}
+.kpi small{display:block;font:500 8.5px/1.4 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;color:#aebad0}
+.kpi b{display:block;font:500 28px/1 var(--font-display);letter-spacing:-.02em;margin-top:5px}
+.kpi b span{font-size:12px;color:#d5b573;margin-left:3px;font-family:var(--font-mono);letter-spacing:0}
+.kpi .delta{display:inline-block;margin-top:5px;font:500 8.5px/1.3 var(--font-mono);color:#cfd6e3}
+.summary-note{margin-top:12px;padding-top:10px;border-top:1px solid rgba(244,238,223,.22);font-size:11px;line-height:1.55;color:#cfd6e3}
+.summary-stamp{position:absolute;right:12px;bottom:11px;font:600 8px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#d5b573;border:1px solid rgba(213,181,115,.6);padding:4px 6px;transform:rotate(-3deg);background:rgba(23,50,92,.75)}
+.exhibit{border:1.5px solid var(--ink);background:var(--panel);margin-bottom:22px}
+.exhibit-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 15px;border-bottom:1.5px solid var(--ink);background:var(--panel-2)}
+.exhibit-head h2{margin:0;font:600 16px/1.2 var(--font-display);letter-spacing:-.01em}
+.exhibit-head h2 span{font:600 9px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--board-oxblood);margin-right:10px}
+.exhibit-head .tag{font:500 8.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.exhibit-body{padding:14px 16px 12px}
+.exhibit-body svg{display:block;width:100%;height:auto}
+.exhibit-note{font-size:11.5px;line-height:1.65;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:8px;margin-top:4px}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-bottom:22px}
+.method article{padding:16px 20px 18px;border-right:1px solid var(--rule)}
+.method article:last-child{border-right:0}
+.method article:first-child{padding-left:0}
+.method .idx{font:600 8.5px/1 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--board-brass)}
+.method h3{font:600 20px/1.08 var(--font-display);letter-spacing:-.015em;margin:8px 0 6px}
+.method p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.method code{font-family:var(--font-mono);font-size:11px;background:var(--panel-2);padding:1px 4px}
+.board-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:11px;font:500 8.5px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.board-foot a{color:var(--ink-2);text-decoration:none}
+.board-foot a:hover{color:var(--accent)}
+@media (max-width:960px){.hero{grid-template-columns:1fr;gap:22px}.method{grid-template-columns:1fr}.method article{border-right:0;border-bottom:1px solid var(--rule);padding-left:0}.method article:last-child{border-bottom:0}.report-id{display:none}}
+@media (max-width:620px){.page{width:calc(100% - 12px);margin:8px auto 28px;padding-left:22px}.page::before{left:4px}.page::after{left:18px}.sheet-inner{padding:0 12px 18px}.board-controls .statusbar{align-items:flex-start}.brand .word{font-size:23px}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+</style>
+<script defer src="assets/site.js"></script>
+</head>
+<body data-page="board-egg">
+<div class="page">
+  <div class="sheet-inner">
+    <header class="masthead">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" width="46" height="46" alt="moondash mark">
+        <span><span class="word">moondash</span><span class="sub">Reactive callback reports · board copy</span></span>
+      </a>
+      <div class="report-id">Board briefing &nbsp;·&nbsp; fiscal review<br><b>Private &amp; confidential</b> &nbsp;·&nbsp; special edition</div>
+      <div class="mast-right"><span class="confidential">Board copy<br>No. 01</span></div>
+    </header>
+    <nav class="board-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="guide.html">Manual</a>
+      <a href="api.html">Register</a>
+      <a href="showcase.html">Signal desk</a>
+      <a class="on" href="board-briefing.html">Board briefing</a>
+      <a href="https://github.com/moonbitstack/moondash" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="board-controls">
+      <div class="statusbar">
+        <div class="edition"><i class="led"></i><span>Edition</span> <b data-edition-label>Executive binder</b> <span class="sep">/</span> <span>Special print edition</span></div>
+        <div class="controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <span class="ctrl-tag">Theme</span>
+          <button class="theme-btn" type="button" data-theme-set="light" aria-label="Daylight workbook" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1"/><path d="M6 1v1.6M6 9.4V11M1 6h1.6M9.4 6H11M2.5 2.5l1.1 1.1M8.4 8.4l1.1 1.1M9.5 2.5L8.4 3.6M3.6 8.4L2.5 9.5"/></svg><span class="theme-label">Day</span></button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-label="Night executive binder" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 7.7A4.2 4.2 0 013.3 2.5a4.2 4.2 0 105.3 5.2z"/></svg><span class="theme-label">Night</span></button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="folio">Folio 01 &nbsp;/&nbsp; Method edition</div>
+          <h1>The moondash model, <em>in one board briefing.</em></h1>
+          <p class="dek">A printable special edition of the library: one callback graph orders every change, one delta patch stream updates every exhibit, and four backends carry the same model from browser to server.</p>
+          <div class="byline"><span>Prepared by <b>moondash callback desk</b></span><span>Basis <b>moondata filter · moonplot render</b></span><span>Paper <b>print edition</b></span></div>
+        </div>
+        <aside class="summary">
+          <div class="summary-head"><b>Executive summary</b><span>At a glance</span></div>
+          <div class="kpis">
+            <div class="kpi"><small>Packages</small><b>6</b><span class="delta">one facade + five packages</span></div>
+            <div class="kpi"><small>Targets</small><b>4</b><span class="delta">wasm · wasm-gc · js · native</span></div>
+            <div class="kpi"><small>Cycle check</small><b>3</b><span class="delta">colour DFS before dispatch</span></div>
+            <div class="kpi"><small>Hand-written JS</small><b>0</b><span class="delta">callbacks stay in MoonBit</span></div>
+          </div>
+          <div class="summary-note">Every figure on this page is a property of the library, not a demo result. The live numbers belong to the signal desk.</div>
+          <span class="summary-stamp">Board review · special edition</span>
+        </aside>
+      </section>
+
+      <section class="exhibit" aria-label="Exhibit 01 callback pipeline">
+        <div class="exhibit-head"><h2><span>Exhibit 01</span><span>The callback chain, as filed</span></h2><span class="tag">Single dispatch pipeline</span></div>
+        <div class="exhibit-body">
+          <svg viewBox="0 0 1040 230" fill="none" role="img" aria-label="Callback graph diagram">
+            <g stroke="currentColor" stroke-width="1.4" opacity=".92">
+              <rect fill="var(--board-paper)" x="20" y="34" width="166" height="40"/><rect fill="var(--board-paper)" x="20" y="92" width="166" height="40"/><rect fill="var(--board-paper)" x="20" y="150" width="166" height="40"/>
+              <rect fill="var(--board-paper)" x="300" y="78" width="176" height="64"/>
+              <rect fill="var(--board-paper)" x="610" y="24" width="200" height="42"/><rect fill="var(--board-paper)" x="610" y="90" width="200" height="42"/><rect fill="var(--board-paper)" x="610" y="156" width="200" height="42"/>
+            </g>
+            <g stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4">
+              <path d="M186 54C250 54 240 104 300 108M186 112H300M186 170C250 170 240 116 300 112"/>
+              <path d="M476 108C546 108 540 45 610 45M476 108H610M476 108C546 108 540 174 610 177"/>
+            </g>
+            <g fill="var(--board-oxblood)"><circle cx="300" cy="108" r="4"/><circle cx="610" cy="45" r="4"/><circle cx="610" cy="111" r="4"/><circle cx="610" cy="176" r="4"/></g>
+            <g fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="12">
+              <text x="36" y="58">regions.value</text><text x="36" y="116">product.value</text><text x="36" y="174">floor.value</text>
+              <text x="316" y="104" font-weight="600">slice</text><text x="316" y="124" font-size="10" opacity=".65">moondata filter + scenario</text>
+              <text x="626" y="49" font-weight="600">kpi</text><text x="682" y="49" opacity=".65">five readouts</text>
+              <text x="626" y="115" font-weight="600">chart</text><text x="685" y="115" opacity=".65">moonplot → SVG</text>
+              <text x="626" y="181" font-weight="600">table</text><text x="682" y="181" opacity=".65">first rows → Table</text>
+            </g>
+            <g stroke="var(--board-oxblood)" stroke-width="1">
+              <path d="M20 201H810"/><path d="M20 197v8M810 197v8"/>
+            </g>
+            <text x="415" y="220" fill="var(--board-oxblood)" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2" text-anchor="middle">ONE DISPATCH · ONE TOPOLOGICAL ORDER</text>
+          </svg>
+          <p class="exhibit-note">Inputs feed slice; slice filters the moondata frame and writes slice.rows; kpi, chart and table each consume slice.rows and return delta patches. Chart dimension and view join the chart callback, so changing presentation never duplicates the slice.</p>
+        </div>
+      </section>
+
+      <section class="method">
+        <article><div class="idx">Method note 01</div><h3>Register with a guard</h3><p>Three-colour DFS marks grey nodes on the stack; a grey edge raises Refused::Cycle and the pending callback is rolled back before it can poison the graph.</p></article>
+        <article><div class="idx">Method note 02</div><h3>Walk only what moves</h3><p>Kahn order is computed over the trigger's reachable subgraph, so untouched channels stay silent while the patch set stays exact.</p></article>
+        <article><div class="idx">Method note 03</div><h3>Patch as data</h3><p>Rendering, HTTP and mounted frames share DeltaPatch: SetProp binds values, ReplaceNode swaps chart and table nodes.</p></article>
+      </section>
+
+      <footer class="board-foot">
+        <span>moondash / board briefing special edition · folio 01</span>
+        <span><a href="index.html">Back to the live desk</a> &nbsp;/&nbsp; <a href="annual-edition.html">Annual review</a> &nbsp;/&nbsp; <a href="https://github.com/moonbitstack/moondash" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>

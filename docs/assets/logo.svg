@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="moondash signal loop mark">
+  <defs>
+    <linearGradient id="md-core" x1="24" y1="104" x2="100" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22c7ab"/>
+      <stop offset="0.52" stop-color="#54e0c2"/>
+      <stop offset="1" stop-color="#ffb454"/>
+    </linearGradient>
+    <linearGradient id="md-tip" x1="78" y1="98" x2="102" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fe0c0"/>
+      <stop offset="1" stop-color="#ffb454"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z" stroke="#081114" stroke-width="22"/>
+    <path d="M 84 60 C 90 48 92 34 92 22" stroke="#081114" stroke-width="22"/>
+    <path d="M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77" stroke="#081114" stroke-width="11"/>
+    <path d="M 60 45 C 77 45 91 58 91 76 C 91 94 77 107 60 107 C 43 107 29 94 29 76 C 29 58 43 45 60 45 Z" stroke="url(#md-core)" stroke-width="13"/>
+    <path d="M 84 60 C 90 48 92 34 92 22" stroke="url(#md-core)" stroke-width="13"/>
+    <path d="M 43 78 H 50 L 54 68 L 60 87 L 66 71 L 69 78 H 77" stroke="#ffc070" stroke-width="5"/>
+  </g>
+  <circle cx="92" cy="19" r="7" fill="#081114"/>
+  <circle cx="92" cy="19" r="4.2" fill="url(#md-tip)"/>
+</svg>

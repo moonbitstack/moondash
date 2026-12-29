@@ -585,14 +585,15 @@ async function createDesk(mount) {
         if ((cb.inputs || []).some((k) => state.order.includes(k))) fired.add(cb.id);
       }
       graphEl.innerHTML = "";
-      for (const cb of graphMeta) {
+      graphMeta.forEach((cb, idx) => {
         const item = makeEl("div", `cb-node${fired.has(cb.id) ? " on" : ""}`);
         const head = makeEl("div", "cb-node-head");
-        head.append(makeEl("i", ""), makeEl("span", "", cb.id));
+        const step = makeEl("span", "cb-step", String(idx + 1).padStart(2, "0"));
+        head.append(step, makeEl("span", "cb-id", cb.id));
         const io = makeEl("div", "cb-io", `${cb.inputs.join(" · ")} → ${cb.outputs.join(" · ")}`);
         item.append(head, io);
         graphEl.append(item);
-      }
+      });
     }
     const orderEl = sideEl.querySelector("[data-order-line]");
     if (orderEl) {

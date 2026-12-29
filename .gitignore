@@ -4,3 +4,7 @@
 _*
 target/
 docs/engine/
+node_modules/
+package-lock.json
+midscene_run/
+test-results/

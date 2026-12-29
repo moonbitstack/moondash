@@ -1,0 +1,112 @@
+midsceneVersion: 1.17.7
+cacheId: moondash-site
+caches:
+  - type: plan
+    prompt: Click the Night theme button
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Night theme button
+          flow:
+            - aiTap: ''
+              locate: the Night theme button in the theme toggle
+  - type: plan
+    prompt: Click the Day theme button
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Day theme button
+          flow:
+            - aiTap: ''
+              locate: the Day theme button in the THEME toggle
+            - aiTap: ''
+              locate: the Day theme button (with sun icon) in the THEME toggle
+            - aiTap: ''
+              locate: the Day theme button (with sun icon) in the THEME toggle
+  - type: plan
+    prompt: Click the North region filter chip in the live operating desk
+    yamlWorkflow: |
+      tasks:
+        - name: Click the North region filter chip in the live operating desk
+          flow:
+            - aiTap: ''
+              locate: the North region filter chip in the PORTFOLIO REGIONS row
+            - aiTap: ''
+              locate: >-
+                the North region filter chip (second chip after All) in the PORTFOLIO
+                REGIONS row
+            - aiTap: ''
+              locate: the North region filter chip in the PORTFOLIO REGIONS row
+  - type: plan
+    prompt: Click the Signal desk navigation link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Signal desk navigation link
+          flow:
+            - aiTap: ''
+              locate: the "Signal desk" navigation link in the top navigation bar
+  - type: plan
+    prompt: Click the Upside scenario button
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Upside scenario button
+          flow:
+            - aiTap: ''
+              locate: the Upside scenario button in the SCENARIO section
+            - aiTap: ''
+              locate: the Upside scenario button in the SCENARIO section
+            - aiTap: ''
+              locate: the Upside scenario button in the SCENARIO section
+  - type: locate
+    prompt: the Night theme button in the theme toggle
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/div[1]/div[2]/div[1]/button[normalize-space()="Night"]
+  - type: locate
+    prompt: the Day theme button in the THEME toggle
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/div[normalize-space()="Edition Executive binder / single dispatch pipeline Theme Day Night"]
+  - type: locate
+    prompt: the Day theme button (with sun icon) in the THEME toggle
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/div[normalize-space()="Edition Executive binder / single dispatch pipeline Theme Day Night"]
+  - type: locate
+    prompt: the Day theme button (with sun icon) in the THEME toggle
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/div[1]/div[2]/div[1]/button[normalize-space()="Day"]
+  - type: locate
+    prompt: the North region filter chip in the PORTFOLIO REGIONS row
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/section[2]/div[2]/div[1]/div[2]/div[normalize-space()="Portfolio regionsAll regionsAllNorthSouthEastWest"]
+  - type: locate
+    prompt: the North region filter chip (second chip after All) in the PORTFOLIO REGIONS row
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/section[2]/div[2]/div[1]/div[2]/div[1]/div[2]/button[3]
+  - type: locate
+    prompt: the North region filter chip in the PORTFOLIO REGIONS row
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/section[2]/div[2]/div[1]/div[2]/div[1]/div[2]/button[normalize-space()="North"]
+  - type: locate
+    prompt: the "Signal desk" navigation link in the top navigation bar
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/header[1]/nav[1]/a[normalize-space()="Signal desk"]
+  - type: locate
+    prompt: the Upside scenario button in the SCENARIO section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/section[2]/div[1]/div[1]/div[3]/div[1]/div[normalize-space()="Leading regionEast37% of scoped revenue"]
+  - type: locate
+    prompt: the Upside scenario button in the SCENARIO section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/section[2]/div[1]/div[1]/div[3]/div[1]/div[normalize-space()="Leading regionEast37% of scoped revenue"]
+  - type: locate
+    prompt: the Upside scenario button in the SCENARIO section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/section[2]/div[1]/div[1]/div[2]/div[4]/div[2]/button[normalize-space()="Upside"]

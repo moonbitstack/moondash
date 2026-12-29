@@ -398,7 +398,7 @@ async function createDesk(mount) {
     mount.innerHTML = "";
     const box = makeEl("div", "desk-error");
     const title = makeEl("b", "", "Engine bundle not built yet");
-    const p = makeEl("p", "", "Run the docs workflow or `moon build --target js --release src/examples/browser` and copy the artifact to docs/engine/moondash.js.");
+    const p = makeEl("p", "", "Static preview (compile browser bundle for live execution)");
     box.append(title, p);
     mount.append(box);
     return;

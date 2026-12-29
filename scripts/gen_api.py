@@ -333,7 +333,7 @@ def build_page(packages: list[dict]) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>API register — moondash</title>
-<meta name="description" content="Complete moondash API reference generated from every package's pkg.generated.mbti and /// documentation comments.">
+<meta name="description" content="Complete moondash API reference covering every public value, type, method, error and trait across all packages.">
 {sync_icon.icon_link("api.html")}
 <script src="assets/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

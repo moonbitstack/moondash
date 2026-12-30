@@ -52,8 +52,8 @@
       </section>
       <div class="api-toolbar">
         <label class="api-filter"><span>Filter</span><input type="search" data-api-filter placeholder="Search entries by name or documentation" aria-label="Filter API entries"></label>
-        <nav class="api-jump" aria-label="Packages"><a href="#pkg-moondash">moondash <span>50</span></a><a href="#pkg-spec">spec <span>59</span></a><a href="#pkg-serve">serve <span>17</span></a><a href="#pkg-viz">viz <span>8</span></a><a href="#pkg-table">table <span>25</span></a><a href="#pkg-ai">ai <span>27</span></a><a href="#pkg-web">web <span>1</span></a><a href="#pkg-laws">laws <span>12</span></a><a href="#pkg-cmd/dash">cmd/dash <span>3</span></a></nav>
-        <span class="api-count" data-api-showing>Showing 202 / 202 entries</span>
+        <nav class="api-jump" aria-label="Packages"><a href="#pkg-moondash">moondash <span>50</span></a><a href="#pkg-spec">spec <span>59</span></a><a href="#pkg-serve">serve <span>40</span></a><a href="#pkg-viz">viz <span>8</span></a><a href="#pkg-table">table <span>25</span></a><a href="#pkg-ai">ai <span>27</span></a><a href="#pkg-web">web <span>11</span></a><a href="#pkg-laws">laws <span>12</span></a><a href="#pkg-cmd/dash">cmd/dash <span>3</span></a></nav>
+        <span class="api-count" data-api-showing>Showing 235 / 235 entries</span>
       </div>
       <div class="api-empty" data-api-empty>No matching entries.</div>
 <section class="api-pkg" id="pkg-moondash">
@@ -694,8 +694,47 @@ fn to_props(Self) -&gt; Map[String, @json.Json]
 </article>
 </section>
 <section class="api-pkg" id="pkg-serve">
-  <div class="api-pkg-head"><h2>serve <small>moonbitstack/moondash/serve · 17 declarations</small></h2><span class="api-pkg-meta">DashApp state store, callback dispatch, moonpug shell and moonapi / moonasgi routes.</span></div>
+  <div class="api-pkg-head"><h2>serve <small>moonbitstack/moondash/serve · 40 declarations</small></h2><span class="api-pkg-meta">DashApp state store, callback dispatch, moonpug shell and moonapi / moonasgi routes.</span></div>
+  <div class="api-section-title">Values</div>
+<article class="api-entry" id="api-serve-format-sse-response" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">format_sse_response</span></div>
+  <pre class="api-sig">pub fn format_sse_response(ArrayView[StreamEvent]) -&gt; String</pre>
+  <div class="api-doc"><p>Encode a slice of stream events into one <code>text/event-stream</code> response body.</p></div>
+</article>
   <div class="api-section-title">Types and methods</div>
+<article class="api-entry" id="api-serve-cancelflag" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">CancelFlag</span></div>
+  <pre class="api-sig">pub struct CancelFlag {
+cancelled : @ref.Ref[Bool]
+reason_text : @ref.Ref[String]
+}</pre>
+  <div class="api-doc"><p>Cooperative cancellation flag shared between a caller and a streaming job.</p></div>
+</article>
+<article class="api-entry" id="api-serve-cancelflag-cancel" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CancelFlag::cancel</span></div>
+  <pre class="api-sig">pub fn CancelFlag::cancel(Self, reason? : String) -&gt; Unit</pre>
+  <div class="api-doc"><p>Signal cancellation with an optional human-readable reason.</p></div>
+</article>
+<article class="api-entry" id="api-serve-cancelflag-is-cancelled" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CancelFlag::is_cancelled</span></div>
+  <pre class="api-sig">pub fn CancelFlag::is_cancelled(Self) -&gt; Bool</pre>
+  <div class="api-doc"><p>Return whether cancellation has been requested.</p></div>
+</article>
+<article class="api-entry" id="api-serve-cancelflag-new" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CancelFlag::new</span></div>
+  <pre class="api-sig">pub fn CancelFlag::new() -&gt; Self</pre>
+  <div class="api-doc"><p>Create an active (non-cancelled) cancellation flag.</p></div>
+</article>
+<article class="api-entry" id="api-serve-cancelflag-reason" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CancelFlag::reason</span></div>
+  <pre class="api-sig">pub fn CancelFlag::reason(Self) -&gt; String</pre>
+  <div class="api-doc"><p>Return the cancellation reason recorded when <code>cancel</code> was called.</p></div>
+</article>
+<article class="api-entry" id="api-serve-cancelflag-reset" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">CancelFlag::reset</span></div>
+  <pre class="api-sig">pub fn CancelFlag::reset(Self) -&gt; Unit</pre>
+  <div class="api-doc"><p>Clear the cancellation state so the flag can be reused.</p></div>
+</article>
 <article class="api-entry" id="api-serve-dashapp" data-api-entry data-api-pkg="serve">
   <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">DashApp</span></div>
   <pre class="api-sig">pub struct DashApp {
@@ -747,6 +786,11 @@ config : @moonbitstack/moondash/spec.DashConfig
   <pre class="api-sig">pub fn DashApp::render_shell(Self) -&gt; String raise @moonbitstack/moondash/spec.Refused</pre>
   <div class="api-doc"><p>Render the dashboard HTML shell with the title and layout JSON interpolated through <code>moonpug</code>. Raises <code>Refused::InvalidSchema</code> if rendering fails.</p></div>
 </article>
+<article class="api-entry" id="api-serve-dashapp-run-stream-job" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DashApp::run_stream_job</span></div>
+  <pre class="api-sig">pub fn DashApp::run_stream_job(Self, String, String, Int32, DeltaStream, (Int32, CancelFlag) -&gt; Array[@moonbitstack/moondash/spec.DeltaPatch]) -&gt; Bool</pre>
+  <div class="api-doc"><p>Run a cancellable multi-step background job, applying emitted <code>SetProp</code> patches to <code>session_id</code> and pushing progress + delta events onto <code>stream</code>. Returns <code>true</code> when all steps complete, or <code>false</code> when cancelled.</p></div>
+</article>
 <article class="api-entry" id="api-serve-dashapp-set-prop" data-api-entry data-api-pkg="serve">
   <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DashApp::set_prop</span></div>
   <pre class="api-sig">pub fn DashApp::set_prop(Self, @moonbitstack/moondash/spec.PropRef, @json.Json) -&gt; Unit</pre>
@@ -757,6 +801,11 @@ config : @moonbitstack/moondash/spec.DashConfig
   <pre class="api-sig">pub fn DashApp::set_session_prop(Self, String, @moonbitstack/moondash/spec.PropRef, @json.Json) -&gt; Unit</pre>
   <div class="api-doc"><p>Store a property value inside an explicit session namespace.</p></div>
 </article>
+<article class="api-entry" id="api-serve-dashapp-stream-update" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DashApp::stream_update</span></div>
+  <pre class="api-sig">pub fn DashApp::stream_update(Self, String, @moonbitstack/moondash/spec.PropRef, @json.Json, DeltaStream, is_initial? : Bool, coalesce? : Bool) -&gt; Array[@moonbitstack/moondash/spec.DeltaPatch] raise @moonbitstack/moondash/spec.Refused</pre>
+  <div class="api-doc"><p>Dispatch a reactive update within <code>session_id</code> and push every resulting <code>DeltaPatch</code> onto <code>stream</code>. Returns <code>[]</code> after emitting <code>"cancelled"</code> if the stream token is already cancelled.</p></div>
+</article>
 <article class="api-entry" id="api-serve-dashapp-to-api" data-api-entry data-api-pkg="serve">
   <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DashApp::to_api</span></div>
   <pre class="api-sig">pub fn DashApp::to_api(Self) -&gt; @moonapi.App</pre>
@@ -766,6 +815,62 @@ config : @moonbitstack/moondash/spec.DashConfig
   <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DashApp::to_asgi</span></div>
   <pre class="api-sig">pub fn DashApp::to_asgi(Self) -&gt; async (@moonbitstack/moonasgi/spec.Scope, async () -&gt; @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -&gt; Unit) -&gt; Unit</pre>
   <div class="api-doc"><p>Adapt the dashboard's <code>moonapi</code> routes to an ASGI application for <code>moonasgi</code>.</p></div>
+</article>
+<article class="api-entry" id="api-serve-dashapp-to-stream-api" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DashApp::to_stream_api</span></div>
+  <pre class="api-sig">pub fn DashApp::to_stream_api(Self) -&gt; @moonapi.App</pre>
+  <div class="api-doc"><p>Build a <code>moonapi</code> app containing the standard dashboard routes plus <code>POST /_dash-stream-update</code> returning <code>text/event-stream</code> delta frames.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">DeltaStream</span></div>
+  <pre class="api-sig">pub struct DeltaStream {
+session_id : String
+mut next_seq : Int32
+events : Array[StreamEvent]
+token : CancelFlag
+max_events : Int32
+}</pre>
+  <div class="api-doc"><p>Session-scoped bounded delta event stream supporting cooperative cancellation.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-cancel" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::cancel</span></div>
+  <pre class="api-sig">pub fn DeltaStream::cancel(Self, reason? : String) -&gt; StreamEvent</pre>
+  <div class="api-doc"><p>Trip the cancellation flag and emit a terminal <code>"cancelled"</code> event.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-drain-sse" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::drain_sse</span></div>
+  <pre class="api-sig">pub fn DeltaStream::drain_sse(Self) -&gt; String</pre>
+  <div class="api-doc"><p>Encode all buffered events as SSE frames and clear the buffer.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-finish" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::finish</span></div>
+  <pre class="api-sig">pub fn DeltaStream::finish(Self, status? : String) -&gt; StreamEvent</pre>
+  <div class="api-doc"><p>Emit a terminal <code>"done"</code> event carrying a status label.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-is-cancelled" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::is_cancelled</span></div>
+  <pre class="api-sig">pub fn DeltaStream::is_cancelled(Self) -&gt; Bool</pre>
+  <div class="api-doc"><p>Return whether the underlying cancellation flag has been tripped.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-new" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::new</span></div>
+  <pre class="api-sig">pub fn DeltaStream::new(session_id? : String, token? : CancelFlag, max_events? : Int32) -&gt; Self</pre>
+  <div class="api-doc"><p>Create a new stream bound to a session id and optional cancellation token.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-push-event" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::push_event</span></div>
+  <pre class="api-sig">pub fn DeltaStream::push_event(Self, String, @json.Json) -&gt; StreamEvent?</pre>
+  <div class="api-doc"><p>Push a named JSON event if the stream has not been cancelled.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-push-patch" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::push_patch</span></div>
+  <pre class="api-sig">pub fn DeltaStream::push_patch(Self, @moonbitstack/moondash/spec.DeltaPatch) -&gt; StreamEvent?</pre>
+  <div class="api-doc"><p>Push a <code>DeltaPatch</code> onto the stream if active.</p></div>
+</article>
+<article class="api-entry" id="api-serve-deltastream-push-progress" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">DeltaStream::push_progress</span></div>
+  <pre class="api-sig">pub fn DeltaStream::push_progress(Self, String, Int32, Int32, message? : String) -&gt; StreamEvent?</pre>
+  <div class="api-doc"><p>Push a structured progress update event if active.</p></div>
 </article>
 <article class="api-entry" id="api-serve-memorysessionstore" data-api-entry data-api-pkg="serve">
   <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">MemorySessionStore</span></div>
@@ -783,6 +888,30 @@ sessions : Map[String, Map[String, @json.Json]]
   <div class="api-entry-head"><span class="api-kind kind-impl">impl</span><span class="api-name">SessionStore for MemorySessionStore</span></div>
   <pre class="api-sig">pub impl SessionStore for MemorySessionStore</pre>
   <div class="api-doc"><p>Trait implementation exposed by this package.</p></div>
+</article>
+<article class="api-entry" id="api-serve-streamevent" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">StreamEvent</span></div>
+  <pre class="api-sig">pub(all) struct StreamEvent {
+id : String
+event : String
+data : @json.Json
+}</pre>
+  <div class="api-doc"><p>One Server-Sent Event frame carrying a dashboard delta, progress, or status payload.</p></div>
+</article>
+<article class="api-entry" id="api-serve-streamevent-from-patch" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">StreamEvent::from_patch</span></div>
+  <pre class="api-sig">pub fn StreamEvent::from_patch(@moonbitstack/moondash/spec.DeltaPatch, id? : String) -&gt; Self</pre>
+  <div class="api-doc"><p>Wrap a <code>DeltaPatch</code> as a <code>"delta"</code> SSE event.</p></div>
+</article>
+<article class="api-entry" id="api-serve-streamevent-new" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">StreamEvent::new</span></div>
+  <pre class="api-sig">pub fn StreamEvent::new(String, @json.Json, id? : String) -&gt; Self</pre>
+  <div class="api-doc"><p>Construct a <code>StreamEvent</code>.</p></div>
+</article>
+<article class="api-entry" id="api-serve-streamevent-to-sse" data-api-entry data-api-pkg="serve">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">StreamEvent::to_sse</span></div>
+  <pre class="api-sig">pub fn StreamEvent::to_sse(Self) -&gt; String</pre>
+  <div class="api-doc"><p>Format the event as a W3C <code>text/event-stream</code> block terminated by a blank line.</p></div>
 </article>
   <div class="api-section-title">Traits</div>
 <article class="api-entry" id="api-serve-sessionstore" data-api-entry data-api-pkg="serve">
@@ -1183,12 +1312,70 @@ latency_ms : Int32
 </article>
 </section>
 <section class="api-pkg" id="pkg-web">
-  <div class="api-pkg-head"><h2>web <small>moonbitstack/moondash/web · 1 declarations</small></h2><span class="api-pkg-meta">JS-target mount_dashboard presenting nodes to moonpane HTML and Canvas backends.</span></div>
+  <div class="api-pkg-head"><h2>web <small>moonbitstack/moondash/web · 11 declarations</small></h2><span class="api-pkg-meta">JS-target mount_dashboard presenting nodes to moonpane HTML and Canvas backends.</span></div>
   <div class="api-section-title">Values</div>
 <article class="api-entry" id="api-web-mount-dashboard" data-api-entry data-api-pkg="web">
   <div class="api-entry-head"><span class="api-kind kind-function">fn</span><span class="api-name">mount_dashboard</span></div>
   <pre class="api-sig">pub fn mount_dashboard(ArrayView[@spec.Node], title? : String, width? : Double, height? : Double) -&gt; (String, Array[@surf.CanvasOp]) raise</pre>
   <div class="api-doc"><p>Mount a Dash node tree onto <code>moonpane</code> HTML and Canvas backends on the JS target, returning the last HTML fragment and the Canvas draw operations.</p></div>
+</article>
+  <div class="api-section-title">Types and methods</div>
+<article class="api-entry" id="api-web-wasmdashruntime" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-type">type</span><span class="api-name">WasmDashRuntime</span></div>
+  <pre class="api-sig">pub struct WasmDashRuntime {
+title : String
+layout : Array[@spec.Node]
+graph : @spec.CallbackGraph
+props : Map[String, @json.Json]
+width : Double
+height : Double
+}</pre>
+  <div class="api-doc"><p>Browser-side interactive dashboard runtime executing a glitch-free <code>CallbackGraph</code> and local property store without a backend server.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-callback" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::callback</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::callback(Self, @spec.CallbackDef) -&gt; Unit raise @spec.Refused</pre>
+  <div class="api-doc"><p>Register a callback in the local graph, enforcing duplicate-output rules and acyclicity.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-dispatch" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::dispatch</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::dispatch(Self, @spec.PropRef, @json.Json, is_initial? : Bool, coalesce? : Bool) -&gt; Array[@spec.DeltaPatch] raise @spec.Refused</pre>
+  <div class="api-doc"><p>Dispatch a property change locally using the glitch-free bipartite Kahn plan. Diamond joins execute once after all reachable upstream callbacks.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-encode-hash-state" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::encode_hash_state</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::encode_hash_state(Self) -&gt; String</pre>
+  <div class="api-doc"><p>Serialize the runtime's local state map into a shareable URL hash fragment formatted as <code>#state=&lt;percent-encoded JSON&gt;</code>.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-export-static-html" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::export_static_html</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::export_static_html(Self) -&gt; String raise</pre>
+  <div class="api-doc"><p>Render a self-contained offline static HTML page containing the mounted dashboard fragment, serialized layout, and initial state snapshot.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-get-prop" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::get_prop</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::get_prop(Self, @spec.PropRef) -&gt; @json.Json</pre>
+  <div class="api-doc"><p>Read a property value from local state, returning JSON <code>null</code> when unset.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-mount" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::mount</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::mount(Self) -&gt; (String, Array[@surf.CanvasOp]) raise</pre>
+  <div class="api-doc"><p>Render the current layout onto <code>moonpane</code> HTML and Canvas backends.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-new" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::new</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::new(title? : String, layout? : Array[@spec.Node], width? : Double, height? : Double) -&gt; Self</pre>
+  <div class="api-doc"><p>Create a zero-backend browser runtime for the given layout and viewport.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-restore-hash-state" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::restore_hash_state</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::restore_hash_state(Self, String) -&gt; Int32 raise @spec.Refused</pre>
+  <div class="api-doc"><p>Restore property values from a <code>#state=&lt;encoded JSON&gt;</code> URL hash fragment. Returns the number of restored property entries.</p></div>
+</article>
+<article class="api-entry" id="api-web-wasmdashruntime-set-prop" data-api-entry data-api-pkg="web">
+  <div class="api-entry-head"><span class="api-kind kind-method">method</span><span class="api-name">WasmDashRuntime::set_prop</span></div>
+  <pre class="api-sig">pub fn WasmDashRuntime::set_prop(Self, @spec.PropRef, @json.Json) -&gt; Unit</pre>
+  <div class="api-doc"><p>Store a property value in the runtime's local state map.</p></div>
 </article>
 </section>
 <section class="api-pkg" id="pkg-laws">

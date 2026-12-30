@@ -2,6 +2,7 @@
 package "moonbitstack/moondash/web"
 
 import {
+  "moonbitlang/core/json",
   "moonbitstack/moondash/spec",
   "moonbitstack/moonpane/surf",
 }
@@ -12,6 +13,23 @@ pub fn mount_dashboard(ArrayView[@spec.Node], title? : String, width? : Double, 
 // Errors
 
 // Types and methods
+pub struct WasmDashRuntime {
+  title : String
+  layout : Array[@spec.Node]
+  graph : @spec.CallbackGraph
+  props : Map[String, @json.Json]
+  width : Double
+  height : Double
+}
+pub fn WasmDashRuntime::callback(Self, @spec.CallbackDef) -> Unit raise @spec.Refused
+pub fn WasmDashRuntime::dispatch(Self, @spec.PropRef, @json.Json, is_initial? : Bool, coalesce? : Bool) -> Array[@spec.DeltaPatch] raise @spec.Refused
+pub fn WasmDashRuntime::encode_hash_state(Self) -> String
+pub fn WasmDashRuntime::export_static_html(Self) -> String raise
+pub fn WasmDashRuntime::get_prop(Self, @spec.PropRef) -> @json.Json
+pub fn WasmDashRuntime::mount(Self) -> (String, Array[@surf.CanvasOp]) raise
+pub fn WasmDashRuntime::new(title? : String, layout? : Array[@spec.Node], width? : Double, height? : Double) -> Self
+pub fn WasmDashRuntime::restore_hash_state(Self, String) -> Int32 raise @spec.Refused
+pub fn WasmDashRuntime::set_prop(Self, @spec.PropRef, @json.Json) -> Unit
 
 // Type aliases
 

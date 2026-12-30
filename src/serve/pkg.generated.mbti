@@ -2,15 +2,28 @@
 package "moonbitstack/moondash/serve"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitlang/core/ref",
   "moonbitstack/moonapi",
 }
 
 // Values
+pub fn format_sse_response(ArrayView[StreamEvent]) -> String
 
 // Errors
 
 // Types and methods
+pub struct CancelFlag {
+  cancelled : @ref.Ref[Bool]
+  reason_text : @ref.Ref[String]
+}
+pub fn CancelFlag::cancel(Self, reason? : String) -> Unit
+pub fn CancelFlag::is_cancelled(Self) -> Bool
+pub fn CancelFlag::new() -> Self
+pub fn CancelFlag::reason(Self) -> String
+pub fn CancelFlag::reset(Self) -> Unit
+
 pub struct DashApp {
   title : String
   layout : Array[@moonbitstack/moondash/spec.Node]
@@ -26,16 +39,45 @@ pub fn DashApp::get_prop(Self, @moonbitstack/moondash/spec.PropRef) -> @json.Jso
 pub fn DashApp::get_session_prop(Self, String, @moonbitstack/moondash/spec.PropRef) -> @json.Json
 pub fn DashApp::new(title? : String, layout? : Array[@moonbitstack/moondash/spec.Node], store? : &SessionStore, config? : @moonbitstack/moondash/spec.DashConfig) -> Self
 pub fn DashApp::render_shell(Self) -> String raise @moonbitstack/moondash/spec.Refused
+pub fn DashApp::run_stream_job(Self, String, String, Int32, DeltaStream, (Int32, CancelFlag) -> Array[@moonbitstack/moondash/spec.DeltaPatch]) -> Bool
 pub fn DashApp::set_prop(Self, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Unit
 pub fn DashApp::set_session_prop(Self, String, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Unit
+pub fn DashApp::stream_update(Self, String, @moonbitstack/moondash/spec.PropRef, @json.Json, DeltaStream, is_initial? : Bool, coalesce? : Bool) -> Array[@moonbitstack/moondash/spec.DeltaPatch] raise @moonbitstack/moondash/spec.Refused
 pub fn DashApp::to_api(Self) -> @moonapi.App
 pub fn DashApp::to_asgi(Self) -> async (@moonbitstack/moonasgi/spec.Scope, async () -> @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -> Unit) -> Unit
+pub fn DashApp::to_stream_api(Self) -> @moonapi.App
+
+pub struct DeltaStream {
+  session_id : String
+  mut next_seq : Int32
+  events : Array[StreamEvent]
+  token : CancelFlag
+  max_events : Int32
+}
+pub fn DeltaStream::cancel(Self, reason? : String) -> StreamEvent
+pub fn DeltaStream::drain_sse(Self) -> String
+pub fn DeltaStream::finish(Self, status? : String) -> StreamEvent
+pub fn DeltaStream::is_cancelled(Self) -> Bool
+pub fn DeltaStream::new(session_id? : String, token? : CancelFlag, max_events? : Int32) -> Self
+pub fn DeltaStream::push_event(Self, String, @json.Json) -> StreamEvent?
+pub fn DeltaStream::push_patch(Self, @moonbitstack/moondash/spec.DeltaPatch) -> StreamEvent?
+pub fn DeltaStream::push_progress(Self, String, Int32, Int32, message? : String) -> StreamEvent?
 
 pub struct MemorySessionStore {
   sessions : Map[String, Map[String, @json.Json]]
 }
 pub fn MemorySessionStore::new() -> Self
 pub impl SessionStore for MemorySessionStore
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct StreamEvent {
+  id : String
+  event : String
+  data : @json.Json
+}
+pub fn StreamEvent::from_patch(@moonbitstack/moondash/spec.DeltaPatch, id? : String) -> Self
+pub fn StreamEvent::new(String, @json.Json, id? : String) -> Self
+pub fn StreamEvent::to_sse(Self) -> String
 
 // Type aliases
 

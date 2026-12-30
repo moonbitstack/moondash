@@ -1,8 +1,14 @@
 supported_targets = "js"
 
 import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
   "moonbitstack/moondash/spec",
   "moonbitstack/moondash/viz",
   "moonbitstack/moonpane/surf" @pane_surf,
   "moonbitstack/moonsurf/spec" @surf_spec,
 }
+
+import {
+  "moonbitstack/moondash/spec",
+} for "test"

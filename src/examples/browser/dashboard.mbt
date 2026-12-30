@@ -631,7 +631,7 @@ pub fn dispatch_json(
   prop : String,
   value_json : String,
 ) -> String {
-  let value = @moonjson.loads(value_json, @moonjson.strict) catch {
+  let value = @moonjson.loads(value_json, flavor=@moonjson.strict) catch {
     _ => @json.Json::null()
   }
   let trigger = @moondash.input(component_id, prop)

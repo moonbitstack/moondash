@@ -322,7 +322,7 @@ pub fn DashApp::to_stream_api(self : DashApp) -> @moonapi.App {
   app.post("/_dash-stream-update", fn(ctx) {
     let body = @moonjson.loads(
       ctx.request.body.to_unchecked_string(),
-      @moonjson.strict,
+      flavor=@moonjson.strict,
     ) catch {
       _ => return @moonapi.text(400, "invalid json")
     }

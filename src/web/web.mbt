@@ -285,7 +285,7 @@ pub fn WasmDashRuntime::restore_hash_state(
       raise @spec.Refused::InvalidSchema("hash state must start with #state=")
   }
   let decoded = percent_decode(payload)
-  let parsed = @moonjson.loads(decoded, @moonjson.strict) catch {
+  let parsed = @moonjson.loads(decoded, flavor=@moonjson.strict) catch {
     _ => raise @spec.Refused::InvalidSchema("invalid json in hash state")
   }
   guard parsed is Object(m) else {

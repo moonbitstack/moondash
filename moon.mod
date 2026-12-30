@@ -28,14 +28,14 @@ keywords = [
 description = "Declarative reactive callback dashboard framework for MoonBit over moonapi, moonplot, moondata, moonegui, and moonpane."
 
 import {
-  "moonbitstack/moonapi@0.25.1",
-  "moonbitstack/moonasgi@0.15.4",
+  "moonbitstack/moonapi@0.26.1",
+  "moonbitstack/moonasgi@0.16.1",
   "moonbitstack/moonast@0.6.0",
-  "moonbitstack/moonjson@0.7.0",
+  "moonbitstack/moonjson@0.8.0",
   "moonbitstack/moonmodel@0.5.0",
   "moonbitstack/moonpug@0.7.0",
-  "moonbitstack/moonplot@0.2.6",
-  "moonbitstack/moondata@0.3.4",
+  "moonbitstack/moonplot@0.3.2",
+  "moonbitstack/moondata@0.4.0",
   "moonbitstack/moonegui@0.7.0",
   "moonbitstack/moonpane@0.6.0",
   "moonbitstack/moonsurf@0.3.0",

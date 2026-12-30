@@ -54,3 +54,27 @@ test "datatable virtual viewport, multi-column sort, brush filter, and cow edit"
   assert_eq(id, "sales-tbl")
   assert_eq(rows.length(), 5)
 }
+
+///|
+test "datatable column filters, csv export and json export" {
+  let df = @col.DataFrame::new([
+    @col.Series::from_str("region", ["north", "south", "east"]),
+    @col.Series::from_f64("revenue", [10.0, 25.0, 40.0]),
+  ])
+  let dt = @table.DataTable::new(df)
+  let eq_res = dt.apply_filter(
+    @table.ColFilter::EqStr(column="region", value="south"),
+  )
+  assert_eq(eq_res.height(), 1)
+  let in_res = dt.apply_filters([
+    @table.ColFilter::InSet(column="region", values=["north", "east"]),
+    @table.ColFilter::Range(column="revenue", low=20.0, high=50.0),
+  ])
+  assert_eq(in_res.height(), 1)
+  assert_eq(in_res.to_frame().column("region").get(0), @col.Scalar::Str("east"))
+  let csv = in_res.export_csv()
+  assert_true(csv.contains("region,revenue"))
+  assert_true(csv.contains("east,40"))
+  let js = in_res.export_json()
+  assert_true(js is @json.Json::Array(items) && items.length() == 1)
+}

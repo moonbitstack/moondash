@@ -8,15 +8,23 @@ import {
 }
 
 // Values
-pub fn chat_box(String, ArrayView[ChatMessage]) -> Node
+pub fn coalesce_patches(ArrayView[DeltaPatch]) -> Array[DeltaPatch]
+
+pub fn consume_budget(Int32, Int32) -> Int32?
 
 pub fn from_widget(&DashWidget) -> Node
 
-pub fn image_annot(String, String, ArrayView[String]) -> Node
-
 pub fn input(String, String) -> PropRef
 
+pub fn interval_node(String, interval_ms? : Int32, disabled? : Bool, ticks? : Int32) -> Node
+
+pub fn location_node(String, pathname? : String, search? : String, hash? : String) -> Node
+
+pub fn match_route(String, String) -> Map[String, String]?
+
 pub fn matches_pattern(String, String) -> Bool
+
+pub fn matches_wildcard(CompositeId, CompositeId, Wildcard) -> Bool
 
 pub fn node_schema() -> @moonmodel.Model
 
@@ -24,42 +32,90 @@ pub fn output(String, String) -> PropRef
 
 pub fn pattern_id(String, Int32) -> String
 
-pub fn spectrogram_card(String, Int32, ArrayView[Double]) -> Node
+pub fn resolve_matching_ids(ArrayView[CompositeId], CompositeId, Wildcard) -> Array[CompositeId]
 
 pub fn state(String, String) -> PropRef
+
+pub fn store_node(String, kind? : StoreKind, data? : @json.Json) -> Node
 
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
   Cycle(String)
+  DuplicateOutput(String)
   UnknownComponent(String)
   InvalidSchema(String)
+  LimitExceeded(String)
 }
 pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CallbackCtx {
+  triggered_id : String
+  prevent_initial : Bool
+}
+pub fn CallbackCtx::new(PropRef, prevent_initial? : Bool) -> Self
+
 pub struct CallbackDef {
   id : String
   inputs : Array[PropRef]
   outputs : Array[PropRef]
   states : Array[PropRef]
+  allow_duplicate : Bool
+  prevent_initial_call : Bool
   handler : (Array[@json.Json], Array[@json.Json]) -> Array[DeltaPatch]
 }
-pub fn CallbackDef::new(String, Array[PropRef], Array[PropRef], (Array[@json.Json], Array[@json.Json]) -> Array[DeltaPatch], states? : Array[PropRef]) -> Self
+pub fn CallbackDef::new(String, Array[PropRef], Array[PropRef], (Array[@json.Json], Array[@json.Json]) -> Array[DeltaPatch], states? : Array[PropRef], allow_duplicate? : Bool, prevent_initial_call? : Bool) -> Self
 
 pub struct CallbackGraph {
   callbacks : Array[CallbackDef]
+  client_callbacks : Array[ClientCallback]
 }
 pub fn CallbackGraph::affected_order(Self, PropRef) -> Array[String] raise Refused
 pub fn CallbackGraph::new() -> Self
+pub fn CallbackGraph::plan_callbacks(Self, PropRef, is_initial? : Bool) -> Array[CallbackDef] raise Refused
 pub fn CallbackGraph::register(Self, CallbackDef) -> Unit raise Refused
+pub fn CallbackGraph::register_client(Self, ClientCallback) -> Unit
 pub fn CallbackGraph::validate_acyclic(Self) -> Unit raise Refused
+pub fn CallbackGraph::validate_outputs(Self) -> Unit raise Refused
+
+pub struct Cell[T] {
+  id : String
+  mut value : T
+  mut version : Int32
+  observers : Array[() -> Unit]
+}
+pub fn[T] Cell::get(Self[T]) -> T
+pub fn[T] Cell::new(String, T) -> Self[T]
+pub fn[T] Cell::set(Self[T], T) -> Unit
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
-pub(all) struct ChatMessage {
-  role : String
-  content : String
+pub(all) struct ClientCallback {
+  id : String
+  inputs : Array[PropRef]
+  outputs : Array[PropRef]
+  body : String
 }
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct CompositeId {
+  kind : String
+  index : Int32
+  group : String
+}
+pub fn CompositeId::key(Self) -> String
+pub fn CompositeId::new(String, Int32, group? : String) -> Self
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct DashConfig {
+  limits : Limits
+  debounce_ms : Int32
+  throttle_ms : Int32
+  strict_duplicate_outputs : Bool
+}
+pub fn DashConfig::default() -> Self
+pub fn DashConfig::with_limits(Self, Limits) -> Self
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum DeltaPatch {
@@ -67,6 +123,31 @@ pub(all) enum DeltaPatch {
   ReplaceNode(id~ : String, node~ : Node)
   NoUpdate
 }
+
+pub struct Derived[T] {
+  id : String
+  mut dirty : Bool
+  mut cached : T?
+  mut evals : Int32
+  compute : () -> T
+}
+pub fn[T] Derived::eval_count(Self[T]) -> Int32
+pub fn[T] Derived::get(Self[T]) -> T
+pub fn[T] Derived::is_dirty(Self[T]) -> Bool
+pub fn[A, T] Derived::of(String, Cell[A], (A) -> T) -> Self[T]
+pub fn[A, B, T] Derived::of2(String, Cell[A], Cell[B], (A, B) -> T) -> Self[T]
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Limits {
+  max_depth : Int32
+  max_callbacks : Int32
+  max_patch_bytes : Int32
+  max_sessions : Int32
+}
+pub fn Limits::check_callbacks(Self, Int32) -> Unit raise Refused
+pub fn Limits::check_depth(Self, Int32) -> Unit raise Refused
+pub fn Limits::check_patch_bytes(Self, Int32) -> Unit raise Refused
+pub fn Limits::default() -> Self
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum Node {
@@ -89,6 +170,20 @@ pub(all) struct PropRef {
   prop : String
 }
 pub fn PropRef::key(Self) -> String
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum StoreKind {
+  Memory
+  Session
+  Local
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Wildcard {
+  All
+  Match
+  AllSmaller
+}
 
 // Type aliases
 

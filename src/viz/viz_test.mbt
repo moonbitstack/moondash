@@ -44,3 +44,13 @@ test "egui dashboard renders every declarative node kind" {
   let frame = @viz.render_egui_dashboard(nodes, title="All Nodes")
   assert_true(frame.draw.length() > 0)
 }
+
+///|
+test "cross_filter_table links moonplot brush event to datatable" {
+  let df = @moondata.read_csv("x,y\n1,10\n5,25\n9,40\n")
+  let dt = @table.DataTable::new(df)
+  let ev = @viz.BrushEvent::rect("scatter", "x", 2.0, 8.0, "y", 20.0, 30.0)
+  let out = @viz.cross_filter_table(dt, ev)
+  assert_eq(out.height(), 1)
+  assert_eq(out.to_frame().column("x").get(0).as_f64(), Some(5.0))
+}

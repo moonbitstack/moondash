@@ -1,4 +1,5 @@
 import {
+  "moonbitstack/moondash/ai",
   "moonbitstack/moondash/serve",
   "moonbitstack/moondash/spec",
   "moonbitstack/moondash/viz",

@@ -1,39 +1,4 @@
 ///|
-/// Render a `moonplot` Grammar Plot to SVG and wrap it as a declarative
-/// `Graph` node with the given `id` and optional dimensions.
-pub fn plot_to_node(
-  id : String,
-  plot : @grammar.Plot,
-  width~ : Double = 640.0,
-  height~ : Double = 360.0,
-) -> @spec.Node {
-  @spec.Node::Graph(id~, svg=@moonplot.svg(plot, width~, height~))
-}
-
-///|
-/// Convert a `moondata` DataFrame slice into a declarative `Table` node,
-/// keeping at most `max_rows` rows (default 50) and rendering each cell with
-/// `Scalar::to_display`.
-pub fn dataframe_to_table(
-  id : String,
-  df : @moondata.DataFrame,
-  max_rows~ : Int32 = 50,
-) -> @spec.Node {
-  let cols = df.column_names()
-  let series = df.columns()
-  let n_rows = if df.height() < max_rows { df.height() } else { max_rows }
-  let rows : Array[Array[String]] = []
-  for r = 0; r < n_rows; r = r + 1 {
-    let row : Array[String] = []
-    for s in series {
-      row.push(s.get(r).to_display())
-    }
-    rows.push(row)
-  }
-  @spec.Node::Table(id~, columns=cols, rows~)
-}
-
-///|
 fn draw_dash_node(ui : @egui_ctx.Ui, node : @spec.Node) -> Unit {
   match node {
     Container(children~, ..) =>
@@ -74,8 +39,7 @@ fn draw_dash_node(ui : @egui_ctx.Ui, node : @spec.Node) -> Unit {
 }
 
 ///|
-/// Render a tree of Dash nodes into a `moonsurf` Frame via `moonegui`,
-/// sizing the virtual viewport with `width` and `height`.
+/// Render a tree of Dash nodes into a `moonsurf` Frame via `moonegui`.
 pub fn render_egui_dashboard(
   nodes : ArrayView[@spec.Node],
   title~ : String = "moondash",

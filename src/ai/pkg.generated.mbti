@@ -9,19 +9,39 @@ import {
 }
 
 // Values
+pub fn append_reasoning_patch(String, String) -> @spec.DeltaPatch
+
 pub fn append_token_patch(String, String) -> @spec.DeltaPatch
 
-pub fn audio_wave(String, Int32, ArrayView[Double], sel_start_s? : Double, sel_end_s? : Double) -> @spec.Node
+pub fn approval_card(String, String, String, status? : String) -> @spec.Node
+
+pub fn audio_wave(String, Int32, ArrayView[Double], sel_start_s? : Double, sel_end_s? : Double, cursor_s? : Double) -> @spec.Node
 
 pub fn chat_box(String, ArrayView[AgentTurn], streaming? : Bool) -> @spec.Node
 
 pub fn denormalize_bbox(BBox, Int32, Int32) -> PixelBox
 
-pub fn image_canvas(String, String, boxes? : Array[BBox], masks? : Array[Array[(Double, Double)]]) -> @spec.Node
+pub fn denormalize_point(PointPrompt, Int32, Int32) -> PixelPoint
+
+pub fn diff_lines(String, String) -> Array[DiffOp]
+
+pub fn diff_view(String, String, String, unified? : Bool) -> @spec.Node
+
+pub fn image_annot(String, String, ArrayView[String]) -> @spec.Node
+
+pub fn image_canvas(String, String, boxes? : Array[BBox], masks? : Array[Array[(Double, Double)]], points? : Array[PointPrompt]) -> @spec.Node
+
+pub fn message_box(String, ArrayView[ChatMessage]) -> @spec.Node
+
+pub fn metric_card(String, String, String, delta_pct? : Double, tone? : String, spark? : Array[Double]) -> @spec.Node
 
 pub fn model_form(String, @moonmodel.Model) -> @spec.Node
 
+pub fn spectrogram_card(String, Int32, ArrayView[Double]) -> @spec.Node
+
 pub fn trace_card(String, String, Map[String, Double], tools? : Array[ToolCallCard]) -> @spec.Node
+
+pub fn validate_field(@moonmodel.Field, @json.Json) -> String?
 
 // Errors
 
@@ -32,8 +52,9 @@ pub(all) struct AgentTurn {
   content : String
   reasoning : String?
   tools : Array[ToolCallCard]
+  citations : Array[Citation]
 }
-pub fn AgentTurn::new(String, String, reasoning? : String, tools? : Array[ToolCallCard]) -> Self
+pub fn AgentTurn::new(String, String, reasoning? : String, tools? : Array[ToolCallCard], citations? : Array[Citation]) -> Self
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BBox {
@@ -45,6 +66,26 @@ pub(all) struct BBox {
   score : Double
 }
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ChatMessage {
+  role : String
+  content : String
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Citation {
+  source : String
+  snippet : String
+  score : Double
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum DiffOp {
+  Keep(String)
+  Add(String)
+  Remove(String)
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct PixelBox {
   label : String
@@ -52,6 +93,20 @@ pub(all) struct PixelBox {
   y : Int32
   w : Int32
   h : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PixelPoint {
+  x : Int32
+  y : Int32
+  positive : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct PointPrompt {
+  x : Double
+  y : Double
+  positive : Bool
 }
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)

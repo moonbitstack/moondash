@@ -1,6 +1,8 @@
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moondata",
   "moonbitstack/moondash/spec",
+  "moonbitstack/moondash/table",
   "moonbitstack/moonegui/ctx" @egui_ctx,
   "moonbitstack/moonegui/surf" @egui_surf,
   "moonbitstack/moonegui/widget" @egui_widget,

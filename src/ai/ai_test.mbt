@@ -77,3 +77,35 @@ test "multimodal ai widgets, bbox denormalization, and model_form synthesis" {
   assert_true(children[1] is @spec.Node::Dropdown(value="small", ..))
   assert_true(children[2] is @spec.Node::InputBox(..))
 }
+
+///|
+test "diff_view, metric_card, approval_card, denormalize_point, validate_field" {
+  let ops = @ai.diff_lines("a\nb\nc", "a\nx\nc")
+  assert_true(ops.contains(@ai.DiffOp::Keep("a")))
+  assert_true(ops.contains(@ai.DiffOp::Remove("b")))
+  assert_true(ops.contains(@ai.DiffOp::Add("x")))
+  assert_eq(@ai.diff_view("d1", "a", "b").id(), "d1")
+  assert_eq(
+    @ai.metric_card("m1", "Loss", "0.12", delta_pct=-12.5, spark=[
+      0.3, 0.2, 0.12,
+    ]).id(),
+    "m1",
+  )
+  assert_eq(@ai.approval_card("ap1", "delete", "{}").id(), "ap1")
+  assert_eq(
+    @ai.append_reasoning_patch("c1", "step"),
+    @spec.DeltaPatch::SetProp(
+      target=@spec.output("c1", "reasoning_delta"),
+      value=@json.Json::string("step"),
+    ),
+  )
+  let px = @ai.denormalize_point({ x: 1.5, y: -0.2, positive: true, }, 100, 50)
+  assert_eq(px, { x: 99, y: 0, positive: true, })
+  let bounded = @moonmodel.Field::new(
+    "lr",
+    @moonmodel.Type::Real,
+    check=@moonmodel.Check::new(least=0.0, most=1.0),
+  )
+  assert_true(@ai.validate_field(bounded, @json.Json::number(0.5)) is None)
+  assert_true(@ai.validate_field(bounded, @json.Json::number(2.0)) is Some(_))
+}

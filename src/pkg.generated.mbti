@@ -2,16 +2,32 @@
 package "moonbitstack/moondash"
 
 import {
+  "moonbitlang/core/json",
+  "moonbitstack/moondash/ai",
   "moonbitstack/moondash/serve",
+  "moonbitstack/moondash/table",
+  "moonbitstack/moondash/viz",
   "moonbitstack/moondata/col",
   "moonbitstack/moonmodel",
   "moonbitstack/moonplot/grammar",
 }
 
 // Values
-pub fn chat_box(String, ArrayView[@moonbitstack/moondash/spec.ChatMessage]) -> @moonbitstack/moondash/spec.Node
+pub fn approval_card(String, String, String, status? : String) -> @moonbitstack/moondash/spec.Node
+
+pub fn brush_to_filters(@viz.BrushEvent) -> Array[@table.BrushFilter]
+
+pub fn chat_box(String, ArrayView[@ai.AgentTurn], streaming? : Bool) -> @moonbitstack/moondash/spec.Node
+
+pub fn coalesce_patches(ArrayView[@moonbitstack/moondash/spec.DeltaPatch]) -> Array[@moonbitstack/moondash/spec.DeltaPatch]
+
+pub fn consume_budget(Int32, Int32) -> Int32?
+
+pub fn cross_filter_table(@table.DataTable, @viz.BrushEvent) -> @table.DataTable raise
 
 pub fn dataframe_to_table(String, @col.DataFrame, max_rows? : Int32) -> @moonbitstack/moondash/spec.Node
+
+pub fn diff_view(String, String, String, unified? : Bool) -> @moonbitstack/moondash/spec.Node
 
 pub fn from_widget(&@moonbitstack/moondash/spec.DashWidget) -> @moonbitstack/moondash/spec.Node
 
@@ -19,7 +35,19 @@ pub fn image_annot(String, String, ArrayView[String]) -> @moonbitstack/moondash/
 
 pub fn input(String, String) -> @moonbitstack/moondash/spec.PropRef
 
+pub fn interval_node(String, interval_ms? : Int32, disabled? : Bool, ticks? : Int32) -> @moonbitstack/moondash/spec.Node
+
+pub fn location_node(String, pathname? : String, search? : String, hash? : String) -> @moonbitstack/moondash/spec.Node
+
+pub fn match_route(String, String) -> Map[String, String]?
+
 pub fn matches_pattern(String, String) -> Bool
+
+pub fn matches_wildcard(@moonbitstack/moondash/spec.CompositeId, @moonbitstack/moondash/spec.CompositeId, @moonbitstack/moondash/spec.Wildcard) -> Bool
+
+pub fn message_box(String, ArrayView[@ai.ChatMessage]) -> @moonbitstack/moondash/spec.Node
+
+pub fn metric_card(String, String, String, delta_pct? : Double, tone? : String, spark? : Array[Double]) -> @moonbitstack/moondash/spec.Node
 
 pub fn node_schema() -> @moonmodel.Model
 
@@ -31,24 +59,50 @@ pub fn plot_to_node(String, @grammar.Plot, width? : Double, height? : Double) ->
 
 pub fn render_egui_dashboard(ArrayView[@moonbitstack/moondash/spec.Node], title? : String, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
 
+pub fn resolve_matching_ids(ArrayView[@moonbitstack/moondash/spec.CompositeId], @moonbitstack/moondash/spec.CompositeId, @moonbitstack/moondash/spec.Wildcard) -> Array[@moonbitstack/moondash/spec.CompositeId]
+
 pub fn spectrogram_card(String, Int32, ArrayView[Double]) -> @moonbitstack/moondash/spec.Node
 
 pub fn state(String, String) -> @moonbitstack/moondash/spec.PropRef
+
+pub fn store_node(String, kind? : @moonbitstack/moondash/spec.StoreKind, data? : @json.Json) -> @moonbitstack/moondash/spec.Node
 
 // Errors
 
 // Types and methods
 
 // Type aliases
+pub using @ai {type AgentTurn}
+
+pub using @viz {type BrushEvent}
+
+pub using @moonbitstack/moondash/spec {type CallbackCtx}
+
 pub using @moonbitstack/moondash/spec {type CallbackDef}
 
 pub using @moonbitstack/moondash/spec {type CallbackGraph}
 
-pub using @moonbitstack/moondash/spec {type ChatMessage}
+pub using @moonbitstack/moondash/spec {type Cell}
+
+pub using @ai {type ChatMessage}
+
+pub using @moonbitstack/moondash/spec {type ClientCallback}
+
+pub using @moonbitstack/moondash/spec {type CompositeId}
 
 pub using @serve {type DashApp}
 
+pub using @moonbitstack/moondash/spec {type DashConfig}
+
 pub using @moonbitstack/moondash/spec {type DeltaPatch}
+
+pub using @moonbitstack/moondash/spec {type Derived}
+
+pub using @ai {type DiffOp}
+
+pub using @moonbitstack/moondash/spec {type Limits}
+
+pub using @serve {type MemorySessionStore}
 
 pub using @moonbitstack/moondash/spec {type Node}
 
@@ -56,6 +110,12 @@ pub using @moonbitstack/moondash/spec {type PropRef}
 
 pub using @moonbitstack/moondash/spec {type Refused}
 
+pub using @moonbitstack/moondash/spec {type StoreKind}
+
+pub using @moonbitstack/moondash/spec {type Wildcard}
+
 pub using @moonbitstack/moondash/spec {trait DashWidget}
+
+pub using @serve {trait SessionStore}
 
 // Traits

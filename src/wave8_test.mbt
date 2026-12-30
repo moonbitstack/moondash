@@ -1,6 +1,6 @@
 ///|
 test "Wave8 moondash: multimodal AI nodes and pattern-matching IDs" {
-  let chat = @spec.chat_box("chat", [
+  let chat = @ai.message_box("chat", [
     { role: "user", content: "hi", },
     { role: "assistant", content: "hello", },
   ])
@@ -9,14 +9,14 @@ test "Wave8 moondash: multimodal AI nodes and pattern-matching IDs" {
     chat is @spec.Custom(kind="chat-box", props~, ..) &&
     props.contains("messages"),
   )
-  let annot = @spec.image_annot("img", "sample.png", ["cat", "dog"])
+  let annot = @ai.image_annot("img", "sample.png", ["cat", "dog"])
   assert_eq(annot.id(), "img")
   assert_true(
     annot is @spec.Custom(kind="image-annot", props~, ..) &&
     props.contains("imageUrl") &&
     props.contains("labels"),
   )
-  let spec = @spec.spectrogram_card("aud", 16000, [0.1, 0.5, 0.9])
+  let spec = @ai.spectrogram_card("aud", 16000, [0.1, 0.5, 0.9])
   assert_eq(spec.id(), "aud")
   assert_true(
     spec is @spec.Custom(kind="spectrogram", props~, ..) &&

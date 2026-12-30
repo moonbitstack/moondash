@@ -20,6 +20,8 @@ pub(all) struct CallbackBinding {
   inputs : Array[(String, String)]
   outputs : Array[(String, String)]
   states : Array[(String, String)]
+  allow_duplicate : Bool
+  prevent_initial_call : Bool
 }
 
 // Type aliases

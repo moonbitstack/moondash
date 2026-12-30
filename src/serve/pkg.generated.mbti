@@ -15,17 +15,34 @@ pub struct DashApp {
   title : String
   layout : Array[@moonbitstack/moondash/spec.Node]
   graph : @moonbitstack/moondash/spec.CallbackGraph
-  props : Map[String, @json.Json]
+  store : &SessionStore
+  config : @moonbitstack/moondash/spec.DashConfig
 }
 pub fn DashApp::callback(Self, @moonbitstack/moondash/spec.CallbackDef) -> Unit raise @moonbitstack/moondash/spec.Refused
+pub fn DashApp::clear_session(Self, String) -> Unit
+pub fn DashApp::dispatch_session(Self, String, @moonbitstack/moondash/spec.PropRef, @json.Json, is_initial? : Bool, coalesce? : Bool) -> Array[@moonbitstack/moondash/spec.DeltaPatch] raise @moonbitstack/moondash/spec.Refused
 pub fn DashApp::dispatch_update(Self, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Array[@moonbitstack/moondash/spec.DeltaPatch] raise @moonbitstack/moondash/spec.Refused
 pub fn DashApp::get_prop(Self, @moonbitstack/moondash/spec.PropRef) -> @json.Json
-pub fn DashApp::new(title? : String, layout? : Array[@moonbitstack/moondash/spec.Node]) -> Self
+pub fn DashApp::get_session_prop(Self, String, @moonbitstack/moondash/spec.PropRef) -> @json.Json
+pub fn DashApp::new(title? : String, layout? : Array[@moonbitstack/moondash/spec.Node], store? : &SessionStore, config? : @moonbitstack/moondash/spec.DashConfig) -> Self
 pub fn DashApp::render_shell(Self) -> String raise @moonbitstack/moondash/spec.Refused
 pub fn DashApp::set_prop(Self, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Unit
+pub fn DashApp::set_session_prop(Self, String, @moonbitstack/moondash/spec.PropRef, @json.Json) -> Unit
 pub fn DashApp::to_api(Self) -> @moonapi.App
 pub fn DashApp::to_asgi(Self) -> async (@moonbitstack/moonasgi/spec.Scope, async () -> @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -> Unit) -> Unit
+
+pub struct MemorySessionStore {
+  sessions : Map[String, Map[String, @json.Json]]
+}
+pub fn MemorySessionStore::new() -> Self
+pub impl SessionStore for MemorySessionStore
 
 // Type aliases
 
 // Traits
+pub(open) trait SessionStore {
+  fn get(Self, String, String) -> @json.Json?
+  fn set(Self, String, String, @json.Json) -> Unit
+  fn clear(Self, String) -> Unit
+  fn session_count(Self) -> Int32
+}

@@ -1,136 +1,200 @@
 ///|
-/// A reactive dashboard application: a title, a declarative layout, a callback
-/// graph, and the property store shared by dispatch, template rendering and
-/// HTTP endpoints.
+/// Open contract for per-session isolated property storage across requests.
+pub(open) trait SessionStore {
+  fn get(Self, String, String) -> @json.Json?
+  fn set(Self, String, String, @json.Json) -> Unit
+  fn clear(Self, String) -> Unit
+  fn session_count(Self) -> Int32
+}
+
+///|
+/// Default in-memory multi-tenant session store isolating properties by session id.
+pub struct MemorySessionStore {
+  sessions : Map[String, Map[String, @json.Json]]
+}
+
+///|
+/// Create an empty in-memory session store.
+pub fn MemorySessionStore::new() -> MemorySessionStore {
+  { sessions: Map([]), }
+}
+
+///|
+pub impl SessionStore for MemorySessionStore with fn get(
+  self,
+  session_id : String,
+  key : String,
+) -> @json.Json? {
+  match self.sessions.get(session_id) {
+    Some(bucket) => bucket.get(key)
+    None => None
+  }
+}
+
+///|
+pub impl SessionStore for MemorySessionStore with fn set(
+  self,
+  session_id : String,
+  key : String,
+  value : @json.Json,
+) -> Unit {
+  match self.sessions.get(session_id) {
+    Some(bucket) => bucket[key] = value
+    None => {
+      let bucket : Map[String, @json.Json] = Map([(key, value)])
+      self.sessions[session_id] = bucket
+    }
+  }
+}
+
+///|
+pub impl SessionStore for MemorySessionStore with fn clear(
+  self,
+  session_id : String,
+) -> Unit {
+  self.sessions.remove(session_id)
+}
+
+///|
+pub impl SessionStore for MemorySessionStore with fn session_count(self) -> Int32 {
+  self.sessions.length()
+}
+
+///|
+let default_session_id : String = "default"
+
+///|
+/// Reactive dashboard application with multi-session isolated state and
+/// glitch-free bipartite topological callback dispatch.
 pub struct DashApp {
   title : String
   layout : Array[@spec.Node]
   graph : @spec.CallbackGraph
-  props : Map[String, @json.Json]
+  store : &SessionStore
+  config : @spec.DashConfig
 }
 
 ///|
-/// Create a dashboard with a title (default `"moondash"`) and declarative layout.
+/// Create a dashboard with optional title, layout, session store and config.
 pub fn DashApp::new(
   title~ : String = "moondash",
   layout~ : Array[@spec.Node] = [],
+  store~ : &SessionStore = MemorySessionStore::new(),
+  config~ : @spec.DashConfig = @spec.DashConfig::default(),
 ) -> DashApp {
-  { title, layout, graph: @spec.CallbackGraph::new(), props: Map([]), }
+  { title, layout, graph: @spec.CallbackGraph::new(), store, config, }
 }
 
 ///|
-/// Register a callback on the dashboard graph; a cycle is refused.
+/// Register a callback on the dashboard graph; enforces limits, duplicate
+/// output rules and acyclicity.
 pub fn DashApp::callback(
   self : DashApp,
   cb : @spec.CallbackDef,
 ) -> Unit raise @spec.Refused {
+  self.config.limits.check_callbacks(self.graph.callbacks.length() + 1)
   self.graph.register(cb)
 }
 
 ///|
-/// Store a property value under `target.key()`.
+/// Store a property value inside an explicit session namespace.
+pub fn DashApp::set_session_prop(
+  self : DashApp,
+  session_id : String,
+  target : @spec.PropRef,
+  value : @json.Json,
+) -> Unit {
+  self.store.set(session_id, target.key(), value)
+}
+
+///|
+/// Read a property value from an explicit session namespace.
+pub fn DashApp::get_session_prop(
+  self : DashApp,
+  session_id : String,
+  target : @spec.PropRef,
+) -> @json.Json {
+  self.store.get(session_id, target.key()).unwrap_or(@json.Json::null())
+}
+
+///|
+/// Remove all stored properties for one session.
+pub fn DashApp::clear_session(self : DashApp, session_id : String) -> Unit {
+  self.store.clear(session_id)
+}
+
+///|
+/// Store a property value in the default session.
 pub fn DashApp::set_prop(
   self : DashApp,
   target : @spec.PropRef,
   value : @json.Json,
 ) -> Unit {
-  self.props[target.key()] = value
+  self.set_session_prop(default_session_id, target, value)
 }
 
 ///|
-/// Read a property from the store, returning JSON `null` when unset.
+/// Read a property from the default session, returning JSON `null` when unset.
 pub fn DashApp::get_prop(self : DashApp, target : @spec.PropRef) -> @json.Json {
-  self.props.get(target.key()).unwrap_or(@json.Json::null())
+  self.get_session_prop(default_session_id, target)
 }
 
 ///|
-/// Dispatch a property change through the callback DAG in topological order.
-/// The trigger is stored first; each reachable callback runs at most once and
-/// its `SetProp` patches update the store for downstream callbacks.
+/// Dispatch a property change within `session_id` using the glitch-free
+/// bipartite Kahn callback plan. Diamond joins execute exactly once after
+/// all reachable upstream callbacks have applied their patches.
+pub fn DashApp::dispatch_session(
+  self : DashApp,
+  session_id : String,
+  trigger : @spec.PropRef,
+  value : @json.Json,
+  is_initial~ : Bool = false,
+  coalesce~ : Bool = false,
+) -> Array[@spec.DeltaPatch] raise @spec.Refused {
+  self.set_session_prop(session_id, trigger, value)
+  let plan = self.graph.plan_callbacks(trigger, is_initial~)
+  let patches : Array[@spec.DeltaPatch] = []
+  for cb in plan {
+    let in_vals : Array[@json.Json] = []
+    for inp in cb.inputs {
+      in_vals.push(self.get_session_prop(session_id, inp))
+    }
+    let st_vals : Array[@json.Json] = []
+    for st in cb.states {
+      st_vals.push(self.get_session_prop(session_id, st))
+    }
+    let emitted = (cb.handler)(in_vals, st_vals)
+    for p in emitted {
+      match p {
+        SetProp(target~, value~) => {
+          self.set_session_prop(session_id, target, value)
+          patches.push(p)
+        }
+        ReplaceNode(..) | NoUpdate => patches.push(p)
+      }
+    }
+  }
+  if coalesce {
+    @spec.coalesce_patches(patches)
+  } else {
+    patches
+  }
+}
+
+///|
+/// Dispatch a property change in the default session.
 pub fn DashApp::dispatch_update(
   self : DashApp,
   trigger : @spec.PropRef,
   value : @json.Json,
 ) -> Array[@spec.DeltaPatch] raise @spec.Refused {
-  self.set_prop(trigger, value)
-  let order = self.graph.affected_order(trigger)
-  let fired : Map[String, Bool] = Map([])
-  let patches : Array[@spec.DeltaPatch] = []
-  for key in order {
-    for cb in self.graph.callbacks {
-      if fired.contains(cb.id) {
-        continue
-      }
-      let mut matches = false
-      for inp in cb.inputs {
-        if inp.key() == key {
-          matches = true
-          break
-        }
-      }
-      if !matches {
-        continue
-      }
-      fired[cb.id] = true
-      let in_vals : Array[@json.Json] = []
-      for inp in cb.inputs {
-        in_vals.push(self.get_prop(inp))
-      }
-      let st_vals : Array[@json.Json] = []
-      for st in cb.states {
-        st_vals.push(self.get_prop(st))
-      }
-      let emitted = (cb.handler)(in_vals, st_vals)
-      for p in emitted {
-        match p {
-          SetProp(target~, value~) => {
-            self.set_prop(target, value)
-            patches.push(p)
-          }
-          ReplaceNode(..) | NoUpdate => patches.push(p)
-        }
-      }
-    }
-  }
-  patches
-}
-
-///|
-let shell_html : String =
-  #|<!doctype html>
-  #|<html lang="en" data-theme="system">
-  #|<head>
-  #|  <meta charset="utf-8">
-  #|  <meta name="viewport" content="width=device-width,initial-scale=1">
-  #|  <title>{{ title }}</title>
-  #|</head>
-  #|<body>
-  #|  <div id="moondash-root" data-layout="{{ layout_json }}"></div>
-  #|</body>
-  #|</html>
-  #|
-
-///|
-/// Render the dashboard HTML shell with the title and layout JSON interpolated
-/// through the `moonpug` template. Raises `Refused::InvalidSchema` if
-/// rendering fails.
-pub fn DashApp::render_shell(self : DashApp) -> String raise @spec.Refused {
-  let layout_json = @moonjson.dumps(@json.ToJson::to_json(self.layout))
-  let ctx = @json.Json::object(
-    Map([
-      ("title", @json.Json::string(self.title)),
-      ("layout_json", @json.Json::string(layout_json)),
-    ]),
-  )
-  @moonpug.render(shell_html, ctx) catch {
-    e => raise @spec.Refused::InvalidSchema(Show::to_string(e))
-  }
+  self.dispatch_session(default_session_id, trigger, value)
 }
 
 ///|
 /// Expose the dashboard as a `moonapi` application with four routes:
-/// `GET /` (HTML shell), `GET /_dash-layout`, `GET /_dash-dependencies` and
-/// `POST /_dash-update-component` (strict JSON dispatch returning patches).
+/// `GET /`, `GET /_dash-layout`, `GET /_dash-dependencies`, and
+/// `POST /_dash-update-component` (session-aware dispatch).
 pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
   let app = @moonapi.App::new()
   app.get("/", fn(_ctx) {
@@ -151,6 +215,11 @@ pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
             ("id", @json.Json::string(cb.id)),
             ("inputs", @json.ToJson::to_json(cb.inputs)),
             ("outputs", @json.ToJson::to_json(cb.outputs)),
+            ("allow_duplicate", @json.Json::boolean(cb.allow_duplicate)),
+            (
+              "prevent_initial_call",
+              @json.Json::boolean(cb.prevent_initial_call),
+            ),
           ]),
         ),
       )
@@ -175,8 +244,12 @@ pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
       Some(String(s)) => s
       _ => return @moonapi.text(400, "missing prop")
     }
+    let sid = match m.get("session_id") {
+      Some(String(s)) if !s.is_empty() => s
+      _ => default_session_id
+    }
     let val = m.get("value").unwrap_or(@json.Json::null())
-    let patches = self.dispatch_update(@spec.input(cid, prop), val) catch {
+    let patches = self.dispatch_session(sid, @spec.input(cid, prop), val) catch {
       e => return @moonapi.text(400, Show::to_string(e))
     }
     @moonapi.json(200, @json.ToJson::to_json(patches))
@@ -185,8 +258,7 @@ pub fn DashApp::to_api(self : DashApp) -> @moonapi.App {
 }
 
 ///|
-/// Adapt the dashboard's `moonapi` routes to an ASGI application for
-/// `moonasgi` servers.
+/// Adapt the dashboard's `moonapi` routes to an ASGI application for `moonasgi`.
 pub fn DashApp::to_asgi(
   self : DashApp,
 ) -> async (

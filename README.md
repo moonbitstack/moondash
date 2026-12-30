@@ -109,6 +109,16 @@ The live signal desk on the documentation site is compiled from `src/examples/br
 - [Signal desk showcase](https://moonbitstack.github.io/moondash/showcase.html)
 - Special editions: [Board briefing](https://moonbitstack.github.io/moondash/board-briefing.html) · [Annual review](https://moonbitstack.github.io/moondash/annual-edition.html)
 
+## Conformance
+
+Every commit runs the CI workflow across `ubuntu-26.04`, `macos-26`, and `windows-2025`:
+
+- `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all`
+- Formal proofs in `src/laws` verified with `moon prove src/laws` (Z3)
+- Reference conformance via `python3 scripts/verify_dash_ref.py` (Kahn topological order and tabular filter parity)
+- Executable examples, `scripts/check_snippets.py`, `scripts/check_site.py`, `agentskills validate` on `docs/skills/*`, `moon fmt`, and `moon info --target all`
+- Black-box browser E2E suite in `e2e/` against the compiled JS engine (`src/examples/browser`)
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

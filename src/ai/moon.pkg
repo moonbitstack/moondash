@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonjson",
   "moonbitstack/moonmodel",
   "moonbitstack/moondash/spec",
 }

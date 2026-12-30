@@ -6,7 +6,7 @@ fn json_to_label(v : @json.Json) -> String {
     True => "true"
     False => "false"
     Null => ""
-    _ => v.stringify()
+    _ => @moonjson.dumps(v)
   }
 }
 
